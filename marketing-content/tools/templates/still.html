@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>FahemnaTech still template (1080x1350)</title>
+<!-- Copy to <piece>/source/slides.html. One <section class="slide" data-i="N"> per slide.
+     Render: node marketing-content/tools/render-reel.mjs slides.html <tmp> --only 0,1,2 --size 1080x1350
+     For 1080x1080 change the html/body height and pass --size 1080x1080. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1350px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  .glow { position:absolute; width:1500px; height:1500px; left:-210px; top:-520px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .slide { position:absolute; inset:0; padding:90px 88px 80px; display:none; flex-direction:column; direction:rtl; }
+  .slide.on { display:flex; }
+  .main { flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); }
+  .nowrap { white-space:nowrap; }
+
+  .top { display:flex; justify-content:space-between; align-items:center; font-size:34px; font-weight:600; color:var(--lilac); }
+  .foot { margin-top:auto; display:flex; align-items:center; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:14px; font-size:36px; font-weight:700; }
+  /* PLACEHOLDER logo: replace with the real SVG when it arrives */
+  .mark { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:56px; line-height:1; direction:ltr; display:flex; align-items:baseline; gap:6px; }
+  .mark i { width:15px; height:15px; border-radius:50%; background:var(--volt); display:inline-block; }
+  .slogan { font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:30px; color:var(--lilac); direction:ltr; }
+
+  .num { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:150px; line-height:1; color:var(--volt); direction:ltr; }
+  h1 { font-size:112px; font-weight:700; line-height:1.18; }
+  h2 { font-size:92px; font-weight:700; line-height:1.15; }
+  .body { margin-top:40px; font-size:50px; line-height:1.6; }
+  .chips { margin-top:44px; display:flex; flex-wrap:wrap; gap:16px; }
+  .chip { font-family:'Space Grotesk', sans-serif; direction:ltr; font-weight:500; font-size:36px; padding:12px 26px;
+          border-radius:999px; background:rgba(124,58,237,.26); border:2px solid rgba(124,58,237,.9); }
+  .pill-volt { display:inline-flex; align-self:flex-start; gap:14px; font-size:44px; font-weight:700; background:var(--volt);
+               color:var(--carbon); padding:16px 34px; border-radius:999px; margin-top:50px; }
+
+  .track { display:flex; align-items:center; direction:rtl; }
+  .track b { width:22px; height:22px; border-radius:50%; background:rgba(196,181,253,.25); display:block; }
+  .track b.done { background:var(--lilac); }
+  .track b.now { background:var(--volt); box-shadow:0 0 18px rgba(198,244,50,.6); width:30px; height:30px; }
+  .track s { width:34px; height:3px; background:rgba(196,181,253,.25); display:block; }
+  .track s.done { background:var(--lilac); }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<!-- cover -->
+<section class="slide" data-i="0">
+  <div class="top"><span>[label]</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h1>[العنوان الرئيسي] <span class="v">[كلمة مهمة]</span></h1>
+    <div class="body">[سطر يوضح الوعد]</div>
+    <div class="pill-volt">اسحب <span class="en">←</span></div>
+  </div>
+  <div class="foot"><div class="brand">فهمنـا تك</div><div class="slogan">Learn live. Build for real.</div></div>
+</section>
+
+<!-- step slide: data-step drives the progress track; data-steps = total -->
+<section class="slide" data-i="1" data-step="1" data-steps="3">
+  <div class="top"><span>الخطوة 1 من 3</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <div style="display:flex;align-items:flex-end;gap:30px"><div class="num">01</div><h2>[عنوان الخطوة]</h2></div>
+    <div class="body">[شرح قصير، سطرين أو تلاتة]</div>
+    <div class="chips"><span class="chip">[Tool]</span><span class="chip">[Feature]</span></div>
+  </div>
+  <div class="foot"><div class="track"></div><div class="brand">فهمنـا تك</div></div>
+</section>
+
+<!-- end / CTA -->
+<section class="slide" data-i="2">
+  <div class="top"><span>[label]</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h2>[الخلاصة]</h2>
+    <div class="body">🔖 احفظ البوست علشان ترجعله<br>💬 [سؤال للكومنتات]</div>
+  </div>
+  <div class="foot"><div class="brand"><span class="mark">f<i></i></span>فهمنـا تك</div><div class="slogan">Learn live. Build for real.</div></div>
+</section>
+
+<script>
+  document.querySelectorAll('.slide[data-step]').forEach(s => {
+    const n = +s.dataset.step, total = +(s.dataset.steps || 6), t = s.querySelector('.track');
+    if (!t) return;
+    for (let i = 1; i <= total; i++) {
+      const b = document.createElement('b'); b.className = i < n ? 'done' : i === n ? 'now' : ''; t.appendChild(b);
+      if (i < total) { const l = document.createElement('s'); l.className = i < n ? 'done' : ''; t.appendChild(l); }
+    }
+  });
+  window.render = i => document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', +s.dataset.i === Math.round(i)));
+  window.__ready = document.fonts.ready.then(() => { render(0); return true; });
+  window.DUR = 0.01;
+</script>
+</body>
+</html>

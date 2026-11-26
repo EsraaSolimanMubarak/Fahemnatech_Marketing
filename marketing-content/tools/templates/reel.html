@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>FahemnaTech Reel template (1080x1920)</title>
+<!-- Copy to <piece>/source/reel.html. render(t) must be a pure function of time.
+     Proof: node marketing-content/tools/render-reel.mjs reel.html <tmp>/check --only 0,1.5,4 --cover <tmp>/cover.png
+     Open with ?guides=1 in a browser to see the safe zones (top 150, bottom 380, right buttons). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  #glow { position:absolute; width:1600px; height:1600px; left:-260px; top:-200px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .txt { position:absolute; left:90px; right:90px; text-align:center; direction:rtl; will-change:transform,opacity; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); }
+  #hook { top:260px; font-size:88px; font-weight:700; }
+  #line2 { top:820px; font-size:120px; font-weight:700; }
+  #lock { top:760px; font-size:120px; font-weight:700; }
+  #slogan { top:940px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:54px; color:var(--lilac); direction:ltr; }
+  #cta { top:1120px; font-size:58px; font-weight:600; }
+  .guide { position:absolute; left:0; right:0; background:rgba(255,0,80,.18); pointer-events:none; display:none; }
+  body.guides .guide { display:block; }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<div id="hook" class="txt">[الهوك: 4–6 كلمات]</div>
+<div id="line2" class="txt">[الفكرة <span class="v">الأساسية</span>]</div>
+<div id="lock" class="txt">فهمنـا تك</div>
+<div id="slogan" class="txt">Learn live. Build for real.</div>
+<div id="cta" class="txt">[CTA: تابعنا / احفظ / قولّنا]</div>
+
+<!-- safe-zone guides (only with ?guides=1; never rendered otherwise) -->
+<div class="guide" style="top:0;height:150px"></div>
+<div class="guide" style="bottom:0;height:380px"></div>
+<div class="guide" style="top:960px;bottom:380px;left:auto;width:120px"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, s, d) => clamp((t - s) / d);                       // 0→1 from s over d seconds
+const eo = x => 1 - Math.pow(1 - x, 3);                              // ease-out
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; // ease-in-out
+const back = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }; // overshoot
+// opacity window: fade in at s over fi, fade out ending at e over fo (fi = 0: visible from s, e.g. the hook at t = 0)
+const win = (t, s, e, fi = .3, fo = .3) => Math.min(fi ? eo(prog(t, s, fi)) : (t >= s ? 1 : 0), 1 - prog(t, e - fo, fo));
+const set = (id, o, ty = 0, sc = 1) => { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${ty}px) scale(${sc})`; };
+
+const DUR = 8;  // seconds
+
+function render(t) {
+  $('glow').style.transform = `translate(${Math.sin(t * .35) * 60}px, ${Math.cos(t * .3) * 40}px)`;
+  const loopIn = eo(prog(t, DUR - .4, .4));                          // hook returns at the end for a clean loop
+  set('hook', Math.max(win(t, 0, 2.6, 0), loopIn));                  // visible on frame 0
+  set('line2', win(t, 2.4, 5.0), (1 - eo(prog(t, 2.4, .4))) * 40, 1 + .05 * Math.sin(prog(t, 2.4, .35) * Math.PI));
+  set('lock', win(t, 5.1, DUR - .3), (1 - eo(prog(t, 5.1, .45))) * 30);
+  set('slogan', win(t, 5.5, DUR - .3));
+  set('cta', win(t, 6.0, DUR - .3), (1 - eo(prog(t, 6.0, .4))) * 24);
+}
+function cover() { render(3.5); }                                    // pick the strongest frame; keep it inside the 4:5 centre
+
+if (new URLSearchParams(location.search).has('guides')) document.body.classList.add('guides');
+window.__ready = document.fonts.ready.then(() => { render(0); return true; });
+window.render = render; window.cover = cover; window.DUR = DUR;
+</script>
+</body>
+</html>
