@@ -1,0 +1,80 @@
+// Render an animated HTML Reel to PNG frames via headless Chrome (DevTools protocol, no npm deps).
+// The page must expose window.__ready (Promise), window.render(t), window.DUR and optionally window.cover().
+//
+// Usage:
+//   node render-reel.mjs <page.html> <outDir> [--fps 30] [--only 0,2.5,6] [--cover cover.png]
+//   --only  renders just those times (seconds) as check-NN.png, for proofing
+//   --cover also renders window.cover() to the given file
+import { spawn } from 'node:child_process';
+import { mkdirSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { pathToFileURL } from 'node:url';
+
+const args = process.argv.slice(2);
+const page = resolve(args[0]); const out = resolve(args[1]);
+const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
+const fps = Number(opt('--fps', 30));
+const only = opt('--only', null);
+const coverPath = opt('--cover', null);
+mkdirSync(out, { recursive: true });
+
+const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const port = 9300 + Math.floor(Math.random() * 500);
+const profile = mkdtempSync(join(tmpdir(), 'reel-chrome-'));
+const chrome = spawn(CHROME, [
+  '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
+  '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1080,1920',
+  '--disable-gpu', '--no-first-run', 'about:blank',
+], { stdio: 'ignore' });
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let target, lastErr;
+for (let i = 0; i < 160 && !target; i++) {
+  try { target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === 'page'); }
+  catch (e) { lastErr = e; await sleep(250); }
+}
+if (!target) { chrome.kill(); throw new Error('Chrome did not start: ' + (lastErr?.cause?.code || lastErr?.message)); }
+
+const ws = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+let seq = 0; const pending = new Map();
+ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } };
+const send = (method, params = {}) => new Promise(res => { const id = ++seq; pending.set(id, res); ws.send(JSON.stringify({ id, method, params })); });
+const evaluate = async expr => {
+  const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true });
+  if (r.result?.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails));
+  return r.result?.result?.value;
+};
+const shot = async file => {
+  const r = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 1080, height: 1920, scale: 1 } });
+  writeFileSync(file, Buffer.from(r.result.data, 'base64'));
+};
+
+await send('Page.enable');
+await send('Emulation.setDeviceMetricsOverride', { width: 1080, height: 1920, deviceScaleFactor: 1, mobile: false });
+await send('Page.navigate', { url: pathToFileURL(page).href });
+for (let i = 0; i < 100; i++) { if (await evaluate('document.readyState') === 'complete') break; await sleep(100); }
+await evaluate('window.__ready');
+await sleep(300);
+
+const dur = await evaluate('window.DUR');
+if (only) {
+  const times = only.split(',').map(Number);
+  for (const [i, t] of times.entries()) { await evaluate(`render(${t})`); await shot(join(out, `check-${String(i).padStart(2, '0')}-${t}s.png`)); }
+} else {
+  const n = Math.round(dur * fps);
+  for (let f = 0; f < n; f++) {
+    await evaluate(`render(${f / fps})`);
+    await shot(join(out, `f${String(f).padStart(5, '0')}.png`));
+    if (f % 60 === 0) process.stdout.write(`frame ${f}/${n}\n`);
+  }
+}
+if (coverPath) { await evaluate('cover()'); await shot(resolve(coverPath)); }
+// Chrome on Windows spawns child processes; close the browser through the protocol so none linger.
+ws.send(JSON.stringify({ id: ++seq, method: 'Browser.close' }));
+await sleep(500);
+try { ws.close(); } catch {}
+chrome.kill();
+console.log('done');
+process.exit(0);

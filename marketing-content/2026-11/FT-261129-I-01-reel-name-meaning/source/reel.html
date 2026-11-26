@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>FT-261129 Reel: what our name means</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  #glow { position:absolute; width:1600px; height:1600px; left:-260px; top:-200px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .txt { position:absolute; left:90px; right:90px; text-align:center; direction:rtl; will-change:transform,opacity; }
+  #hook  { top:250px; font-size:84px; font-weight:700; }
+  #name2 { top:250px; font-size:80px; font-weight:700; }
+  #name2 em { font-style:normal; color:var(--volt); }
+  #chart { position:absolute; left:90px; top:520px; width:900px; height:560px; }
+  #bubbleWrap { position:absolute; left:0; right:0; top:1150px; display:flex; justify-content:center; }
+  #bubble { background:var(--violet); border-radius:56px; padding:26px 60px 34px; font-size:84px; font-weight:700;
+            direction:rtl; position:relative; box-shadow:0 20px 60px rgba(124,58,237,.45); }
+  #bubble:after { content:''; position:absolute; bottom:-26px; right:90px; border:26px solid transparent;
+                  border-top-color:var(--violet); border-bottom:0; border-right:0; }
+  #big { top:560px; font-size:250px; font-weight:700; line-height:1.2; }
+  .slot { display:inline-block; width:90px; height:1px; }
+  #l1 { top:1000px; font-size:68px; font-weight:600; color:var(--lilac); }
+  #l2 { top:1120px; font-size:68px; font-weight:600; }
+  #l3 { top:1240px; font-size:76px; font-weight:700; color:var(--volt); }
+  #s4a { top:600px; font-size:128px; font-weight:700; }
+  #s4b { top:800px; font-size:104px; font-weight:700; white-space:nowrap; left:40px; right:40px; }
+  #s4b .slot { width:60px; }
+  #logo { position:absolute; left:0; right:0; top:430px; text-align:center; }
+  #logoF { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:380px; line-height:1; direction:ltr; }
+  #logoF .slot { width:120px; }
+  #lname { top:900px; font-size:120px; font-weight:700; }
+  #slogan { top:1080px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:54px; color:var(--lilac); direction:ltr; }
+  #cta { top:1260px; font-size:56px; font-weight:600; }
+  #url { top:1360px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:40px; color:rgba(255,255,255,.6); direction:ltr; }
+  #dot { position:absolute; left:0; top:0; width:100px; height:100px; border-radius:50%; background:var(--volt);
+         box-shadow:0 0 40px rgba(198,244,50,.55); will-change:transform; }
+  #fade { position:absolute; inset:0; background:var(--carbon); opacity:0; pointer-events:none; }
+  /* cover mode */
+  #coverTxt { top:330px; font-size:96px; font-weight:700; opacity:0; }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<div id="hook" class="txt">قولتها قبل كده؟ 👇</div>
+<div id="name2" class="txt">الجملة دي… <em>بقت اسمنا</em></div>
+
+<svg id="chart" viewBox="0 0 900 560">
+  <g id="grid" stroke="rgba(255,255,255,.08)" stroke-width="2">
+    <line x1="0" y1="100" x2="900" y2="100"/><line x1="0" y1="200" x2="900" y2="200"/>
+    <line x1="0" y1="300" x2="900" y2="300"/><line x1="0" y1="400" x2="900" y2="400"/>
+    <line x1="0" y1="500" x2="900" y2="500" stroke="rgba(255,255,255,.25)"/>
+  </g>
+  <g id="messy">
+    <polyline id="mline" fill="none" stroke="#C4B5FD" stroke-width="7" stroke-linejoin="round"
+      points="30,380 90,160 150,440 210,120 270,330 330,60 390,470 450,210 510,390 570,90 630,300 690,480 750,140 810,360 870,230"/>
+    <polyline fill="none" stroke="#7C3AED" stroke-width="5" stroke-dasharray="14 10"
+      points="30,200 120,420 210,260 300,480 390,140 480,350 570,240 660,430 750,300 870,120"/>
+    <g font-family="Space Grotesk" font-weight="700" font-size="40" fill="rgba(255,255,255,.75)">
+      <text x="60" y="70">#REF!</text><text x="640" y="60">17.3%??</text>
+      <text x="300" y="540">4,2O0</text><text x="700" y="540">Q3?!</text><text x="420" y="300">???</text>
+    </g>
+  </g>
+  <g id="bars"></g>
+</svg>
+
+<div id="bubbleWrap"><div id="bubble">طب فهمنا! 😅</div></div>
+
+<div id="big" class="txt">فهمنا<span class="slot" id="aBig"></span></div>
+<div id="l1" class="txt">يعني: اشرحهالنا…</div>
+<div id="l2" class="txt">والنقطة؟</div>
+<div id="l3" class="txt">يعني فهمت. خلاص.</div>
+
+<div id="s4a" class="txt">اتعلّم لايف</div>
+<div id="s4b" class="txt">وابني حاجات حقيقية<span class="slot" id="aS4"></span></div>
+
+<div id="logo"><span id="logoF">f<span class="slot" id="aLogo"></span></span></div>
+<div id="lname" class="txt">فهمنـا تك</div>
+<div id="slogan" class="txt">Learn live. Build for real.</div>
+<div id="cta" class="txt">تابعنا… والداتا هتبقى مفهومة</div>
+<div id="url" class="txt">fahemnatech.com</div>
+
+<div id="coverTxt" class="txt">«فهمنا» يعني إيه؟</div>
+
+<div id="dot"></div>
+<div id="fade"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, s, d) => clamp((t - s) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const ei = x => x * x * x;
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+// opacity window: fade in from s over fi, fade out ending at e over fo
+const win = (t, s, e, fi = .3, fo = .3) => Math.min(fi ? eo(prog(t, s, fi)) : (t >= s ? 1 : 0), 1 - prog(t, e - fo, fo));
+
+const DUR = 18.5;
+const BAR_H = [0.34, 0.47, 0.58, 0.73, 0.9];
+const CH = { left: 90, top: 520, base: 500, maxH: 420, bw: 110, gap: 60 };
+const barsG = $('bars');
+BAR_H.forEach((h, i) => {
+  const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  r.setAttribute('x', 55 + i * (CH.bw + CH.gap)); r.setAttribute('width', CH.bw); r.setAttribute('rx', 14);
+  r.setAttribute('fill', i === 4 ? '#7C3AED' : 'rgba(196,181,253,.55)');
+  barsG.appendChild(r);
+});
+
+let A = {};
+function anchors() {
+  const c = el => { const r = $(el).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.bottom }; };
+  const b = $('bubble').getBoundingClientRect();
+  A.bubble = { x: b.left + 70, y: b.top - 25 };
+  const tallX = CH.left + 55 + 4 * (CH.bw + CH.gap) + CH.bw / 2;
+  A.bar = { x: tallX, y: CH.top + CH.base - CH.maxH * BAR_H[4] - 36 };
+  const g = c('aBig');  A.big  = { x: g.x, y: g.y - 40 };
+  const s = c('aS4');   A.s4   = { x: s.x, y: s.y - 26 };
+  const l = c('aLogo'); A.logo = { x: l.x, y: l.y - 46 };
+}
+
+// dot keyframes [t, x, y, scale, arcHeight]
+let K;
+function keys() {
+  K = [
+    [0,    A.bubble.x, -140, .5, 0],
+    [1.0,  A.bubble.x, -140, .5, 0],
+    [1.35, A.bubble.x, A.bubble.y, .5, 0, 'in'],
+    [2.2,  A.bubble.x, A.bubble.y, .5, 0],
+    [2.75, A.bar.x, A.bar.y, .64, 260],
+    [5.3,  A.bar.x, A.bar.y, .64, 0],
+    [5.95, A.big.x, A.big.y, .8, 220],
+    [9.4,  A.big.x, A.big.y, .8, 0],
+    [9.95, A.s4.x, A.s4.y, .5, 140],
+    [12.9, A.s4.x, A.s4.y, .5, 0],
+    [13.5, A.logo.x, A.logo.y, .92, 180],
+    [17.5, A.logo.x, A.logo.y, .92, 0],
+    [18.2, 1300, A.logo.y, .92, 0, 'in'],
+    [DUR,  1300, A.logo.y, .92, 0],
+  ];
+}
+function dotAt(t) {
+  for (let i = 0; i < K.length - 1; i++) {
+    const a = K[i], b = K[i + 1];
+    if (t >= a[0] && t <= b[0]) {
+      const u0 = (t - a[0]) / (b[0] - a[0] || 1);
+      const u = b[5] === 'in' ? ei(u0) : eio(u0);
+      return { x: a[1] + (b[1] - a[1]) * u, y: a[2] + (b[2] - a[2]) * u - (b[4] || 0) * Math.sin(Math.PI * u0), s: a[3] + (b[3] - a[3]) * u };
+    }
+  }
+  const z = K[K.length - 1]; return { x: z[1], y: z[2], s: z[3] };
+}
+const set = (id, o, ty = 0, sc = 1) => { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${ty}px) scale(${sc})`; };
+
+function render(t) {
+  $('glow').style.transform = `translate(${Math.sin(t * .35) * 60}px, ${Math.cos(t * .3) * 40}px)`;
+
+  // scene 1: hook (visible from frame 0 so the first frame already stops the scroll)
+  const loopIn = eo(prog(t, DUR - .5, .5));                // last 0.5s: hook comes back for the loop
+  set('hook', Math.max(1 - prog(t, 2.6, .3), loopIn), 0);
+  set('name2', win(t, 3.0, 5.4), (1 - eo(prog(t, 3.0, .4))) * 30);
+
+  // chart: messy -> clean
+  const jit = t < 2.7 ? 1 : 0;
+  const messyO = Math.max(1 - prog(t, 2.7, .35), loopIn);
+  $('messy').style.opacity = messyO;
+  $('messy').style.transform = `translate(${Math.sin(t * 41) * 4 * jit}px, ${Math.cos(t * 37) * 4 * jit}px)`;
+  [...barsG.children].forEach((r, i) => {
+    const g = t < 9 ? eo(prog(t, 2.8 + i * .09, .5)) : 0;
+    const h = CH.maxH * BAR_H[i] * g;
+    r.setAttribute('y', CH.base - h); r.setAttribute('height', Math.max(h, 0));
+  });
+  $('chart').style.opacity = Math.max(1 - prog(t, 5.2, .35), loopIn);
+
+  // bubble pops at 0.3s, squashes when the dot lands
+  const pop = back(prog(t, .3, .35));
+  const land = t > 1.35 && t < 1.65 ? Math.sin(prog(t, 1.35, .3) * Math.PI) * .06 : 0;
+  set('bubbleWrap', Math.max(win(t, .3, 2.75, .01), loopIn * 0), 0, 1);
+  $('bubble').style.transform = `scale(${pop * (1 + land)}, ${pop * (1 - land)})`;
+
+  // scene 3: the name
+  set('big', win(t, 5.6, 9.45, .35), (1 - eo(prog(t, 5.6, .45))) * 40);
+  set('l1', win(t, 6.3, 9.45), (1 - eo(prog(t, 6.3, .4))) * 24);
+  set('l2', win(t, 7.3, 9.45), (1 - eo(prog(t, 7.3, .4))) * 24);
+  set('l3', win(t, 8.0, 9.45), (1 - eo(prog(t, 8.0, .4))) * 24, 1 + .06 * Math.sin(prog(t, 8.0, .3) * Math.PI));
+
+  // scene 4: learn live / build for real
+  set('s4a', win(t, 9.6, 12.95), (1 - eo(prog(t, 9.6, .4))) * 30);
+  set('s4b', win(t, 10.4, 12.95), (1 - eo(prog(t, 10.4, .4))) * 30);
+
+  // scene 5: logo lockup
+  const lo = win(t, 13.1, DUR - .2, .4, .5);
+  set('logo', lo, 0, .9 + .1 * eo(prog(t, 13.1, .5)));
+  set('lname', win(t, 13.6, DUR - .2, .4, .5), (1 - eo(prog(t, 13.6, .4))) * 30);
+  set('slogan', win(t, 14.1, DUR - .2, .4, .5));
+  set('cta', win(t, 15.0, DUR - .2, .4, .5), (1 - eo(prog(t, 15.0, .4))) * 24);
+  set('url', win(t, 15.4, DUR - .2, .4, .5));
+
+  // the dot
+  const d = dotAt(t);
+  let pulse = 1;
+  if (t > 7.3 && t < 7.8) pulse += .35 * Math.sin(prog(t, 7.3, .5) * Math.PI);   // "والنقطة؟"
+  if (t > 2.75 && t < 3.05) pulse += .2 * Math.sin(prog(t, 2.75, .3) * Math.PI); // press on the chart
+  const dotO = t < 1.0 ? 0 : 1;
+  const dEl = $('dot');
+  dEl.style.opacity = dotO;
+  dEl.style.transform = `translate(${d.x - 50}px, ${d.y - 50}px) scale(${d.s * pulse})`;
+}
+
+function cover() {
+  // static cover frame: big word + question, dot as the full stop
+  render(8.6);
+  ['l1', 'l2', 'l3'].forEach(id => $(id).style.opacity = 0);
+  $('coverTxt').style.opacity = 1;
+  $('l3').style.opacity = 0;
+  const lnm = $('lname'); lnm.style.opacity = 1; lnm.style.transform = 'translateY(240px) scale(.8)';
+  const slg = $('slogan'); slg.style.opacity = 1; slg.style.transform = 'translateY(220px)';
+}
+
+window.__ready = document.fonts.ready.then(() => { anchors(); keys(); render(0); return true; });
+window.render = render; window.cover = cover; window.DUR = DUR;
+</script>
+</body>
+</html>
