@@ -48,7 +48,10 @@ const evaluate = async expr => {
   if (r.result?.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails));
   return r.result?.result?.value;
 };
+// Web fonts load per weight/subset on first use: wait for them (and two paints) before every capture.
+const settle = () => evaluate('document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))');
 const shot = async file => {
+  await settle();
   const r = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: W, height: H, scale: 1 } });
   writeFileSync(file, Buffer.from(r.result.data, 'base64'));
 };

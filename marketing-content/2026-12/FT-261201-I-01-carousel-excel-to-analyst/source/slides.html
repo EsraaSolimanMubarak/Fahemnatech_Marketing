@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>FT-261201 carousel: Excel user to data analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1350px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  .glow { position:absolute; width:1500px; height:1500px; left:-210px; top:-520px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .slide { position:absolute; inset:0; padding:90px 88px 80px; display:none; flex-direction:column; direction:rtl; }
+  .slide.on { display:flex; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); }
+
+  /* header + footer shared */
+  .top { display:flex; justify-content:space-between; align-items:center; font-size:34px; font-weight:600; color:var(--lilac); }
+  .num { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:150px; line-height:1; color:var(--volt); direction:ltr; }
+  .foot { margin-top:auto; display:flex; align-items:center; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:14px; font-size:36px; font-weight:700; }
+  .mark { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:56px; line-height:1; direction:ltr; display:flex; align-items:baseline; gap:6px; }
+  .mark i { width:15px; height:15px; border-radius:50%; background:var(--volt); display:inline-block; }
+  .track { display:flex; align-items:center; gap:0; direction:rtl; }
+  .track b { width:22px; height:22px; border-radius:50%; background:rgba(196,181,253,.25); display:block; }
+  .track b.done { background:var(--lilac); }
+  .track b.now { background:var(--volt); box-shadow:0 0 18px rgba(198,244,50,.6); width:30px; height:30px; }
+  .track s { width:34px; height:3px; background:rgba(196,181,253,.25); display:block; }
+  .track s.done { background:var(--lilac); }
+
+  /* step slide body */
+  .step-head { display:flex; align-items:flex-end; gap:30px; margin-top:70px; }
+  h2 { font-size:92px; font-weight:700; line-height:1.15; }
+  .body { margin-top:44px; font-size:50px; font-weight:400; line-height:1.6; }
+  .body strong { font-weight:700; }
+  .chips { margin-top:48px; display:flex; flex-wrap:wrap; gap:16px; }
+  .chip { font-family:'Space Grotesk', sans-serif; direction:ltr; font-weight:500; font-size:36px; padding:12px 26px;
+          border-radius:999px; background:rgba(124,58,237,.26); border:2px solid rgba(124,58,237,.9); }
+  .note { margin-top:34px; font-size:32px; color:rgba(255,255,255,.62); line-height:1.5; }
+
+  /* cover */
+  .cover-kicker { margin-top:120px; font-size:44px; font-weight:600; color:var(--lilac); }
+  .cover-title { margin-top:26px; font-size:118px; font-weight:700; line-height:1.18; }
+  .cover-sub { margin-top:40px; font-size:56px; font-weight:600; }
+  .swipe { margin-top:56px; display:inline-flex; align-self:flex-start; align-items:center; gap:16px; font-size:44px; font-weight:700;
+           background:var(--volt); color:var(--carbon); padding:16px 34px; border-radius:999px; }
+  .path { margin-top:70px; display:flex; flex-wrap:wrap; gap:14px 0; align-items:center; font-size:36px; font-weight:600; color:var(--lilac); }
+  .path span { white-space:nowrap; }
+  .path em { font-style:normal; color:var(--volt); margin:0 14px; }
+
+  /* end slide */
+  .end-title { margin-top:110px; font-size:92px; font-weight:700; line-height:1.2; }
+  .end-list { margin-top:46px; font-size:50px; line-height:1.7; }
+  .cta { margin-top:70px; display:flex; flex-direction:column; gap:22px; }
+  .cta div { font-size:48px; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<!-- 1. cover -->
+<section class="slide" data-i="0">
+  <div class="top"><span>كارير · خطوة بخطوة</span><span class="mark">f<i></i></span></div>
+  <div class="cover-kicker">بتفتح Excel كل يوم؟</div>
+  <div class="cover-title">من مستخدم <span class="en">Excel</span>…<br>لـ <span class="v">محلل بيانات</span></div>
+  <div class="cover-sub">تتعلم إيه؟ وبأنهي ترتيب؟</div>
+  <div class="swipe">اسحب <span class="en">←</span></div>
+  <div class="path">
+    <span>تنضيف</span><em>●</em><span>فورمولات</span><em>●</em><span>Pivot</span><em>●</em><span>Dashboard</span><em>●</em><span>Insight</span><em>●</em><span>بورتفوليو</span>
+  </div>
+  <div class="foot"><div class="brand">فهمنـا تك</div><div class="en l" style="font-size:30px">Learn live. Build for real.</div></div>
+</section>
+
+<!-- 2..7 steps -->
+<section class="slide" data-i="1" data-step="1">
+  <div class="top"><span>الخطوة 1 من 6</span><span class="mark">f<i></i></span></div>
+  <div class="step-head"><div class="num">01</div><h2>نضّف الداتا</h2></div>
+  <div class="body">الداتا عمرها ما بتيجي نضيفة: مسافات زيادة، تواريخ متلخبطة، صفوف متكررة.<br><strong>تحليل على داتا مش نضيفة = نتيجة غلط.</strong></div>
+  <div class="chips"><span class="chip">TRIM</span><span class="chip">Remove Duplicates</span><span class="chip">Text to Columns</span><span class="chip">Power Query</span></div>
+  <div class="foot"><div class="track"></div><div class="brand">فهمنـا تك</div></div>
+</section>
+
+<section class="slide" data-i="2" data-step="2">
+  <div class="top"><span>الخطوة 2 من 6</span><span class="mark">f<i></i></span></div>
+  <div class="step-head"><div class="num">02</div><h2>الفورمولات الأساسية</h2></div>
+  <div class="body">مش محتاج تحفظ مية فورمولا. شوية بس هتستخدمهم كل يوم تقريبًا:<br>تجمع بشروط، تعد بشروط، وتجيب قيمة من جدول تاني.</div>
+  <div class="chips"><span class="chip">IF</span><span class="chip">SUMIFS</span><span class="chip">COUNTIFS</span><span class="chip">XLOOKUP</span></div>
+  <div class="note"><span class="en">XLOOKUP</span> موجودة في <span class="en">Excel 2021</span> و<span class="en">Microsoft 365</span>. في النسخ الأقدم استخدم <span class="en">INDEX/MATCH</span>.</div>
+  <div class="foot"><div class="track"></div><div class="brand">فهمنـا تك</div></div>
+</section>
+
+<section class="slide" data-i="3" data-step="3">
+  <div class="top"><span>الخطوة 3 من 6</span><span class="mark">f<i></i></span></div>
+  <div class="step-head"><div class="num">03</div><h2><span class="en">Pivot Tables</span></h2></div>
+  <div class="body">تلخّص آلاف الصفوف في ثواني، وتجاوب على أسئلة زي:<br><span class="l">أنهي منتج بيبيع أكتر؟ في أنهي شهر؟ في أنهي فرع؟</span></div>
+  <div class="chips"><span class="chip">PivotTable</span><span class="chip">PivotChart</span><span class="chip">Group by Date</span></div>
+  <div class="foot"><div class="track"></div><div class="brand">فهمنـا تك</div></div>
+</section>
+
+<section class="slide" data-i="4" data-step="4">
+  <div class="top"><span>الخطوة 4 من 6</span><span class="mark">f<i></i></span></div>
+  <div class="step-head"><div class="num">04</div><h2>اعمل <span class="en">Dashboard</span></h2></div>
+  <div class="body">أهم الأرقام في صفحة واحدة، واللي بيقراها يفلتر بنفسه.<br><strong>القاعدة: كل <span class="en">Chart</span> بيجاوب على سؤال واحد.</strong></div>
+  <div class="chips"><span class="chip">Charts</span><span class="chip">Slicers</span><span class="chip">KPIs</span></div>
+  <div class="foot"><div class="track"></div><div class="brand">فهمنـا تك</div></div>
+</section>
+
+<section class="slide" data-i="5" data-step="5">
+  <div class="top"><span>الخطوة 5 من 6</span><span class="mark">f<i></i></span></div>
+  <div class="step-head"><div class="num">05</div><h2>من الأرقام<br><span style="white-space:nowrap">لـ <span class="en">Insight</span></span></h2></div>
+  <div class="body">مش كفاية تقول «المبيعات نزلت».<br>قول: <span class="v">نزلت قد إيه؟ فين؟ ليه؟</span><br>و<strong>نعمل إيه</strong> بعد كده؟</div>
+  <div class="foot"><div class="track"></div><div class="brand">فهمنـا تك</div></div>
+</section>
+
+<section class="slide" data-i="6" data-step="6">
+  <div class="top"><span>الخطوة 6 من 6</span><span class="mark">f<i></i></span></div>
+  <div class="step-head"><div class="num">06</div><h2>ابني بورتفوليو</h2></div>
+  <div class="body">اعمل 2–3 مشاريع على داتا مفتوحة، واكتب لكل مشروع:<br><span class="l">المشكلة ← عملت إيه ← طلعت بإيه</span><br>ده اللي بيوري إنك بتعرف تفكر، مش بس تعمل <span class="en">Charts</span>.</div>
+  <div class="chips"><span class="chip">Public datasets</span><span class="chip">Case study</span></div>
+  <div class="foot"><div class="track"></div><div class="brand">فهمنـا تك</div></div>
+</section>
+
+<!-- 8. end -->
+<section class="slide" data-i="7">
+  <div class="top"><span>وبعد <span class="en">Excel</span>؟</span><span class="mark">f<i></i></span></div>
+  <div class="end-title">الخطوة اللي بعدها…</div>
+  <div class="end-list">
+    <div><span class="en v">SQL</span>: علشان تسحب الداتا بنفسك من قواعد البيانات.</div>
+    <div><span class="en v">Power BI</span>: للداشبوردات الأكبر والتقارير اللي بتتحدث لوحدها.</div>
+    <div class="l">خطوة خطوة… مش كله مرة واحدة.</div>
+  </div>
+  <div class="cta">
+    <div>🔖 احفظ البوست علشان ترجعله</div>
+    <div>💬 قولّنا: إنت واقف عند أنهي خطوة؟</div>
+  </div>
+  <div class="foot"><div class="brand"><span class="mark">f<i></i></span>فهمنـا تك</div><div class="en l" style="font-size:30px">Learn live. Build for real.</div></div>
+</section>
+
+<script>
+  // progress track: 6 nodes, right to left; current step highlighted
+  document.querySelectorAll('.slide[data-step]').forEach(s => {
+    const n = +s.dataset.step, t = s.querySelector('.track');
+    for (let i = 1; i <= 6; i++) {
+      const b = document.createElement('b'); b.className = i < n ? 'done' : i === n ? 'now' : '';
+      t.appendChild(b);
+      if (i < 6) { const l = document.createElement('s'); l.className = i < n ? 'done' : ''; t.appendChild(l); }
+    }
+  });
+  window.render = i => document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', +s.dataset.i === Math.round(i)));
+  window.__ready = document.fonts.ready.then(() => { render(0); return true; });
+  window.DUR = 0.01;
+</script>
+</body>
+</html>
