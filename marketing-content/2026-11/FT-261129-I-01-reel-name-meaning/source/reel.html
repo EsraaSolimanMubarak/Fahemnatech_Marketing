@@ -5,13 +5,13 @@
 <title>FT-261129 Reel v3: ريبورت المدير (1-on-1 chat)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Noto+Color+Emoji&display=block" rel="stylesheet">
 <style>
   :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { width:1080px; height:1920px; overflow:hidden; background:var(--carbon); }
-  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
-  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  body { font-family:'IBM Plex Sans Arabic', 'Noto Color Emoji', sans-serif; color:var(--white); position:relative; }
+  .en { font-family:'Space Grotesk', 'Noto Color Emoji', sans-serif; direction:ltr; unicode-bidi:isolate; }
   .v { color:var(--volt); } .l { color:var(--lilac); }
   #glow { position:absolute; width:1600px; height:1600px; left:-260px; top:-160px;
           background:radial-gradient(circle, rgba(124,58,237,.40) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
@@ -19,15 +19,15 @@
   .txt { position:absolute; left:70px; right:70px; text-align:center; direction:rtl; will-change:transform,opacity; }
 
   /* top area (between the 150px safe line and the phone) */
-  #cap1 { top:172px; font-size:58px; font-weight:700; white-space:nowrap; }
-  .chip { position:absolute; top:168px; left:0; right:0; display:flex; justify-content:center; will-change:transform,opacity; }
+  #cap1 { top:194px; font-size:64px; font-weight:700; white-space:nowrap; left:10px; right:10px; }
+  .chip { position:absolute; top:192px; left:0; right:0; display:flex; justify-content:center; will-change:transform,opacity; }
   .chip > div { display:flex; align-items:center; gap:18px; direction:rtl; font-size:52px; font-weight:700; padding:12px 34px 14px;
                 border-radius:999px; background:rgba(255,255,255,.07); border:2px solid rgba(196,181,253,.35); }
-  #clockNum { font-family:'Space Grotesk', sans-serif; direction:ltr; font-weight:700; min-width:170px; text-align:center; }
+  #clockNum { font-weight:700; }
   #chipFound > div { background:rgba(124,58,237,.35); border-color:var(--violet); }
 
   /* phone */
-  #phone { position:absolute; left:90px; top:290px; width:900px; height:1210px; border-radius:58px; overflow:hidden;
+  #phone { position:absolute; left:90px; top:318px; width:900px; height:1182px; border-radius:58px; overflow:hidden;
            background:#171717; border:2px solid rgba(255,255,255,.10); box-shadow:0 40px 120px rgba(0,0,0,.55), 0 0 90px rgba(124,58,237,.25);
            transform-origin:50% 40%; will-change:transform,opacity; }
   #head { position:absolute; left:0; right:0; top:0; height:130px; display:flex; align-items:center; gap:24px; padding:0 34px;
@@ -51,7 +51,7 @@
        font-size:44px; line-height:1.45; }
   .me .b { background:var(--violet); border-top-right-radius:34px; border-top-left-radius:10px; }
   .b b { font-weight:700; }
-  .old .b { opacity:.55; }
+  .old .b { opacity:.38; }
   .pill { font-size:30px; padding:10px 26px; border-radius:999px; background:rgba(255,255,255,.08); color:rgba(255,255,255,.75); }
   .dots { display:flex; gap:12px; padding:10px 6px 4px; direction:ltr; }
   .dots i { width:16px; height:16px; border-radius:50%; background:#fff; display:block; }
@@ -91,15 +91,15 @@
   #mark i { width:64px; height:64px; border-radius:50%; background:var(--volt); display:inline-block; box-shadow:0 0 40px rgba(198,244,50,.5); }
   #name { top:760px; font-size:150px; font-weight:700; line-height:1.2; }
   #mean { top:990px; font-size:52px; font-weight:600; white-space:nowrap; left:30px; right:30px; }
-  #tease { top:1140px; font-size:96px; font-weight:700; }
-  #tease2 { top:1290px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:48px; color:var(--lilac); direction:ltr; letter-spacing:.04em; }
+  #tease { top:1130px; font-size:70px; font-weight:700; white-space:nowrap; left:20px; right:20px; }
+  #tease2 { top:1262px; font-size:42px; font-weight:600; color:var(--lilac); white-space:nowrap; left:20px; right:20px; }
 
 
   /* before → after transformation */
   #chipBefore > div { background:rgba(255,255,255,.07); }
   #chipAfter > div { background:rgba(124,58,237,.35); border-color:var(--violet); }
-  #big { position:absolute; left:70px; width:940px; top:570px; opacity:0; will-change:transform,opacity; }
-  #big .sheet2 { width:940px; background:#f4f4f6; border-radius:26px; overflow:hidden; color:#1b1b1b; direction:ltr;
+  #big { position:absolute; left:90px; width:900px; top:570px; opacity:0; will-change:transform,opacity; }
+  #big .sheet2 { width:900px; background:#f4f4f6; border-radius:26px; overflow:hidden; color:#1b1b1b; direction:ltr;
                  font-family:'Space Grotesk', sans-serif; box-shadow:0 30px 90px rgba(0,0,0,.55); position:relative; }
   #big .fx2 { height:70px; display:flex; align-items:center; gap:16px; padding:0 24px; background:#e6e6ea; font-size:32px; color:#444; }
   #big .fx2 b { font-style:italic; color:#6b6b75; font-weight:500; }
@@ -115,15 +115,19 @@
   #big .tabs2 span { padding:6px 16px; border-radius:8px; background:#fff; color:#444; }
   #big .tabs2 span.more { background:#7C3AED; color:#fff; font-weight:700; }
   #scan { position:absolute; left:0; right:0; height:10px; background:var(--violet); box-shadow:0 0 34px 10px rgba(124,58,237,.75); opacity:0; }
-  #screen { position:absolute; left:50px; width:980px; top:600px; padding:14px; border-radius:30px; background:#0d0d0f;
+  #screen { position:absolute; left:90px; width:900px; top:610px; padding:14px; border-radius:30px; background:#0d0d0f;
             border:2px solid rgba(255,255,255,.12); box-shadow:0 40px 120px rgba(0,0,0,.6), 0 0 120px rgba(124,58,237,.35);
             opacity:0; will-change:transform,opacity; transform-origin:50% 60%; }
-  #screen .view { position:relative; width:948px; height:543px; border-radius:18px; overflow:hidden; background:#f3f3ef; }
-  #zoom { position:absolute; inset:0; transform-origin:37.5% 43.9%; will-change:transform; }
-  #zoom img { width:100%; height:100%; display:block; }
-  #hl { position:absolute; left:7.4%; top:26.3%; width:60.2%; height:35.1%; border:7px solid var(--violet); border-radius:20px; opacity:0; }
+  #screen .view { position:relative; width:872px; height:499px; border-radius:18px; overflow:hidden; background:#f3f3ef; }
+  .pg { position:absolute; inset:0; will-change:transform; }
+  .pg .z { position:absolute; inset:0; transform-origin:0 0; will-change:transform; }
+  .pg img { width:100%; height:100%; display:block; }
+  .pg .hl { position:absolute; border:7px solid var(--violet); border-radius:20px; opacity:0; }
+  #grid { position:absolute; left:90px; width:900px; top:610px; height:532px; opacity:0; }
+  #grid .gc { position:absolute; width:443px; height:259px; border-radius:16px; overflow:hidden; background:#0d0d0f; padding:6px;
+              border:2px solid rgba(255,255,255,.12); box-shadow:0 20px 60px rgba(0,0,0,.55), 0 0 60px rgba(124,58,237,.25); will-change:transform,opacity; }
+  #grid .gc img { width:100%; height:100%; display:block; border-radius:10px; }
   #scrCap { top:1225px; font-size:48px; font-weight:700; white-space:nowrap; left:20px; right:20px; }
-  #scrNote { top:1315px; font-size:30px; color:var(--lilac); }
   /* cover only */
   #dim { position:absolute; inset:0; background:rgba(17,17,17,.9); opacity:0; }
   #cv1 { top:640px; font-size:96px; font-weight:700; white-space:nowrap; left:20px; right:20px; opacity:0; }
@@ -138,10 +142,10 @@
 <div id="flash"></div>
 
 <div id="cap1" class="txt">المدير: عايز الريبورت كمان ساعة 🙂</div>
-<div id="chipClock" class="chip"><div>⏳ فاضل <span id="clockNum">60:00</span></div></div>
+<div id="chipClock" class="chip"><div>⏳ فاضل <span id="clockNum">ساعة</span></div></div>
 <div id="chipFound" class="chip"><div>👀 لقينا حد يفهمنا</div></div>
 <div id="chipBefore" class="chip"><div>قبل 😵</div></div>
-<div id="chipAfter" class="chip"><div>بعد ✨ ريبورت جاهز</div></div>
+<div id="chipAfter" class="chip"><div>بعد ما فهمنا ✨</div></div>
 
 <div id="phone">
   <div id="head">
@@ -150,15 +154,14 @@
   </div>
   <div id="body">
     <div class="it date" data-in="-1"><div class="pill">امبارح</div></div>
-    <div class="it old" data-in="-1"><div class="b">الاجتماع بكرة 9 الصبح ☕</div></div>
-    <div class="it old" data-in="-1"><div class="b">والريبورت الشهري عليكي المرة دي 😅</div></div>
+    <div class="it old" data-in="-1"><div class="b">الريبورت الشهري عليكي المرة دي 😅</div></div>
     <div class="it me old" data-in="-1"><div class="b">ماشي… سهلة إن شاء الله 😌</div></div>
     <div class="it old" data-in="-1"><div class="b">هنشوف 😏</div></div>
     <div class="it date" data-in="-1"><div class="pill">النهارده</div></div>
-    <div class="it me" data-in="-1"><div class="b">أحمد… المدير عايز ريبورت المبيعات كمان ساعة 😰</div></div>
+    <div class="it me" data-in="-1"><div class="b">أحمد الحقني 😰 ريبورت المبيعات لازم يتسلّم كمان ساعة</div></div>
 
     <div class="it" data-in="0.3" data-out="1.2"><div class="b"><div class="dots"><i></i><i></i><i></i></div></div></div>
-    <div class="it" data-in="1.2"><div class="b">الفايل اللي اسمه…<br><span class="file"><i>X</i>Final_Final_v7.xlsx</span> 💀</div></div>
+    <div class="it" data-in="1.2"><div class="b">الفايل اللي اسمه…؟ 💀<br><span class="file"><i>X</i>Final_Final_v7.xlsx</span></div></div>
     <div class="it me" data-in="2.4"><div class="b">هو 😩 فاتحاه من الصبح ومش فاهمة منه حاجة</div></div>
     <div class="it me" data-in="3.6"><div class="b shot"><div class="sheet">
       <div class="grid">
@@ -184,7 +187,7 @@
       <div class="meta"><div class="t">فهمنـا تك</div><div class="d">بنشرحهالك… لحد ما تقول: فهمت. خلاص.</div><div class="s">أكاديمية داتا · لايف</div></div>
     </div></div></div>
     <div class="it" data-in="13.0"><div class="b">اسمهم كده حرفيًا 😂</div></div>
-    <div class="it me" data-in="13.8"><div class="b">ده متفصّل علينا 😂👌</div></div>
+    <div class="it me" data-in="13.5"><div class="b">ده متفصّل علينا 😂👌</div></div>
   </div>
   <div id="input"><div id="field">اكتب رسالة…</div><div id="send"></div></div>
 </div>
@@ -196,14 +199,14 @@
   <div class="tabs2" id="tabs2"></div>
   <div id="scan"></div>
 </div></div>
-<div id="screen"><div class="view"><div id="zoom"><img src="assets/dashboard-overview.png" alt=""><div id="hl"></div></div></div></div>
+<div id="screen"><div class="view" id="view"></div></div>
+<div id="grid"></div>
 <div id="scrCap" class="txt">المبيعات والإعلانات شهر بشهر… في صفحة واحدة 📊</div>
-<div id="scrNote" class="txt">مثال: داشبورد <span class="en">Power BI</span> · شركة وهمية</div>
 <div id="mark" class="txt"><span class="mk">f<i></i></span></div>
 <div id="name" class="txt">فهمنـا تك</div>
 <div id="mean" class="txt">بنشرحهالك… لحد ما تقول: <b>فهمت. خلاص.</b></div>
-<div id="tease" class="txt">استنونا… 👀</div>
-<div id="tease2" class="txt">Stay tuned.</div>
+<div id="tease" class="txt">تابعنا… حاجة جاية قريب 👀</div>
+<div id="tease2" class="txt">قولّنا في الكومنتات: إيه أغرب اسم فايل شفته؟ 👇</div>
 
 <div id="dim"></div>
 <div id="cv1" class="txt">الريبورت كمان ساعة 😰</div>
@@ -221,16 +224,25 @@ const win = (t, s, e, fi = .3, fo = .3) => Math.min(fi ? eo(prog(t, s, fi)) : (t
 const set = (id, o, ty = 0, sc = 1) => { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${ty}px) scale(${sc})`; };
 
 // Timeline is locked to the music: 100 BPM → beat 0.6 s, bar 2.4 s. Reveal on bar 5 (12.0 s).
-const DUR = 26.4;
-const T = { clock: 2.4, reveal: 12.0, out: 14.7, end: 21.6, loop: DUR - 0.6 };
+const DUR = 30.0;
+const T = { clock: 2.4, reveal: 12.0, out: 14.7, end: 25.2, loop: DUR - 0.6 };
 // before → after scene (locked to bars: sweep riser 15.6–16.65, second hit on bar 7 = 16.8 s)
-const X = { sheetIn: 14.8, sweep0: 15.6, sweep1: 16.6, morph: 16.8, push0: 17.8, push: 1.6, hl: 18.6, back: 20.2, out: 20.8 };
+const X = { sheetIn: 14.8, sweep0: 15.6, sweep1: 16.6, morph: 16.8, grid: 22.8, out: 24.9 };
+// dashboard tour: one visual per report page, landing on the beat (100 BPM → 0.6 s)
+// box = the visual's card in page fractions (left, top, width, height)
+const PAGES = [
+  { img: 'assets/dashboard-overview.png',  sw: 16.8, z0: 17.35, z1: 18.75, box: [.0756, .268, .5856, .342], s: 1.7, dy: 50, cap: 'المبيعات والإعلانات شهر بشهر 📊' },
+  { img: 'assets/dashboard-channels.png',  sw: 19.2, z0: 19.4,  z1: 20.75, box: [.6755, .268, .3046, .342], cap: 'من الإعلان… لحد الأوردر 🛒' },
+  { img: 'assets/dashboard-ramadan.png',   sw: 21.0, z0: 21.2,  z1: 22.4,  box: [.0756, .268, .5856, .342], cap: 'رمضان: أنهي قناة بتكسب أكتر؟ 🌙' },
+];
+const GRID_IMGS = ['assets/dashboard-overview.png', 'assets/dashboard-channels.png', 'assets/dashboard-ramadan.png', 'assets/dashboard-customers.png'];
+const VW = 872, VH = 499;
 const MESSY = [['Q1', '#REF!', '???', '#N/A', '4,2O0'], ['=SUM(', '', '#DIV/0!', 'old', '17%'],
                ['#REF!', "don't", '#VALUE!', '', '#REF!'], ['total?', '#N/A', '', '#REF!', '=A1*']];
 const CLEAN = [['Month', 'Net Sales', 'Ad Spend', 'ROAS', 'Orders'], ['Jan', '3.1M', '0.6M', '5.2', '1,420'],
                ['Feb', '3.4M', '0.7M', '4.9', '1,510'], ['Mar', '7.9M', '1.6M', '4.9', '3,080']];
 const ROT = [-1.6, 1.2, -1.0, 1.5], OFF = [-14, 18, -10, 12];
-let BROWS = [];
+let BROWS = [], PG = [], GC = [];
 const TYPING = [[0.3, 1.2], [4.5, 5.0], [5.3, 6.0], [7.8, 9.0], [10.6, 12.0]];
 
 let ITEMS = [], BODY_H = 0;
@@ -255,17 +267,29 @@ function chat(t) {
     it.el.querySelectorAll('.err').forEach((c, k) => c.style.opacity = .55 + .45 * Math.max(0, Math.sin(t * 6 - k * .7)));
   }
   $('status').textContent = TYPING.some(([a, b]) => t >= a && t < b) ? 'بيكتب…' : 'متصل الآن';
+  const vu = prog(t, T.reveal, .3);
+  document.querySelectorAll('#body .v').forEach(e => e.style.color = `rgb(${198 + 57 * vu},${244 + 11 * vu},${50 + 205 * vu})`);
 }
 // countdown from 60:00 that speeds up (quadratic) until the reveal freezes it at 15:00
 function clock(t) {
+  // "فاضل ساعة" → minutes, speeding up (quadratic) until the reveal freezes it at a quarter of an hour
   const u = prog(t, T.clock, T.reveal - T.clock);
-  const left = Math.round(3600 - 2700 * u * u);
-  const m = Math.floor(left / 60), s = left % 60;
-  $('clockNum').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-  const urgency = u;                                             // chip shakes a little more as time runs out
-  return Math.sin(t * 40) * 3 * urgency * urgency;
+  const m = Math.round(60 - 45 * u * u);
+  const words = { 60: 'ساعة', 45: '45 دقيقة', 30: 'نص ساعة', 15: 'ربع ساعة' };
+  $('clockNum').textContent = words[m] || (m <= 10 ? `${m} دقايق` : `${m} دقيقة`);
+  return Math.sin(t * 40) * 3 * u * u;
 }
 
+function buildPages() {
+  const v = $('view'), g = $('grid');
+  PG = PAGES.map(P => {
+    const el = document.createElement('div'); el.className = 'pg';
+    const [l, tp, w, h] = P.box;
+    el.innerHTML = `<div class="z"><img src="${P.img}" alt=""><div class="hl" style="left:${l * 100}%;top:${tp * 100}%;width:${w * 100}%;height:${h * 100}%"></div></div>`;
+    v.appendChild(el); return el;
+  });
+  GC = GRID_IMGS.map(src => { const c = document.createElement('div'); c.className = 'gc'; c.innerHTML = `<img src="${src}" alt="">`; g.appendChild(c); return c; });
+}
 function buildBig() {
   const wrap = $('brows');
   wrap.innerHTML = '<div class="brow hdr"><div class="hd"></div>' + 'ABCDE'.split('').map(c => `<div class="hd">${c}</div>`).join('') + '</div>';
@@ -300,20 +324,50 @@ function scene(t) {
   scan.style.top = (70 + 52 + su * (BROWS.length * 106)) + 'px';
   scan.style.opacity = t >= X.sweep0 && t <= X.sweep1 + .1 ? 1 : 0;
 
-  // the dashboard screen
+  // the dashboard screen: a short tour across the report pages
   const sc = $('screen');
-  const inS = eo(prog(t, X.morph, .8)), outS = eio(prog(t, X.out, .6));
+  const inS = eo(prog(t, X.morph, .8)), outS = eio(prog(t, X.grid, .3));
   sc.style.opacity = eo(prog(t, X.morph, .35)) * (1 - outS);
-  sc.style.transform = `perspective(1800px) rotateX(${(1 - inS) * 16}deg) scale(${(.86 + .14 * inS) * (1 - .06 * outS)}) translateY(${(1 - inS) * 60}px)`;
-  sc.style.filter = outS > 0 ? `blur(${outS * 8}px)` : 'none';
-  const z = 1 + .75 * eio(prog(t, X.push0, X.push)) - .75 * eio(prog(t, X.back, .6));
-  $('zoom').style.transform = `scale(${z})`;
-  const h = eo(prog(t, X.hl, .3)) * (1 - prog(t, X.back, .3));
-  const hl = $('hl');
-  hl.style.opacity = h;
-  hl.style.boxShadow = `0 0 0 4000px rgba(17,17,17,${.5 * h}), 0 0 40px rgba(124,58,237,${.8 * h})`;
-  set('scrCap', win(t, X.hl, X.out + .1), (1 - eo(prog(t, X.hl, .4))) * 20);
-  set('scrNote', win(t, X.morph + .3, X.out + .1));
+  sc.style.transform = `perspective(1800px) rotateX(${(1 - inS) * 16}deg) scale(${(.86 + .14 * inS) * (1 - .1 * outS)}) translateY(${(1 - inS) * 60}px)`;
+  // page position: slides to the next page 0.2 s before each switch so it lands on the beat
+  let pos = 0;
+  for (let k = 1; k < PAGES.length; k++) pos += eio(prog(t, PAGES[k].sw - .2, .4));
+  let capIdx = -1, capO = 0;
+  PAGES.forEach((P, i) => {
+    const el = PG[i];
+    el.style.transform = `translateX(${(i - pos) * 104}%)`;
+    el.style.visibility = Math.abs(i - pos) < 1.02 ? 'visible' : 'hidden';
+    const [l, tp, w, h] = P.box, bx = l * VW, by = tp * VH, bw = w * VW, bh = h * VH;
+    const sMax = P.s || Math.min(VW / bw, VH / bh) * .88, cx = bx + bw / 2, cy = by + bh / 2 + (P.dy || 0);
+    const tx = VW / 2 - sMax * cx, ty = VH / 2 - sMax * cy;
+    const z = eio(prog(t, P.z0, .45)) - eio(prog(t, P.z1, .3));
+    el.querySelector('.z').style.transform = `translate(${tx * z}px, ${ty * z}px) scale(${1 + (sMax - 1) * z})`;
+    const hl = eo(prog(t, P.z0 + .3, .25)) * (1 - prog(t, P.z1, .2));
+    const box = el.querySelector('.hl');
+    box.style.opacity = hl;
+    box.style.boxShadow = `0 0 0 4000px rgba(17,17,17,${.82 * hl}), 0 0 40px rgba(124,58,237,${.8 * hl})`;
+    const co = win(t, P.z0 + .2, P.z1 + .25, .25, .2);
+    if (co > capO) { capO = co; capIdx = i; }
+  });
+  // finale: the four pages spread into a 2×2 grid
+  const g = $('grid'), gIn = prog(t, X.grid, .5), gOut = eio(prog(t, X.out, .4));
+  g.style.opacity = (t >= X.grid ? 1 : 0) * (1 - gOut);
+  g.style.filter = gOut > 0 ? `blur(${gOut * 8}px)` : 'none';
+  GC.forEach((c, i) => {
+    const u = back(prog(t, X.grid + i * .08, .45));
+    const col = i % 2, row = Math.floor(i / 2);
+    const x = col * 457, y = row * 273;
+    const fx = 228, fy = 136;                                   // start from the centre (where the screen was)
+    c.style.left = (fx + (x - fx) * eo(prog(t, X.grid + i * .08, .45))) + 'px';
+    c.style.top = (fy + (y - fy) * eo(prog(t, X.grid + i * .08, .45))) + 'px';
+    c.style.opacity = eo(prog(t, X.grid + i * .08, .25));
+    c.style.transform = `scale(${.7 + .3 * u})`;
+  });
+  const cap = $('scrCap');
+  const gridCapO = win(t, X.grid + .15, X.out + .2, .3, .3);
+  if (gridCapO > 0) { cap.textContent = 'نفس الداتا… بس مفهومة ✨'; set('scrCap', gridCapO, (1 - eo(prog(t, X.grid + .15, .4))) * 20); }
+  else if (capIdx >= 0) { cap.textContent = PAGES[capIdx].cap; set('scrCap', capO, (1 - eo(prog(t, PAGES[capIdx].z0 + .2, .4))) * 20); }
+  else set('scrCap', 0);
   set('chipBefore', win(t, X.sheetIn + .1, X.sweep1 + .1, .25, .2));
   set('chipAfter', win(t, X.morph, X.out + .2, .3, .3), 0, .9 + .1 * back(prog(t, X.morph, .45)));
 }
@@ -349,10 +403,10 @@ function render(t) {
 
   const endO = s => looping ? 1 - loopIn : win(t, s, DUR + 1, .4);
   set('mark', endO(T.end), 0, .7 + .3 * back(prog(t, T.end, .5)));
-  set('name', endO(T.end + .6), (1 - eo(prog(t, T.end + .6, .45))) * 36, 1 + .04 * Math.sin(prog(t, T.end + .6, .4) * Math.PI));
+  set('name', endO(T.end + .4), (1 - eo(prog(t, T.end + .4, .45))) * 36, 1 + .04 * Math.sin(prog(t, T.end + .4, .4) * Math.PI));
   set('mean', endO(T.end + 1.2), (1 - eo(prog(t, T.end + 1.2, .4))) * 24);
-  set('tease', endO(T.end + 2.4), (1 - eo(prog(t, T.end + 2.4, .45))) * 30, .9 + .1 * back(prog(t, T.end + 2.4, .45)));
-  set('tease2', endO(T.end + 3.0));
+  set('tease', endO(T.end + 2.0), (1 - eo(prog(t, T.end + 2.0, .45))) * 30, .9 + .1 * back(prog(t, T.end + 2.0, .45)));
+  set('tease2', endO(T.end + 2.5), (1 - eo(prog(t, T.end + 2.5, .4))) * 20);
 }
 
 function cover() {
@@ -360,10 +414,12 @@ function cover() {
   ['cap1', 'chipClock', 'chipFound'].forEach(id => $(id).style.opacity = 0);
   ['dim', 'cv1', 'cv2', 'cv3'].forEach(id => $(id).style.opacity = 1);
   $('phone').style.filter = 'blur(14px)';
+  const fl = $('flash'); fl.style.opacity = 1; fl.style.zIndex = 1; ['cv1', 'cv2', 'cv3'].forEach(id => $(id).style.zIndex = 2);
 }
 
-const IMG = new Promise(r => { const i = document.querySelector('#zoom img'); i.complete ? r() : (i.onload = r, i.onerror = r); });
-window.__ready = Promise.all([document.fonts.ready, IMG]).then(() => { buildBig(); measure(); render(0); return true; });
+buildPages();
+const IMGS = Promise.all([...document.querySelectorAll('#view img, #grid img')].map(i => i.complete ? 1 : new Promise(r => { i.onload = r; i.onerror = r; })));
+window.__ready = Promise.all([document.fonts.ready, IMGS]).then(() => { buildBig(); measure(); render(0); return true; });
 window.render = render; window.cover = cover; window.DUR = DUR;
 </script>
 </body>
