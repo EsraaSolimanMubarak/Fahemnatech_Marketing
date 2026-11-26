@@ -5,6 +5,7 @@
 //   node render-reel.mjs <page.html> <outDir> [--fps 30] [--only 0,2.5,6] [--cover cover.png]
 //   --only  renders just those times (seconds) as check-NN.png, for proofing
 //   --cover also renders window.cover() to the given file
+//   --size  viewport WxH (default 1080x1920), e.g. 1080x1350 for a 4:5 still
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -17,6 +18,7 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const fps = Number(opt('--fps', 30));
 const only = opt('--only', null);
 const coverPath = opt('--cover', null);
+const [W, H] = opt('--size', '1080x1920').split('x').map(Number);
 mkdirSync(out, { recursive: true });
 
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -24,7 +26,7 @@ const port = 9300 + Math.floor(Math.random() * 500);
 const profile = mkdtempSync(join(tmpdir(), 'reel-chrome-'));
 const chrome = spawn(CHROME, [
   '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
-  '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1080,1920',
+  '--hide-scrollbars', '--force-device-scale-factor=1', `--window-size=${W},${H}`,
   '--disable-gpu', '--no-first-run', 'about:blank',
 ], { stdio: 'ignore' });
 
@@ -47,12 +49,12 @@ const evaluate = async expr => {
   return r.result?.result?.value;
 };
 const shot = async file => {
-  const r = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 1080, height: 1920, scale: 1 } });
+  const r = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: W, height: H, scale: 1 } });
   writeFileSync(file, Buffer.from(r.result.data, 'base64'));
 };
 
 await send('Page.enable');
-await send('Emulation.setDeviceMetricsOverride', { width: 1080, height: 1920, deviceScaleFactor: 1, mobile: false });
+await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url: pathToFileURL(page).href });
 for (let i = 0; i < 100; i++) { if (await evaluate('document.readyState') === 'complete') break; await sleep(100); }
 await evaluate('window.__ready');
