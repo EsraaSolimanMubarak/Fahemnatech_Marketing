@@ -1,123 +1,116 @@
-# Reel #1: «جروب الدفعة» (group chat): where our name comes from
+# Reel #1: «ريبورت المدير» (1-on-1 chat teaser)
 
 | | |
 |---|---|
 | **Codes** | Instagram `FT-261129-I-01` · Facebook `FT-261129-F-01` · TikTok `FT-261129-T-01` · YouTube `FT-261129-Y-01` |
 | **Post** | Sun 29 Nov 2026, 20:30 Cairo, the same video on all 4 platforms |
-| **Pillar / goal** | Behind the scenes · brand awareness, follows, tags and comments (our first public Reel) |
-| **Build** | Animated in code (HTML → PNG frames → MP4), 1080×1920, 30 fps, **20 s**; synced sound effects; **no music, no voice-over** |
-| **Version** | v2, Direction B chosen by the marketing manager (it replaces v1, the "volt dot" concept, which is in git history) |
+| **Pillar / goal** | Behind the scenes (brand teaser) · awareness, follows, comments |
+| **Build** | Animated in code, 1080×1920, 30 fps, **21.6 s**; **original music** + synced sound effects; no voice-over |
+| **Version** | v3, idea 1 «ريبورت المدير» (chosen by the marketing manager). v1 (dot) and v2 (group chat) are in git history |
 | **Status** | DRAFT, waiting for approval (`approved.txt` is empty) |
+
+**Story:** مي (you) and her colleague أحمد. The manager wants the sales report in an hour; the file is
+`Final_Final_v7.xlsx`, made by someone who left two years ago. **No solution is given.** أحمد: «لو عايزين
+الحل، لازم نلاقي حد يفهمنا» → shares the **فهمنـا تك** card → logo → «استنونا… 👀 Stay tuned.»
 
 ## Files
 
 | File | What |
 |---|---|
-| `reel.mp4` | **Post this one**: video + quiet sound effects (not in git) |
-| `reel-silent.mp4` | The same video with a silent track, as a backup (not in git) |
-| `cover.png` | Cover frame 1080×1920; the key content sits inside the 4:5 grid crop |
-| `preview-sheet.png` | 8 frames for a quick review |
-| `source/reel.html` | Animation source (chat script, timings, Pivot demo) |
-| `source/cues.json` | Sound-effect cues (used by `marketing-content/tools/sfx.mjs`) |
+| `reel.mp4` | **Post this one**: video + original music + sound effects, loudness −13.7 LUFS (not in git) |
+| `reel-no-music.mp4` | The same video with sound effects only, if you prefer to add music in the app (not in git) |
+| `reel-silent.mp4` | No audio, as a backup (not in git) |
+| `cover.png` · `preview-sheet.png` | Cover (inside the 4:5 grid crop) · 8 frames for review |
+| `source/reel.html` · `source/cues.json` · `source/music.mjs` | Animation · sound-effect cues · music arrangement (`node source/music.mjs`) |
 
-Rebuild: see the `fahemnatech-motion` skill (proof → render → encode → `sfx.mjs --cues source/cues.json --gain -6`).
+## Chat script (exact)
 
-## Hook options
-
-| | First 2 seconds | Note |
+| Time | Who | On screen |
 |---|---|---|
-| **A ★ (built)** | Caption «جروب الدفعة قبل الامتحان 😅» + the newest chat message «حد فاهم الـ Pivot Table؟ 😩» | Everyone recognises the group-chat panic; it reads instantly with the sound off |
-| B | «POV: إنت في جروب الدفعة الساعة 2 بليل 😵» over the chat | Strong format but "POV" is overused |
-| C | Open straight on the big bubble «طب فهمنا!! 😭» | Punchier, but loses the setup that makes the punchline land |
+| before | — | امبارح: أحمد «الاجتماع بكرة 9 الصبح ☕» · «والريبورت الشهري عليكي المرة دي 😅» · مي «ماشي… سهلة إن شاء الله 😌» · أحمد «هنشوف 😏» |
+| 0.0 | مي | أحمد… المدير عايز ريبورت المبيعات كمان ساعة 😰 *(hook caption on top: «المدير: عايز الريبورت كمان ساعة 🙂»)* |
+| 1.2 | أحمد | الفايل اللي اسمه… 📄 Final_Final_v7.xlsx 💀 |
+| 2.4 | مي | هو 😩 فاتحاه من الصبح ومش فاهمة منه حاجة *(countdown chip starts: «⏳ فاضل 60:00», speeding up)* |
+| 3.6 | مي | *[screenshot: a messy sheet full of #REF!, #N/A, ???, and tabs "Final · Final2 · Copy of Final · DON'T TOUCH · +37"]* |
+| 4.5–6.0 | أحمد | *(typing… stops… typing again)* |
+| 6.0 | أحمد | مين اللي عامل الشيت ده أصلًا؟! 😳 |
+| 7.2 | مي | واحد ساب الشركة من سنتين 😂 |
+| 9.0 | أحمد | بصي… لو عايزين الحل، لازم نلاقي حد **يفهمنا** |
+| 10.2 | مي | يفهمنا؟ 🤔 |
+| 10.6–12.0 | أحمد | *(typing… the music builds, then a split-second of silence)* |
+| **12.0** | أحمد | **[shared card: f● فهمنـا تك · «بنشرحهالك… لحد ما تقول: فهمت. خلاص.» · أكاديمية داتا · لايف]** *(on the beat: impact, flash, chip «👀 لقينا حد يفهمنا»)* |
+| 13.2 | أحمد | اسمهم كده حرفيًا 😂 |
+| 14.1 | مي | ده متفصّل علينا 😂👌 |
+| 15.0–21.0 | — | Phone drops away → f● → «فهمنـا تك» → «بنشرحهالك… لحد ما تقول: فهمت. خلاص.» → **«استنونا… 👀»** → "Stay tuned." |
+| 21.0–21.6 | — | Cross-fade back to the first frame (loop) |
 
-You chose Direction B and asked me to build, so I used A, my recommendation.
+## Music and sound
 
-## Scene table
-
-| Time | Visual | On-screen text | Sound effect |
-|---|---|---|---|
-| 0.0–1.2 | Our own chat UI in brand colours: group «دفعة الداتا 📊». Older messages above; the newest is the question. Hook caption on top | «جروب الدفعة قبل الامتحان 😅» · كريم: «حد فاهم الـ Pivot Table؟ 😩» | message-notification blip at 0.05 s (plays again on every loop) |
-| 1.2–2.9 | Typing dots, then replies pop in | مي: «لأ والله 😅» · نور: «ولا أنا 🙃» | pop · pop |
-| 2.9–3.9 | Big bubble with a small shake | كريم: **«طب فهمنا!! 😭»** | soft thud |
-| 3.9–5.3 | System pill, caption changes | «فهمنـا تك انضم للجروب 👋» · caption «لحد ما حد شرحها صح 👀» | chime |
-| 5.3–6.9 | Violet brand bubble with the f● avatar | «بصوا: الـ Pivot Table بتاخد جدول طويل… وتلخّصهولك: كل منتج وإجمالي مبيعاته 👇» | pop |
-| 6.9–10.9 | **Pivot demo** in a bubble: 7 rows (شاي/قهوة/عصير) are colour-coded, slide together and merge into 3 rows; the totals count up to 65 / 60 / 30 (in Volt) | «7 صفوف ← 3 صفوف ⚡» | pop · 7 rising ticks · whoosh · 3 ticks · pop |
-| 10.9–13.0 | Replies; the last one has a Volt border and a pulse | مي: «اااه! طلعت سهلة 😮» · كريم: **«فهمت. خلاص ✅»** | pop · chime |
-| 13.0–13.4 | The phone drops back and blurs out | | whoosh |
-| 13.4–19.4 | Brand lockup builds | f● (placeholder logo) · «ومن «طب فهمنا!» جه اسمنا» · **«فهمنـا تك»** · «بنشرحهالك… لحد ما تقول: **فهمت. خلاص.**» · Learn live. Build for real. · «تابعنا… والداتا هتبقى مفهومة» | thud · tick · pop · tick · pop |
-| 19.4–20.0 | Cross-fade back to the opening chat (loop) | (hook) | whoosh |
-
-**Music:** not included. Add a light, upbeat, friendly track from each app's library and keep the original
-sound at ~30–50% so the effects stay audible. **No voice-over** (as requested).
+- **Music: original, composed in code** (`tools/score-chat-reveal.mjs`, no samples, so we own it). 100 BPM, locked to the
+  picture: a tense A-minor intro with a "heartbeat" kick (0–9.6 s) → a riser and snare build (9.6–11.85 s) → 0.15 s of
+  silence → **impact on the reveal (12.0 s)** → a bright, friendly C-major groove to the end → it fades so the loop restarts quietly.
+- **Sound effects:** notification at 0.05 s, a pop for each incoming message, a soft tick for each sent one, whoosh / thud / pops on
+  the logo sequence. The music dips slightly under each effect.
+- **Measured:** effect onsets within 25 ms of their cues; final loudness −13.7 LUFS (social-media standard); video frames identical across all three files.
+- If you add app music, post `reel-no-music.mp4` instead (two tracks at once would clash).
 
 ## Captions (Egyptian Arabic)
 
 ### Instagram (`FT-261129-I-01`) and Facebook (`FT-261129-F-01`)
-
 ```
-«طب فهمنا!!» 😭
-مين فينا مقالهاش في جروب الدفعة قبل الامتحان؟
+المدير: «عايز الريبورت كمان ساعة» 🙂
+وإنت فاتح Final_Final_v7.xlsx ومش فاهم منه حرف 💀
 
-الجملة دي بالظبط هي اسمنا 😄
-فهمنا = اشرحهالنا… والنقطة = فهمت. خلاص.
+حصلت معاك قبل كده؟ 😅
+لما الشيت يبقى لغز… لازم تلاقي حد يفهمك.
 
-وده اللي بنعمله في فهمنـا تك:
-بنشرحلك الداتا لايف، خطوة خطوة، لحد ما تقول «فهمت. خلاص.» ✅
+إحنا فهمنـا تك 👋
+بنشرحهالك… لحد ما تقول: فهمت. خلاص.
 
-تابعنا… والداتا هتبقى مفهومة.
-ومنشن صاحبك اللي دايمًا بيقول «طب فهمنا!» في الجروب 👇
+حاجة جاية قريب… استنونا 👀
+وقولّنا في الكومنتات: إيه أغرب اسم فايل شفته في شغلك؟ 👇
 
-#فهمنا_تك #تحليل_البيانات #داتا #اكسل #PivotTable #مصر #DataAnalytics #DataAnalysis #Excel #LearnLive #FahemnaTech
+#فهمنا_تك #تحليل_البيانات #داتا #اكسل #مصر #الشغل #DataAnalytics #Excel #Reports #LearnLive #FahemnaTech
 ```
 
 ### TikTok (`FT-261129-T-01`)
-
 ```
-«طب فهمنا!!» 😭 الجملة اللي في كل جروب دفعة… بقت اسمنا.
-فهمنا = اشرحهالنا… والنقطة = فهمت. خلاص ✅
-منشن صاحبك بتاع «طب فهمنا!» 👇
-#فهمنا_تك #داتا #تحليل_البيانات #اكسل #PivotTable #تعلم_على_التيك_توك
+المدير: «الريبورت كمان ساعة» 🙂 والفايل اسمه Final_Final_v7 💀
+لازم نلاقي حد يفهمنا… فهمنـا تك 👀 استنونا
+إيه أغرب اسم فايل شفته؟ 👇
+#فهمنا_تك #داتا #اكسل #تحليل_البيانات #الشغل #تعلم_على_التيك_توك
 ```
 
 ### YouTube Shorts (`FT-261129-Y-01`)
-
-**Title:**
-```
-«طب فهمنا!!» 😭 الجملة اللي بقت اسمنا | فهمنـا تك #Shorts
-```
+**Title:** `«الريبورت كمان ساعة» والفايل اسمه Final_Final_v7 💀 | فهمنـا تك #Shorts`
 **Description:**
 ```
-Pivot Table في ثواني… واسمنا جه من جروب الدفعة 😄
-فهمنا = اشرحهالنا… والنقطة = فهمت. خلاص. اشترك علشان الداتا تبقى مفهومة.
+لما الشيت يبقى لغز… لازم تلاقي حد يفهمك 😅
+فهمنـا تك: بنشرحهالك لحد ما تقول فهمت. خلاص. اشترك… حاجة جاية قريب 👀
 #Shorts #تحليل_البيانات #فهمنا_تك
 ```
 
-**Cover text:** «طب فهمنا!!» / اسمنا جه من هنا 👀 / f● فهمنـا تك
+**Cover text:** الريبورت كمان ساعة 😰 / والشيت محدش فاهمه 💀 / f● فهمنـا تك
 **Cover alt text:**
 ```
-شاشة جروب شات اسمه دفعة الداتا، ومكتوب عليها كبير «طب فهمنا!!» وتحتها «اسمنا جه من هنا»، وتحت خالص لوجو فهمنـا تك.
+شات بين اتنين زمايل، ومكتوب عليه كبير «الريبورت كمان ساعة» و«والشيت محدش فاهمه»، وتحت لوجو فهمنـا تك.
 ```
 
 ## CTA and link
 
-- **CTA:** tag a friend + follow.
-- **No site link** (the site still shows test data). When it's live, the bio link is:
-  `https://fahemnatech.com/ar?utm_source=instagram&utm_medium=social&utm_content=FT-261129-I-01`
-  (other platforms: `utm_source=facebook|tiktok|youtube` with codes `-F-01` / `-T-01` / `-Y-01`).
+Comment question + follow. The teaser ("Stay tuned") sets up the next posts. **No site link** (the site still shows test data).
+Later: `https://fahemnatech.com/ar?utm_source=instagram&utm_medium=social&utm_content=FT-261129-I-01`.
 
 ## Checks
 
 | Check | Result |
 |---|---|
-| Concept | Clear with the sound off: a relatable chat → the phrase «طب فهمنا!» → the brand. The dot is only in the logo |
-| Facts | No prices, dates, seats, curriculum or instructor names. The only teaching claim is accurate: a Pivot Table summarises a long table by category |
-| Sample data | Invented (شاي 20+15+30 = 65, قهوة 35+25 = 60, عصير 10+20 = 30), checked |
-| People | كريم، مي، نور are **fictional** characters in a skit, not students or testimonials. No faces |
-| Chat UI | Our own design in brand colours; it doesn't copy WhatsApp or any app's branding |
-| Arabic | Proofread; right to left with connected letters in every proof frame; English terms isolated; «فهمنـا تك» spelled exactly |
-| Colours | Carbon, Violet, Lilac, White; Volt only on dark or violet (totals, border, logo dot, key phrase) |
-| Logo | **Placeholder** "f + dot"; replace it with the real SVG |
-| Safe zones | Captions start at y=172 (> 150); the phone ends at 1500 and the end scene at ~1360 (< 1540); nothing important at the lower right |
-| Sound | Synthesised effects only (no samples, no music, no voice); timing and levels measured, see below |
-| Copyright | Fonts under OFL; emoji drawn by the system emoji font (shown, not redistributed); everything else drawn in code |
-| Not checked | How it looks and sounds inside each app (please preview before posting). I can't listen to audio, so I checked it by measurement |
+| Concept | Clear with the sound off: a real office panic → «لازم نلاقي حد يفهمنا» → the brand. No solution shown, as requested |
+| Facts | No prices, dates, course details or instructor names. Sheet errors are generic, the numbers are nonsense on purpose |
+| People | مي and أحمد are **fictional**; no faces, no real company |
+| UI | Our own chat design in brand colours (not WhatsApp's). The green "X" file icon only depicts an .xlsx file |
+| Arabic | Proofread; right to left with connected letters; «فهمنـا تك» exact; «يفهمنا» written without a shadda to mirror the name |
+| Colours / logo | Volt only on dark or violet. **Placeholder logo** (f + dot) |
+| Safe zones | Top chip at y≈168 (> 150); the phone ends at 1500 and the end scene at ~1360 (< 1540) |
+| Copyright | Original music and sound effects; fonts under OFL |
+| Not checked | How it looks and sounds inside each app. I can't listen, so audio is checked by measurement; please give it a listen |

@@ -11,3 +11,11 @@ Times are Cairo time. Status: draft / approved / scheduled / published.
 | 2026-11-30 | 10:00 | LinkedIn | Behind the scenes | FT-261130-L-01 | draft |
 | 2026-12-01 | 20:00 | Instagram carousel | Career | FT-261201-I-01 | draft |
 | 2026-12-01 | 20:00 | Facebook carousel | Career | FT-261201-F-01 | draft |
+| TBD (alt to FT-261129) | 20:30 | Instagram Reel | Career | FT-261129-I-02 | draft |
+| TBD (alt to FT-261129) | 20:30 | Facebook Reel | Career | FT-261129-F-02 | draft |
+| TBD (alt to FT-261129) | 20:30 | TikTok | Career | FT-261129-T-02 | draft |
+| TBD (alt to FT-261129) | 20:30 | YouTube Shorts | Career | FT-261129-Y-02 | draft |
+| TBD (alt to FT-261129) | 20:30 | Instagram Reel | Career | FT-261129-I-03 | draft |
+| TBD (alt to FT-261129) | 20:30 | Facebook Reel | Career | FT-261129-F-03 | draft |
+| TBD (alt to FT-261129) | 20:30 | TikTok | Career | FT-261129-T-03 | draft |
+| TBD (alt to FT-261129) | 20:30 | YouTube Shorts | Career | FT-261129-Y-03 | draft |

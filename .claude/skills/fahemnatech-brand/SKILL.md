@@ -67,7 +67,9 @@ a little playful. Avoid stock clichés: handshakes, glowing brains, fake dashboa
 3. Real proof only, and only with the owner's go-ahead (the /results content is unconfirmed too).
 4. No job or salary promises, no "guaranteed".
 5. No competitor attacks, politics or religion jokes.
-6. Copyright: brand assets, our own drawings, or free-licence material with the licence named. Music by name only; it is added in the app.
+6. Copyright: brand assets, our own drawings, or free-licence material with the licence named. Music: **only original music we
+   compose in code** (`marketing-content/tools/score-chat-reveal.mjs`), or trending sounds suggested by name for the team to add in the app.
+   Never commercial tracks.
 7. Never read, print or commit secrets, `.env` files or student personal data.
 8. Git: work on `marketing/content`, commit small, **never push without asking**; media stays out of git.
 9. Check your work and say what you checked and what you could not check.

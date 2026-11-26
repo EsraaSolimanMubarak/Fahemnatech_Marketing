@@ -12,7 +12,8 @@ Load `fahemnatech-brand` first. Hooks and captions follow `fahemnatech-social-co
 - 1080×1920, 30 fps, H.264 yuv420p, AAC audio, `+faststart`. 15–30 s, one idea.
 - **Safe zones:** nothing important in the top **150 px** or the bottom **380 px**; keep the right ~120 px of the lower half clear (platform buttons).
 - The **first frame already shows the hook** (no fade-in from black). End with a CTA and loop back to the first frame when you can.
-- **No music in the file.** The team adds music in each app. Sound effects are allowed: subtle, synthesised, synced.
+- **Music:** only **original music composed in code** (no commercial tracks). Use it when asked; otherwise leave music to the app.
+  Always also export `reel-no-music.mp4` (effects only) so the team can use app music instead. Sound effects: subtle, synthesised, synced.
 
 ## Concept rules (learned the hard way)
 
@@ -36,9 +37,10 @@ Load `fahemnatech-brand` first. Hooks and captions follow `fahemnatech-social-co
    ```
    Tile them (`tile=4x2`, see `fahemnatech-design`) and **look**: Arabic connected and right to left, dots on the
    left of Arabic words, nothing in the safe zones, nothing cropped.
-3. **Full render** (run in the background; ~2–3 min for 550 frames):
+3. **Full render** (run in the background; ~2–3 min for 550 frames). **Write frames to `marketing-content/.frames/<piece>/`**
+   (drive D, git-ignored): drive C has run out of space before (ENOSPC). ~1–2 MB per frame; delete a piece's frames once its MP4 is checked.
    ```
-   node marketing-content/tools/render-reel.mjs <piece>/source/reel.html <tmp>/frames --cover <piece>/cover.png
+   node marketing-content/tools/render-reel.mjs <piece>/source/reel.html marketing-content/.frames/<piece> --cover <piece>/cover.png
    ```
 4. **Encode** (give the silent audio a fixed length, or `-shortest` hangs):
    ```
@@ -51,9 +53,20 @@ Load `fahemnatech-brand` first. Hooks and captions follow `fahemnatech-social-co
    ```
    Sounds: `pop`, `thud`, `tick` (`f` = pitch Hz), `boop`, `notify` (phone message alert), `chime` (`a`,`b` = Hz), `whoosh` (`d` = seconds).
    Give the hook an audio cue in the first second (e.g. `notify` at 0.05 s) so the opening isn't silent.
+   **With music:** write `source/music.mjs` (see the chat-reel pieces), run it to get `source/music.wav`, then add
+   `--gain 0 --music source/music.wav --music-gain -3`. The music ducks under each effect and the mix is normalised to
+   **−14 LUFS / −1.5 dB TP**; you also get `reel-no-music.mp4`. Check with `ffmpeg -i reel.mp4 -af ebur128 -f null -`.
    The tool prints the measured onsets and levels. Check that every onset is within ~30 ms of its cue (whooshes start
    slightly later because they fade in), peaks are ≤ −10 dBFS, and the video MD5 is unchanged.
 6. **Preview sheet** from the final MP4 (`select` 8 frames + `tile=4x2`), then `card.md`.
+
+## Chat-story Reels (reusable)
+
+`marketing-content/tools/templates/chat-reel/` (engine + styles) renders a realistic 1-on-1 chat: bottom-anchored messages,
+typing dots with «بيكتب…» in the header, a status chip on top, a shared-link **reveal card** on the beat, the logo end scene
+and a loop. A piece defines `window.REEL` (timeline, typing windows, chip behaviour, cover time) and only its messages and
+visuals; see `2026-11/FT-261129-I-02…` and `…-I-03…`. `tools/score-chat-reveal.mjs` is the matching score (100 BPM,
+reveal on bar 5 = 12.0 s; options: transpose, melody, swing, bright). Lock message times to the beat grid (0.6 s).
 
 ## Motion style
 
@@ -64,6 +77,7 @@ Load `fahemnatech-brand` first. Hooks and captions follow `fahemnatech-social-co
 
 ## Gotchas
 
+- Emoji newer than Windows' font (e.g. 🥲, 🫠) render as empty boxes: check proof frames and swap them for older emoji.
 - Leftover headless Chrome processes can block new runs. Stop only processes whose command line contains `reel-chrome-` or `--headless`.
 - `adelay` drops leading silence unless the mix has a silent bed starting at 0 (`tools/sfx.mjs` already does this).
 - Files: `reel.mp4`, `reel-silent.mp4`, `*.wav` and the frames are git-ignored. Commit `source/`, `cover.png`, `preview-sheet.png`, `card.md`.

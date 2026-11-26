@@ -41,11 +41,17 @@ if (!target) { chrome.kill(); throw new Error('Chrome did not start: ' + (lastEr
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
 let seq = 0; const pending = new Map();
-ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } };
+const pageErrors = [];
+ws.onmessage = e => {
+  const m = JSON.parse(e.data);
+  if (m.method === 'Runtime.exceptionThrown') pageErrors.push(m.params.exceptionDetails?.exception?.description || m.params.exceptionDetails?.text);
+  if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
+};
 const send = (method, params = {}) => new Promise(res => { const id = ++seq; pending.set(id, res); ws.send(JSON.stringify({ id, method, params })); });
 const evaluate = async expr => {
   const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true });
-  if (r.result?.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails));
+  if (r.result?.exceptionDetails) throw new Error((r.result.exceptionDetails.exception?.description || 'page error') +
+    (pageErrors.length ? '\nPage errors while loading:\n' + pageErrors.join('\n') : ''));
   return r.result?.result?.value;
 };
 // Web fonts load per weight/subset on first use: wait for them (and two paints) before every capture.
@@ -57,9 +63,16 @@ const shot = async file => {
 };
 
 await send('Page.enable');
+await send('Runtime.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url: pathToFileURL(page).href });
-for (let i = 0; i < 100; i++) { if (await evaluate('document.readyState') === 'complete') break; await sleep(100); }
+// Wait for OUR page (not the initial about:blank, which is already "complete") and its __ready promise.
+let loaded = false;
+for (let i = 0; i < 300 && !loaded; i++) {
+  loaded = await evaluate(`location.protocol === 'file:' && document.readyState === 'complete' && !!window.__ready`);
+  if (!loaded) await sleep(100);
+}
+if (!loaded) throw new Error('page did not load: ' + page + (pageErrors.length ? '\n' + pageErrors.join('\n') : ''));
 await evaluate('window.__ready');
 await sleep(300);
 

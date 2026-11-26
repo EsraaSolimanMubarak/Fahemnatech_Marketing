@@ -2,7 +2,7 @@
 <html lang="ar">
 <head>
 <meta charset="utf-8">
-<title>FT-261129 Reel v2: جروب الدفعة (group chat)</title>
+<title>FT-261129 Reel v3: ريبورت المدير (1-on-1 chat)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
@@ -15,10 +15,16 @@
   .v { color:var(--volt); } .l { color:var(--lilac); }
   #glow { position:absolute; width:1600px; height:1600px; left:-260px; top:-160px;
           background:radial-gradient(circle, rgba(124,58,237,.40) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
-  .txt { position:absolute; left:80px; right:80px; text-align:center; direction:rtl; will-change:transform,opacity; }
+  #flash { position:absolute; inset:0; background:radial-gradient(circle at 50% 55%, rgba(124,58,237,.55), rgba(17,17,17,0) 60%); opacity:0; }
+  .txt { position:absolute; left:70px; right:70px; text-align:center; direction:rtl; will-change:transform,opacity; }
 
-  /* top captions (above the phone, below the 150px safe line) */
-  #cap1, #cap2 { top:172px; font-size:60px; font-weight:700; }
+  /* top area (between the 150px safe line and the phone) */
+  #cap1 { top:172px; font-size:58px; font-weight:700; white-space:nowrap; }
+  .chip { position:absolute; top:168px; left:0; right:0; display:flex; justify-content:center; will-change:transform,opacity; }
+  .chip > div { display:flex; align-items:center; gap:18px; direction:rtl; font-size:52px; font-weight:700; padding:12px 34px 14px;
+                border-radius:999px; background:rgba(255,255,255,.07); border:2px solid rgba(196,181,253,.35); }
+  #clockNum { font-family:'Space Grotesk', sans-serif; direction:ltr; font-weight:700; min-width:170px; text-align:center; }
+  #chipFound > div { background:rgba(124,58,237,.35); border-color:var(--violet); }
 
   /* phone */
   #phone { position:absolute; left:90px; top:290px; width:900px; height:1210px; border-radius:58px; overflow:hidden;
@@ -26,57 +32,72 @@
            transform-origin:50% 40%; will-change:transform,opacity; }
   #head { position:absolute; left:0; right:0; top:0; height:130px; display:flex; align-items:center; gap:24px; padding:0 34px;
           direction:rtl; background:#1d1d1f; border-bottom:2px solid rgba(255,255,255,.06); }
-  #gav { width:84px; height:84px; border-radius:50%; background:var(--violet); display:flex; align-items:center; justify-content:center; font-size:44px; }
-  #gtitle { font-size:46px; font-weight:700; line-height:1.15; }
-  #gsub { font-size:30px; color:var(--lilac); }
+  #av { width:84px; height:84px; border-radius:50%; background:linear-gradient(135deg,#C4B5FD,#7C3AED); display:flex; align-items:center;
+        justify-content:center; font-size:42px; font-weight:700; }
+  #cname { font-size:46px; font-weight:700; line-height:1.15; }
+  #status { font-size:30px; color:var(--lilac); }
   #body { position:absolute; left:0; right:0; top:130px; bottom:110px; overflow:hidden; }
   #input { position:absolute; left:0; right:0; bottom:0; height:110px; display:flex; align-items:center; gap:18px; padding:0 28px;
            direction:rtl; background:#1d1d1f; }
   #field { flex:1; height:70px; border-radius:35px; background:#2a2a2c; color:rgba(255,255,255,.4); font-size:32px; display:flex; align-items:center; padding:0 30px; }
   #send { width:70px; height:70px; border-radius:50%; background:var(--violet); }
 
-  /* chat items */
+  /* chat items: .me = مي (left, violet), default = أحمد (right, grey) */
   .it { position:absolute; top:0; right:28px; left:28px; display:flex; justify-content:flex-start; direction:rtl;
         transform-origin:100% 100%; will-change:transform,opacity; }
-  .it.sys, .it.date { justify-content:center; transform-origin:50% 50%; }
-  .b { max-width:700px; padding:16px 28px 20px; border-radius:34px; border-top-right-radius:10px; background:#2a2a2c;
+  .it.me { justify-content:flex-end; transform-origin:0% 100%; }
+  .it.date { justify-content:center; transform-origin:50% 50%; }
+  .b { max-width:720px; padding:18px 28px 20px; border-radius:34px; border-top-right-radius:10px; background:#2a2a2c;
        font-size:44px; line-height:1.45; }
-  .b .n { font-size:28px; font-weight:600; color:var(--lilac); margin-bottom:2px; }
-  .b.big { font-size:60px; font-weight:700; }
-  .b.brand { background:var(--violet); }
-  .b.brand .n { color:var(--volt); display:flex; align-items:center; gap:10px; }
-  .b.brand .n .fm { font-family:'Space Grotesk', sans-serif; font-weight:700; direction:ltr; display:inline-flex; align-items:baseline; gap:3px; color:#fff; font-size:30px; }
-  .b.brand .n .fm i { width:9px; height:9px; border-radius:50%; background:var(--volt); display:inline-block; }
-  .b.ok { border:3px solid var(--volt); }
-  .pill { font-size:30px; padding:10px 26px; border-radius:999px; background:rgba(255,255,255,.08); color:rgba(255,255,255,.75); }
-  .pill.join { background:rgba(124,58,237,.35); color:#fff; font-weight:600; }
+  .me .b { background:var(--violet); border-top-right-radius:34px; border-top-left-radius:10px; }
+  .b b { font-weight:700; }
   .old .b { opacity:.55; }
-  .dots { display:flex; gap:12px; padding:14px 6px 8px; direction:ltr; }
+  .pill { font-size:30px; padding:10px 26px; border-radius:999px; background:rgba(255,255,255,.08); color:rgba(255,255,255,.75); }
+  .dots { display:flex; gap:12px; padding:10px 6px 4px; direction:ltr; }
   .dots i { width:16px; height:16px; border-radius:50%; background:#fff; display:block; }
+  .file { display:inline-flex; align-items:center; gap:12px; margin-top:10px; padding:10px 20px; border-radius:16px; background:rgba(255,255,255,.08);
+          font-family:'Space Grotesk', sans-serif; direction:ltr; font-size:36px; font-weight:500; }
+  .file i { font-style:normal; display:inline-flex; width:46px; height:46px; border-radius:10px; background:#1f7a4a; color:#fff; font-size:26px;
+            font-weight:700; align-items:center; justify-content:center; }
 
-  /* pivot demo inside the brand bubble */
-  .tbl { width:620px; margin-top:12px; background:rgba(17,17,17,.6); border-radius:22px; padding:14px 18px 18px; }
-  .th { display:flex; justify-content:space-between; font-size:28px; font-weight:600; color:var(--lilac); padding:0 14px 8px; }
-  .rows { position:relative; height:378px; }
-  .row { position:absolute; left:0; right:0; height:50px; display:flex; justify-content:space-between; align-items:center;
-         padding:0 14px; border-radius:12px; font-size:34px; }
-  .row .val { font-family:'Space Grotesk', sans-serif; font-weight:700; }
-  .sum { font-size:32px; font-weight:700; text-align:center; margin-top:10px; height:46px; }
+  /* messy spreadsheet screenshot */
+  .b.shot { padding:12px; }
+  .sheet { width:620px; background:#f4f4f6; border-radius:18px; overflow:hidden; color:#1b1b1b; direction:ltr; font-family:'Space Grotesk', sans-serif; }
+  .grid { display:grid; grid-template-columns:46px repeat(5, 1fr); }
+  .grid div { height:46px; display:flex; align-items:center; justify-content:center; font-size:24px; border-right:1px solid #d6d6dc;
+              border-bottom:1px solid #d6d6dc; white-space:nowrap; overflow:hidden; }
+  .grid .hd { background:#e9e9ee; color:#6b6b75; font-size:20px; }
+  .grid .err { color:#7C3AED; font-weight:700; }
+  .grid .long { justify-content:flex-start; padding-left:6px; overflow:visible; color:#444; }
+  .tabs { display:flex; gap:6px; padding:8px 8px 10px; background:#e6e6ea; font-size:19px; white-space:nowrap; overflow:hidden; }
+  .tabs span { padding:4px 10px; border-radius:6px; background:#fff; color:#444; }
+  .tabs span.more { background:#7C3AED; color:#fff; font-weight:700; }
+
+  /* shared link card (the reveal) */
+  .b.card { padding:12px; }
+  .lc { width:640px; border-radius:22px; overflow:hidden; background:#1c1c1e; }
+  .lc .img { height:300px; display:flex; align-items:center; justify-content:center;
+             background:radial-gradient(circle at 50% 45%, #7C3AED 0%, #3b1b74 55%, #161616 100%); }
+  .lc .img .mk { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:190px; line-height:1; direction:ltr; display:inline-flex; align-items:baseline; gap:12px; }
+  .lc .img .mk i { width:48px; height:48px; border-radius:50%; background:var(--volt); display:inline-block; box-shadow:0 0 30px rgba(198,244,50,.6); }
+  .lc .meta { padding:18px 24px 22px; direction:rtl; }
+  .lc .t { font-size:50px; font-weight:700; line-height:1.2; }
+  .lc .d { font-size:32px; color:var(--lilac); margin-top:6px; }
+  .lc .s { font-size:26px; color:rgba(255,255,255,.5); margin-top:6px; }
 
   /* end scene */
   #mark { top:430px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:250px; line-height:1; direction:ltr; }
   #mark .mk { display:inline-flex; align-items:baseline; gap:18px; }
   #mark i { width:64px; height:64px; border-radius:50%; background:var(--volt); display:inline-block; box-shadow:0 0 40px rgba(198,244,50,.5); }
-  #label { top:740px; font-size:56px; font-weight:600; color:var(--lilac); }
-  #name { top:820px; font-size:150px; font-weight:700; line-height:1.2; }
-  #mean { top:1050px; font-size:52px; font-weight:600; white-space:nowrap; left:30px; right:30px; }
-  #slogan { top:1170px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:48px; color:var(--lilac); direction:ltr; }
-  #cta { top:1300px; font-size:56px; font-weight:700; }
+  #name { top:760px; font-size:150px; font-weight:700; line-height:1.2; }
+  #mean { top:990px; font-size:52px; font-weight:600; white-space:nowrap; left:30px; right:30px; }
+  #tease { top:1140px; font-size:96px; font-weight:700; }
+  #tease2 { top:1290px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:48px; color:var(--lilac); direction:ltr; letter-spacing:.04em; }
 
   /* cover only */
-  #dim { position:absolute; inset:0; background:rgba(17,17,17,.84); opacity:0; }
-  #cv1 { top:640px; font-size:140px; font-weight:700; white-space:nowrap; left:20px; right:20px; opacity:0; }
-  #cv2 { top:860px; font-size:66px; font-weight:600; color:var(--lilac); opacity:0; }
+  #dim { position:absolute; inset:0; background:rgba(17,17,17,.9); opacity:0; }
+  #cv1 { top:640px; font-size:96px; font-weight:700; white-space:nowrap; left:20px; right:20px; opacity:0; }
+  #cv2 { top:830px; font-size:66px; font-weight:600; color:var(--lilac); opacity:0; }
   #cv3 { top:1060px; font-size:60px; font-weight:700; opacity:0; display:flex; justify-content:center; align-items:center; gap:18px; }
   #cv3 .mk { font-family:'Space Grotesk', sans-serif; font-size:72px; direction:ltr; display:inline-flex; align-items:baseline; gap:6px; }
   #cv3 .mk i { width:18px; height:18px; border-radius:50%; background:var(--volt); display:inline-block; }
@@ -84,49 +105,67 @@
 </head>
 <body>
 <div id="glow"></div>
+<div id="flash"></div>
 
-<div id="cap1" class="txt">جروب الدفعة قبل الامتحان 😅</div>
-<div id="cap2" class="txt">لحد ما حد شرحها صح 👀</div>
+<div id="cap1" class="txt">المدير: عايز الريبورت كمان ساعة 🙂</div>
+<div id="chipClock" class="chip"><div>⏳ فاضل <span id="clockNum">60:00</span></div></div>
+<div id="chipFound" class="chip"><div>👀 لقينا حد يفهمنا</div></div>
 
 <div id="phone">
   <div id="head">
-    <div id="gav">📊</div>
-    <div><div id="gtitle">دفعة الداتا</div><div id="gsub">كريم، مي، نور، وإنت</div></div>
+    <div id="av">أح</div>
+    <div><div id="cname">أحمد</div><div id="status">متصل الآن</div></div>
   </div>
   <div id="body">
-    <div class="it old" data-in="-1"><div class="b"><div class="n">كريم</div>بكرة الامتحان صح؟ 😬</div></div>
+    <div class="it date" data-in="-1"><div class="pill">امبارح</div></div>
+    <div class="it old" data-in="-1"><div class="b">الاجتماع بكرة 9 الصبح ☕</div></div>
+    <div class="it old" data-in="-1"><div class="b">والريبورت الشهري عليكي المرة دي 😅</div></div>
+    <div class="it me old" data-in="-1"><div class="b">ماشي… سهلة إن شاء الله 😌</div></div>
+    <div class="it old" data-in="-1"><div class="b">هنشوف 😏</div></div>
     <div class="it date" data-in="-1"><div class="pill">النهارده</div></div>
-    <div class="it old" data-in="-1"><div class="b"><div class="n">نور</div>حد معاه ملخص المحاضرة؟</div></div>
-    <div class="it old" data-in="-1"><div class="b"><div class="n">نور</div>مين خلّص الشيت؟</div></div>
-    <div class="it old" data-in="-1"><div class="b"><div class="n">مي</div>أنا لسه 😂</div></div>
-    <div class="it" data-in="-1"><div class="b"><div class="n">كريم</div>حد فاهم الـ <span class="en">Pivot Table</span>؟ 😩</div></div>
-    <div class="it" data-in="0.45" data-out="1.2"><div class="b"><div class="n">مي</div><div class="dots"><i></i><i></i><i></i></div></div></div>
-    <div class="it" data-in="1.2"><div class="b"><div class="n">مي</div>لأ والله 😅</div></div>
-    <div class="it" data-in="1.9"><div class="b"><div class="n">نور</div>ولا أنا 🙃</div></div>
-    <div class="it" data-in="2.3" data-out="2.9"><div class="b"><div class="n">كريم</div><div class="dots"><i></i><i></i><i></i></div></div></div>
-    <div class="it" data-in="2.9" data-shake="1"><div class="b big"><div class="n">كريم</div>طب فهمنا!! 😭</div></div>
-    <div class="it sys" data-in="3.9"><div class="pill join">فهمنـا تك انضم للجروب 👋</div></div>
-    <div class="it" data-in="4.5" data-out="5.3"><div class="b brand"><div class="n"><span class="fm">f<i></i></span>فهمنـا تك</div><div class="dots"><i></i><i></i><i></i></div></div></div>
-    <div class="it" data-in="5.3"><div class="b brand"><div class="n"><span class="fm">f<i></i></span>فهمنـا تك</div>بصوا: الـ <span class="en">Pivot Table</span> بتاخد جدول طويل… وتلخّصهولك: كل منتج وإجمالي مبيعاته 👇</div></div>
-    <div class="it" data-in="6.9" id="pivotItem"><div class="b brand"><div class="n"><span class="fm">f<i></i></span>فهمنـا تك</div>
-      <div class="tbl"><div class="th"><span>المنتج</span><span>المبيعات</span></div><div class="rows" id="rows"></div><div class="sum" id="sum">7 صفوف ← 3 صفوف ⚡</div></div>
-    </div></div>
-    <div class="it" data-in="10.9"><div class="b"><div class="n">مي</div>اااه! طلعت سهلة 😮</div></div>
-    <div class="it" data-in="11.7" data-pulse="1"><div class="b ok big"><div class="n">كريم</div>فهمت. خلاص ✅</div></div>
+    <div class="it me" data-in="-1"><div class="b">أحمد… المدير عايز ريبورت المبيعات كمان ساعة 😰</div></div>
+
+    <div class="it" data-in="0.3" data-out="1.2"><div class="b"><div class="dots"><i></i><i></i><i></i></div></div></div>
+    <div class="it" data-in="1.2"><div class="b">الفايل اللي اسمه…<br><span class="file"><i>X</i>Final_Final_v7.xlsx</span> 💀</div></div>
+    <div class="it me" data-in="2.4"><div class="b">هو 😩 فاتحاه من الصبح ومش فاهمة منه حاجة</div></div>
+    <div class="it me" data-in="3.6"><div class="b shot"><div class="sheet">
+      <div class="grid">
+        <div class="hd"></div><div class="hd">A</div><div class="hd">B</div><div class="hd">C</div><div class="hd">D</div><div class="hd">E</div>
+        <div class="hd">1</div><div>Q1</div><div class="err">#REF!</div><div>???</div><div class="err">#N/A</div><div>4,2O0</div>
+        <div class="hd">2</div><div class="long">=SUM(Sheet3!B2:B9</div><div></div><div></div><div class="err">#DIV/0!</div><div>old</div>
+        <div class="hd">3</div><div class="err">#REF!</div><div>don't</div><div class="err">#VALUE!</div><div>17%</div><div class="err">#REF!</div>
+        <div class="hd">4</div><div>total?</div><div class="err">#N/A</div><div></div><div class="err">#REF!</div><div>=A1*</div>
+      </div>
+      <div class="tabs"><span>Sheet1</span><span>Final</span><span>Final2</span><span>Copy of Final</span><span>DON'T TOUCH</span><span class="more">+37</span></div>
+    </div></div></div>
+
+    <div class="it" data-in="4.5" data-out="5.0"><div class="b"><div class="dots"><i></i><i></i><i></i></div></div></div>
+    <div class="it" data-in="5.3" data-out="6.0"><div class="b"><div class="dots"><i></i><i></i><i></i></div></div></div>
+    <div class="it" data-in="6.0"><div class="b">مين اللي عامل الشيت ده أصلًا؟! 😳</div></div>
+    <div class="it me" data-in="7.2"><div class="b">واحد ساب الشركة من سنتين 😂</div></div>
+    <div class="it" data-in="7.8" data-out="9.0"><div class="b"><div class="dots"><i></i><i></i><i></i></div></div></div>
+    <div class="it" data-in="9.0"><div class="b">بصي… لو عايزين الحل،<br>لازم نلاقي حد <b class="v">يفهمنا</b></div></div>
+    <div class="it me" data-in="10.2"><div class="b">يفهمنا؟ 🤔</div></div>
+    <div class="it" data-in="10.6" data-out="12.0"><div class="b"><div class="dots"><i></i><i></i><i></i></div></div></div>
+    <div class="it" data-in="12.0" data-reveal="1"><div class="b card"><div class="lc">
+      <div class="img"><span class="mk">f<i></i></span></div>
+      <div class="meta"><div class="t">فهمنـا تك</div><div class="d">بنشرحهالك… لحد ما تقول: فهمت. خلاص.</div><div class="s">أكاديمية داتا · لايف</div></div>
+    </div></div></div>
+    <div class="it" data-in="13.2"><div class="b">اسمهم كده حرفيًا 😂</div></div>
+    <div class="it me" data-in="14.1"><div class="b">ده متفصّل علينا 😂👌</div></div>
   </div>
   <div id="input"><div id="field">اكتب رسالة…</div><div id="send"></div></div>
 </div>
 
 <div id="mark" class="txt"><span class="mk">f<i></i></span></div>
-<div id="label" class="txt">ومن «طب فهمنا!» جه اسمنا</div>
 <div id="name" class="txt">فهمنـا تك</div>
-<div id="mean" class="txt">بنشرحهالك… لحد ما تقول: <span class="v">فهمت. خلاص.</span></div>
-<div id="slogan" class="txt">Learn live. Build for real.</div>
-<div id="cta" class="txt">تابعنا… والداتا هتبقى مفهومة</div>
+<div id="mean" class="txt">بنشرحهالك… لحد ما تقول: <b>فهمت. خلاص.</b></div>
+<div id="tease" class="txt">استنونا… 👀</div>
+<div id="tease2" class="txt">Stay tuned.</div>
 
 <div id="dim"></div>
-<div id="cv1" class="txt">«طب فهمنا!!»</div>
-<div id="cv2" class="txt">اسمنا جه من هنا 👀</div>
+<div id="cv1" class="txt">الريبورت كمان ساعة 😰</div>
+<div id="cv2" class="txt">والشيت محدش فاهمه 💀</div>
 <div id="cv3" class="txt"><span class="mk">f<i></i></span>فهمنـا تك</div>
 
 <script>
@@ -138,109 +177,89 @@ const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const back = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
 const win = (t, s, e, fi = .3, fo = .3) => Math.min(fi ? eo(prog(t, s, fi)) : (t >= s ? 1 : 0), 1 - prog(t, e - fo, fo));
 const set = (id, o, ty = 0, sc = 1) => { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${ty}px) scale(${sc})`; };
-const lerp = (a, b, u) => a + (b - a) * u;
 
-const DUR = 20.0;
-const T = { pivot: 6.9, out: 13.0, end: 13.4, loop: DUR - 0.6 };
+// Timeline is locked to the music: 100 BPM → beat 0.6 s, bar 2.4 s. Reveal on bar 5 (12.0 s).
+const DUR = 21.6;
+const T = { clock: 2.4, reveal: 12.0, out: 15.0, end: 15.4, loop: DUR - 0.6 };
+const TYPING = [[0.3, 1.2], [4.5, 5.0], [5.3, 6.0], [7.8, 9.0], [10.6, 12.0]];
 
-// ---- pivot demo data (invented sample) ----
-const DATA = [['شاي', 20], ['قهوة', 35], ['شاي', 15], ['عصير', 10], ['قهوة', 25], ['شاي', 30], ['عصير', 20]];
-const GROUPS = ['شاي', 'قهوة', 'عصير'];
-const GCOL = ['rgba(196,181,253,.38)', 'rgba(124,58,237,.75)', 'rgba(255,255,255,.16)'];
-const TOTAL = GROUPS.map(g => DATA.filter(d => d[0] === g).reduce((s, d) => s + d[1], 0)); // 65, 60, 30
-const ROW_H = 54;
-const rowsEl = $('rows');
-const rowEls = DATA.map(([p, v], i) => {
-  const r = document.createElement('div'); r.className = 'row';
-  r.innerHTML = `<span>${p}</span><span class="val">${v}</span>`; rowsEl.appendChild(r); return r;
-});
-const firstOf = GROUPS.map(g => DATA.findIndex(d => d[0] === g));
-
-function pivot(t) {
-  const t0 = T.pivot;
-  DATA.forEach(([p, v], i) => {
-    const g = GROUPS.indexOf(p), r = rowEls[i];
-    const c = eo(prog(t, t0 + .6 + i * .08, .3));                 // colour-code rows
-    const m = eio(prog(t, t0 + 1.6, .8));                         // slide into groups
-    const y = lerp(i * ROW_H, g * ROW_H, m);
-    const lead = firstOf[g] === i;
-    r.style.transform = `translateY(${y}px)`;
-    r.style.background = c > 0 ? GCOL[g].replace(/[\d.]+\)$/, a => (parseFloat(a) * c) + ')') : 'transparent';
-    r.style.opacity = lead ? 1 : 1 - eo(prog(t, t0 + 1.6, .45));
-    r.style.zIndex = lead ? 2 : 1;
-    const k = eo(prog(t, t0 + 2.4, .7));                          // totals count up
-    const val = r.querySelector('.val');
-    val.textContent = lead ? Math.round(lerp(v, TOTAL[g], k)) : v;
-    val.style.color = lead && k > .99 ? 'var(--volt)' : '';
-  });
-  rowsEl.style.height = (lerp(7, 3, eio(prog(t, t0 + 1.6, .8))) * ROW_H) + 'px';
-  const s = $('sum'); s.style.opacity = eo(prog(t, t0 + 3.1, .35)); s.style.transform = `scale(${.8 + .2 * back(prog(t, t0 + 3.1, .35))})`;
-}
-
-// ---- chat layout: bottom-anchored, newest at the bottom ----
 let ITEMS = [], BODY_H = 0;
 function measure() {
   BODY_H = $('body').clientHeight;
   ITEMS = [...document.querySelectorAll('#body .it')].map(el => ({
-    el, tin: +el.dataset.in, tout: el.dataset.out ? +el.dataset.out : null,
-    shake: !!el.dataset.shake, pulse: !!el.dataset.pulse, h: el.offsetHeight + 18, pivot: el.id === 'pivotItem',
+    el, tin: +el.dataset.in, tout: el.dataset.out ? +el.dataset.out : null, reveal: !!el.dataset.reveal, h: el.offsetHeight + 18,
   }));
 }
 function chat(t) {
   let y = BODY_H - 22;
   for (let i = ITEMS.length - 1; i >= 0; i--) {
     const it = ITEMS[i];
-    const pin = it.tin < 0 ? 1 : eo(prog(t, it.tin, .28));
+    const pin = it.tin < 0 ? 1 : eo(prog(t, it.tin, it.reveal ? .4 : .28));
     const pout = it.tout != null ? eo(prog(t, it.tout, .2)) : 0;
-    const h = it.pivot ? it.h - 4 * ROW_H * eio(prog(t, T.pivot + 1.6, .8)) : it.h;  // bubble shrinks with the table
-    const eff = h * pin * (1 - pout);
-    y -= eff;
-    const pop = it.tin < 0 ? 1 : back(prog(t, it.tin, .38));
-    let sc = (.82 + .18 * pop) * (1 - .3 * pout), rot = 0;
-    if (it.shake && t > it.tin) { const u = prog(t, it.tin + .1, .6); rot = Math.sin(u * Math.PI * 5) * 3.2 * (1 - u); }
-    if (it.pulse && t > it.tin) sc *= 1 + .07 * Math.sin(prog(t, it.tin + .15, .4) * Math.PI);
+    y -= it.h * pin * (1 - pout);
+    const pop = it.tin < 0 ? 1 : back(prog(t, it.tin, it.reveal ? .55 : .38));
+    let sc = (it.reveal ? .6 + .4 * pop : .82 + .18 * pop) * (1 - .3 * pout);
     it.el.style.opacity = (it.tin < 0 ? 1 : eo(prog(t, it.tin, .18))) * (1 - pout);
-    it.el.style.transform = `translateY(${y}px) scale(${sc}) rotate(${rot}deg)`;
+    it.el.style.transform = `translateY(${y}px) scale(${sc})`;
     it.el.querySelectorAll('.dots i').forEach((d, k) => d.style.opacity = .35 + .65 * Math.max(0, Math.sin(t * 9 - k * .9)));
+    it.el.querySelectorAll('.err').forEach((c, k) => c.style.opacity = .55 + .45 * Math.max(0, Math.sin(t * 6 - k * .7)));
   }
+  $('status').textContent = TYPING.some(([a, b]) => t >= a && t < b) ? 'بيكتب…' : 'متصل الآن';
+}
+// countdown from 60:00 that speeds up (quadratic) until the reveal freezes it at 15:00
+function clock(t) {
+  const u = prog(t, T.clock, T.reveal - T.clock);
+  const left = Math.round(3600 - 2700 * u * u);
+  const m = Math.floor(left / 60), s = left % 60;
+  $('clockNum').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  const urgency = u;                                             // chip shakes a little more as time runs out
+  return Math.sin(t * 40) * 3 * urgency * urgency;
 }
 
 function render(t) {
   $('glow').style.transform = `translate(${Math.sin(t * .35) * 60}px, ${Math.cos(t * .3) * 40}px)`;
   const looping = t >= T.loop;
   const loopIn = eo(prog(t, T.loop, .6));
-  const tc = looping ? 0 : t;                                     // chat time (restarts for the loop)
+  const tc = looping ? 0 : t;
 
-  chat(tc); pivot(tc);
+  chat(tc);
+  const shake = clock(tc);
 
-  // captions
-  set('cap1', looping ? loopIn : win(t, 0, 3.95, 0, .3));
-  set('cap2', looping ? 0 : win(t, 3.9, T.out + .3), (1 - eo(prog(t, 3.9, .4))) * 20);
+  // top area: hook caption → countdown chip → "found" chip
+  set('cap1', looping ? loopIn : win(t, 0, T.clock + .05, 0, .3));
+  const cc = $('chipClock');
+  cc.style.opacity = looping ? 0 : win(t, T.clock, T.reveal + .05, .3, .2);
+  cc.style.transform = `translateX(${shake}px) scale(${.9 + .1 * back(prog(t, T.clock, .4))})`;
+  const cf = $('chipFound');
+  cf.style.opacity = looping ? 0 : win(t, T.reveal, T.out + .3, .25, .3);
+  cf.style.transform = `scale(${.7 + .3 * back(prog(t, T.reveal, .45))})`;
 
-  // phone: in at frame 0, out at T.out, back for the loop
+  // reveal flash on the beat
+  $('flash').style.opacity = looping ? 0 : Math.max(0, 1 - prog(t, T.reveal, .9)) * (t >= T.reveal ? 1 : 0);
+
+  // phone out → end scene
   const out = eio(prog(t, T.out, .6));
   const ph = $('phone');
   ph.style.opacity = looping ? loopIn : 1 - out;
   ph.style.transform = looping ? `scale(${.94 + .06 * loopIn})` : `translateY(${out * 120}px) scale(${1 - .08 * out})`;
   ph.style.filter = out > 0 && !looping ? `blur(${out * 8}px)` : 'none';
 
-  // end scene
-  const endO = (s, fi = .4) => looping ? 1 - loopIn : win(t, s, DUR + 1, fi);
+  const endO = s => looping ? 1 - loopIn : win(t, s, DUR + 1, .4);
   set('mark', endO(T.end), 0, .7 + .3 * back(prog(t, T.end, .5)));
-  set('label', endO(T.end + .4), (1 - eo(prog(t, T.end + .4, .4))) * 24);
-  set('name', endO(T.end + .9), (1 - eo(prog(t, T.end + .9, .45))) * 36, 1 + .04 * Math.sin(prog(t, T.end + .9, .4) * Math.PI));
-  set('mean', endO(T.end + 1.7), (1 - eo(prog(t, T.end + 1.7, .4))) * 24);
-  set('slogan', endO(T.end + 2.5));
-  set('cta', endO(T.end + 3.1), (1 - eo(prog(t, T.end + 3.1, .4))) * 24, 1 + .05 * Math.sin(prog(t, T.end + 3.1, .4) * Math.PI));
+  set('name', endO(T.end + .6), (1 - eo(prog(t, T.end + .6, .45))) * 36, 1 + .04 * Math.sin(prog(t, T.end + .6, .4) * Math.PI));
+  set('mean', endO(T.end + 1.2), (1 - eo(prog(t, T.end + 1.2, .4))) * 24);
+  set('tease', endO(T.end + 2.4), (1 - eo(prog(t, T.end + 2.4, .45))) * 30, .9 + .1 * back(prog(t, T.end + 2.4, .45)));
+  set('tease2', endO(T.end + 3.0));
 }
 
 function cover() {
-  render(3.5);
-  $('cap1').style.opacity = 0; $('cap2').style.opacity = 0;
+  render(4.4);
+  ['cap1', 'chipClock', 'chipFound'].forEach(id => $(id).style.opacity = 0);
   ['dim', 'cv1', 'cv2', 'cv3'].forEach(id => $(id).style.opacity = 1);
+  $('phone').style.filter = 'blur(14px)';
 }
 
-window.__ready = document.fonts.ready.then(() => { rowsEl.style.height = (7 * ROW_H) + 'px'; measure(); render(0); return true; });
+window.__ready = document.fonts.ready.then(() => { measure(); render(0); return true; });
 window.render = render; window.cover = cover; window.DUR = DUR;
 </script>
 </body>

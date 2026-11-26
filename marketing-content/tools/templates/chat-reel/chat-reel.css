@@ -1,0 +1,77 @@
+/* Shared styles for 1-on-1 "chat → reveal" Reels (1080x1920). Piece-specific visuals go in the piece's own <style>. */
+:root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:var(--carbon); }
+body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+.en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+.v { color:var(--volt); } .l { color:var(--lilac); }
+#glow { position:absolute; width:1600px; height:1600px; left:-260px; top:-160px;
+        background:radial-gradient(circle, rgba(124,58,237,.40) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+#flash { position:absolute; inset:0; background:radial-gradient(circle at 50% 55%, rgba(124,58,237,.55), rgba(17,17,17,0) 60%); opacity:0; }
+.txt { position:absolute; left:70px; right:70px; text-align:center; direction:rtl; will-change:transform,opacity; }
+
+/* top area: hook caption, then a status chip, then the "found" chip */
+#cap1 { top:172px; font-size:56px; font-weight:700; white-space:nowrap; left:30px; right:30px; }
+.chip { position:absolute; top:168px; left:0; right:0; display:flex; justify-content:center; will-change:transform,opacity; }
+.chip > div { display:flex; align-items:center; gap:18px; direction:rtl; font-size:52px; font-weight:700; padding:12px 34px 14px;
+              border-radius:999px; background:rgba(255,255,255,.07); border:2px solid rgba(196,181,253,.35); }
+.chip .num { font-family:'Space Grotesk', sans-serif; direction:ltr; font-weight:700; text-align:center; }
+#chipFound > div { background:rgba(124,58,237,.35); border-color:var(--violet); }
+
+/* phone */
+#phone { position:absolute; left:90px; top:290px; width:900px; height:1210px; border-radius:58px; overflow:hidden;
+         background:#171717; border:2px solid rgba(255,255,255,.10); box-shadow:0 40px 120px rgba(0,0,0,.55), 0 0 90px rgba(124,58,237,.25);
+         transform-origin:50% 40%; will-change:transform,opacity; }
+#head { position:absolute; left:0; right:0; top:0; height:130px; display:flex; align-items:center; gap:24px; padding:0 34px;
+        direction:rtl; background:#1d1d1f; border-bottom:2px solid rgba(255,255,255,.06); }
+#av { width:84px; height:84px; border-radius:50%; background:linear-gradient(135deg,#C4B5FD,#7C3AED); display:flex; align-items:center;
+      justify-content:center; font-size:38px; font-weight:700; }
+#cname { font-size:46px; font-weight:700; line-height:1.15; }
+#status { font-size:30px; color:var(--lilac); }
+#body { position:absolute; left:0; right:0; top:130px; bottom:110px; overflow:hidden; }
+#input { position:absolute; left:0; right:0; bottom:0; height:110px; display:flex; align-items:center; gap:18px; padding:0 28px;
+         direction:rtl; background:#1d1d1f; }
+#field { flex:1; height:70px; border-radius:35px; background:#2a2a2c; color:rgba(255,255,255,.4); font-size:32px; display:flex; align-items:center; padding:0 30px; }
+#send { width:70px; height:70px; border-radius:50%; background:var(--violet); }
+
+/* chat items: .me = the viewer (left, violet); default = the friend (right, grey) */
+.it { position:absolute; top:0; right:28px; left:28px; display:flex; justify-content:flex-start; direction:rtl;
+      transform-origin:100% 100%; will-change:transform,opacity; }
+.it.me { justify-content:flex-end; transform-origin:0% 100%; }
+.it.date { justify-content:center; transform-origin:50% 50%; }
+.b { max-width:720px; padding:18px 28px 20px; border-radius:34px; border-top-right-radius:10px; background:#2a2a2c; font-size:44px; line-height:1.45; }
+.me .b { background:var(--violet); border-top-right-radius:34px; border-top-left-radius:10px; }
+.b b { font-weight:700; }
+.old .b { opacity:.55; }
+.pill { font-size:30px; padding:10px 26px; border-radius:999px; background:rgba(255,255,255,.08); color:rgba(255,255,255,.75); }
+.dots { display:flex; gap:12px; padding:10px 6px 4px; direction:ltr; }
+.dots i { width:16px; height:16px; border-radius:50%; background:#fff; display:block; }
+.b.shot, .b.card { padding:12px; }
+
+/* shared link card (the reveal) */
+.lc { width:640px; border-radius:22px; overflow:hidden; background:#1c1c1e; }
+.lc .img { height:300px; display:flex; align-items:center; justify-content:center;
+           background:radial-gradient(circle at 50% 45%, #7C3AED 0%, #3b1b74 55%, #161616 100%); }
+.lc .img .mk { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:190px; line-height:1; direction:ltr; display:inline-flex; align-items:baseline; gap:12px; }
+.lc .img .mk i { width:48px; height:48px; border-radius:50%; background:var(--volt); display:inline-block; box-shadow:0 0 30px rgba(198,244,50,.6); }
+.lc .meta { padding:18px 24px 22px; direction:rtl; }
+.lc .t { font-size:50px; font-weight:700; line-height:1.2; }
+.lc .d { font-size:32px; color:var(--lilac); margin-top:6px; }
+.lc .s { font-size:26px; color:rgba(255,255,255,.5); margin-top:6px; }
+
+/* end scene */
+#mark { top:430px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:250px; line-height:1; direction:ltr; }
+#mark .mk { display:inline-flex; align-items:baseline; gap:18px; }
+#mark i { width:64px; height:64px; border-radius:50%; background:var(--volt); display:inline-block; box-shadow:0 0 40px rgba(198,244,50,.5); }
+#name { top:760px; font-size:150px; font-weight:700; line-height:1.2; }
+#mean { top:990px; font-size:52px; font-weight:600; white-space:nowrap; left:30px; right:30px; }
+#tease { top:1140px; font-size:96px; font-weight:700; }
+#tease2 { top:1290px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:48px; color:var(--lilac); direction:ltr; letter-spacing:.04em; }
+
+/* cover only */
+#dim { position:absolute; inset:0; background:rgba(17,17,17,.9); opacity:0; }
+#cv1 { top:640px; font-size:96px; font-weight:700; white-space:nowrap; left:20px; right:20px; opacity:0; }
+#cv2 { top:830px; font-size:66px; font-weight:600; color:var(--lilac); opacity:0; }
+#cv3 { top:1060px; font-size:60px; font-weight:700; opacity:0; display:flex; justify-content:center; align-items:center; gap:18px; }
+#cv3 .mk { font-family:'Space Grotesk', sans-serif; font-size:72px; direction:ltr; display:inline-flex; align-items:baseline; gap:6px; }
+#cv3 .mk i { width:18px; height:18px; border-radius:50%; background:var(--volt); display:inline-block; }
