@@ -1,5 +1,16 @@
 # Live site facts (snapshot)
 
+> **⚠ TEST DATA, DO NOT USE IN CONTENT.** The owner confirmed on 2026-11-26 that the site is
+> pre-launch and everything on it is test data. Treat every course detail, price, date, seat
+> count and tool list below as unconfirmed.
+>
+> **Confirmed by the owner:**
+> - The first batch starts **11 Jan 2027**.
+> - The instructors are **Abd Elrahman Ashour** and **Esraa Mubarak**.
+> - There is no fixed discount deadline yet.
+>
+> Until the owner confirms anything else, use `[CONFIRM: …]`.
+
 Read from https://fahemnatech.com on **2026-11-26** (rendered with headless Chrome).
 The live site is the source of truth. Re-check before using any number in a post: prices
 and seat counts change.
