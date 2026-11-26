@@ -5,7 +5,7 @@
 | **Codes** | Instagram `FT-261129-I-01` · Facebook `FT-261129-F-01` · TikTok `FT-261129-T-01` · YouTube `FT-261129-Y-01` |
 | **Post** | Sun 29 Nov 2026, 20:30 Cairo, the same video on all 4 platforms |
 | **Pillar / goal** | Behind the scenes · brand awareness, follows, comments (our first public Reel) |
-| **Build** | Animated in code (HTML → PNG frames → MP4), 1080×1920, 30 fps, 18.5 s, no audio track |
+| **Build** | Animated in code (HTML → PNG frames → MP4), 1080×1920, 30 fps, 18.5 s; a quiet sound-effects track, **no music** (you add the music in the app) |
 | **Hook used** | **B** («قولتها قبل كده؟» + the «طب فهمنا!» bubble), my recommendation, because no hook had been chosen yet |
 | **Status** | DRAFT, waiting for approval (`approved.txt` is empty) |
 
@@ -13,7 +13,9 @@
 
 | File | What |
 |---|---|
-| `reel.mp4` | The Reel (not in git; it stays in this folder) |
+| `reel.mp4` | The Reel **with sound effects**: the one to post (not in git) |
+| `reel-silent.mp4` | The same video with a silent audio track, as a backup (not in git) |
+| `source/sfx.mjs` | Builds the sound-effects track and adds it to the video (`node source/sfx.mjs --gain -6`); the video frames are copied, not re-encoded |
 | `cover.png` | Cover frame, 1080×1920; the important part sits inside the 4:5 grid crop |
 | `preview-sheet.png` | 8 frames on one sheet, for a quick review |
 | `source/reel.html` | Animation source (edit the text here and re-render) |
@@ -33,8 +35,14 @@ To re-render: `node marketing-content/tools/render-reel.mjs <source/reel.html> <
 | 18.0–18.5 | The dot rolls out to the right; the messy chart and hook fade back in | (hook) | | Loop |
 
 **Loop:** the last half-second fades back into the first frame, so the replay is seamless.
-**Sound:** pick a light, upbeat track (lo-fi / playful pop, ~100–110 BPM) from the app's own music
-library when you post. I didn't add music, to avoid copyright issues. For the voice-over, record
+**Sound effects (in the file):** soft pop 0.3 s · thud 1.35 s · whoosh 2.2 s · pop 2.75 s · 5 rising ticks as
+the bars grow (2.8–3.2 s) · whoosh 5.3 s · pop 5.95 s · boop 7.3 s («والنقطة؟») · chime 8.0 s («خلاص») ·
+whoosh 9.4 s · tick 9.95 s · whoosh 12.9 s · thud + soft chime 13.5 s (logo) · whoosh out 17.55 s.
+All are synthesised with ffmpeg (no samples, no licences), with peaks at −11.7 dBFS and an average of −35.8 dB, so they sit
+under the music.
+
+**Music:** not included. Add a natural, upbeat, friendly track (~100–110 BPM) from the app's own music
+library when you post, and keep the original sound at about 30–50% so the effects stay audible. For the voice-over, record
 the right-hand column in the app (~16 s); the Reel also works without it.
 
 ## Captions (Egyptian Arabic)
@@ -103,4 +111,5 @@ the right-hand column in the app (~16 s); the Reel also works without it.
 | Safe zones | All text sits between y=250 and y≈1400 (limits: 150 top, 1540 bottom) |
 | Copyright | Fonts: IBM Plex Sans Arabic and Space Grotesk (SIL Open Font License). Chart drawn by me. No music, no stock images |
 | Hook | The first frame already shows the hook text and the messy chart (no blank intro) |
-| Not checked | How it looks inside each app's UI (please preview before posting); the voice-over (not recorded) |
+| Sound sync | Measured onsets 0.305 / 1.355 / 2.22 / 5.32 / 7.305 / 8.005 / 9.42 / 12.93 / 17.58 s, all within ~25 ms of the cues |
+| Not checked | How it looks and sounds inside each app (please preview before posting); I can't listen to audio myself, so I checked levels and timing by measurement; the voice-over (not recorded) |
