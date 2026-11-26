@@ -49,7 +49,8 @@ Load `fahemnatech-brand` first. Hooks and captions follow `fahemnatech-social-co
    ```
    node marketing-content/tools/sfx.mjs --video <piece>/reel-silent.mp4 --cues <piece>/source/cues.json --out <piece>/reel.mp4 --gain -6
    ```
-   Sounds: `pop`, `thud`, `tick` (`f` = pitch Hz), `boop`, `chime` (`a`,`b` = Hz), `whoosh` (`d` = seconds).
+   Sounds: `pop`, `thud`, `tick` (`f` = pitch Hz), `boop`, `notify` (phone message alert), `chime` (`a`,`b` = Hz), `whoosh` (`d` = seconds).
+   Give the hook an audio cue in the first second (e.g. `notify` at 0.05 s) so the opening isn't silent.
    The tool prints the measured onsets and levels. Check that every onset is within ~30 ms of its cue (whooshes start
    slightly later because they fade in), peaks are ≤ −10 dBFS, and the video MD5 is unchanged.
 6. **Preview sheet** from the final MP4 (`select` 8 frames + `tile=4x2`), then `card.md`.

@@ -36,7 +36,7 @@ You chose Direction B and asked me to build, so I used A, my recommendation.
 
 | Time | Visual | On-screen text | Sound effect |
 |---|---|---|---|
-| 0.0–1.2 | Our own chat UI in brand colours: group «دفعة الداتا 📊». Older messages above; the newest is the question. Hook caption on top | «جروب الدفعة قبل الامتحان 😅» · كريم: «حد فاهم الـ Pivot Table؟ 😩» | (none: clean start) |
+| 0.0–1.2 | Our own chat UI in brand colours: group «دفعة الداتا 📊». Older messages above; the newest is the question. Hook caption on top | «جروب الدفعة قبل الامتحان 😅» · كريم: «حد فاهم الـ Pivot Table؟ 😩» | message-notification blip at 0.05 s (plays again on every loop) |
 | 1.2–2.9 | Typing dots, then replies pop in | مي: «لأ والله 😅» · نور: «ولا أنا 🙃» | pop · pop |
 | 2.9–3.9 | Big bubble with a small shake | كريم: **«طب فهمنا!! 😭»** | soft thud |
 | 3.9–5.3 | System pill, caption changes | «فهمنـا تك انضم للجروب 👋» · caption «لحد ما حد شرحها صح 👀» | chime |

@@ -6,7 +6,7 @@
 //
 // cues.json: [{ "t": 0.3, "sound": "pop" }, { "t": 2.2, "sound": "whoosh", "d": 0.55 },
 //             { "t": 2.8, "sound": "tick", "f": 1100 }, { "t": 8, "sound": "chime", "a": 1318.5, "b": 1975.5 }]
-// Sounds: pop, thud, tick(f), boop, chime(a,b), whoosh(d). Optional "vol" (linear, default 1) on any cue.
+// Sounds: pop, thud, tick(f), boop, notify, chime(a,b), whoosh(d). Optional "vol" (linear, default 1) on any cue.
 // ffmpeg/ffprobe: $FFMPEG / $FFPROBE, else on PATH.
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -34,6 +34,8 @@ const S = {
   thud:  c => `aevalsrc='0.75*sin(2*PI*(170-70*t)*t)*exp(-16*t)':d=0.3:s=${SR}`,
   tick:  c => `aevalsrc='0.16*sin(2*PI*${c.f || 1500}*t)*exp(-55*t)':d=0.07:s=${SR}`,
   boop:  c => `aevalsrc='0.4*sin(2*PI*(520+90*t)*t)*exp(-9*t)':d=0.3:s=${SR}`,
+  // phone "new message" notification: two quick rising blips
+  notify: c => `aevalsrc='0.32*sin(2*PI*1175*t)*exp(-30*t)*lt(t,0.09)+0.32*sin(2*PI*1568*(t-0.09))*exp(-14*(t-0.09))*gte(t,0.09)':d=0.45:s=${SR}`,
   chime: c => `aevalsrc='0.22*sin(2*PI*${c.a || 1318.5}*t)*exp(-5*t)+0.16*sin(2*PI*${c.b || 1975.5}*t)*exp(-6*t)*gt(t,0.07)':d=0.9:s=${SR}`,
   whoosh: c => { const d = c.d || 0.55;
     return `anoisesrc=d=${d}:c=pink:r=${SR}:a=0.9,bandpass=f=1400:width_type=h:w=2200,` +
