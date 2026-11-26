@@ -94,6 +94,36 @@
   #tease { top:1140px; font-size:96px; font-weight:700; }
   #tease2 { top:1290px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:48px; color:var(--lilac); direction:ltr; letter-spacing:.04em; }
 
+
+  /* before → after transformation */
+  #chipBefore > div { background:rgba(255,255,255,.07); }
+  #chipAfter > div { background:rgba(124,58,237,.35); border-color:var(--violet); }
+  #big { position:absolute; left:70px; width:940px; top:570px; opacity:0; will-change:transform,opacity; }
+  #big .sheet2 { width:940px; background:#f4f4f6; border-radius:26px; overflow:hidden; color:#1b1b1b; direction:ltr;
+                 font-family:'Space Grotesk', sans-serif; box-shadow:0 30px 90px rgba(0,0,0,.55); position:relative; }
+  #big .fx2 { height:70px; display:flex; align-items:center; gap:16px; padding:0 24px; background:#e6e6ea; font-size:32px; color:#444; }
+  #big .fx2 b { font-style:italic; color:#6b6b75; font-weight:500; }
+  #big .brow { display:grid; grid-template-columns:64px repeat(5, 1fr); will-change:transform; }
+  #big .brow div { height:106px; display:flex; align-items:center; justify-content:center; font-size:38px; border-right:1px solid #d6d6dc;
+                   border-bottom:1px solid #d6d6dc; white-space:nowrap; overflow:hidden; }
+  #big .brow .hd { background:#e9e9ee; color:#6b6b75; font-size:26px; }
+  #big .brow.hdr div { height:52px; }
+  #big .brow .err { color:#7C3AED; font-weight:700; }
+  #big .brow.clean .c { font-weight:600; }
+  #big .brow.first.clean .c { background:rgba(124,58,237,.12); font-weight:700; font-size:29px; }
+  #big .tabs2 { display:flex; gap:10px; padding:12px 14px; background:#e6e6ea; font-size:26px; white-space:nowrap; overflow:hidden; }
+  #big .tabs2 span { padding:6px 16px; border-radius:8px; background:#fff; color:#444; }
+  #big .tabs2 span.more { background:#7C3AED; color:#fff; font-weight:700; }
+  #scan { position:absolute; left:0; right:0; height:10px; background:var(--violet); box-shadow:0 0 34px 10px rgba(124,58,237,.75); opacity:0; }
+  #screen { position:absolute; left:50px; width:980px; top:600px; padding:14px; border-radius:30px; background:#0d0d0f;
+            border:2px solid rgba(255,255,255,.12); box-shadow:0 40px 120px rgba(0,0,0,.6), 0 0 120px rgba(124,58,237,.35);
+            opacity:0; will-change:transform,opacity; transform-origin:50% 60%; }
+  #screen .view { position:relative; width:948px; height:543px; border-radius:18px; overflow:hidden; background:#f3f3ef; }
+  #zoom { position:absolute; inset:0; transform-origin:37.5% 43.9%; will-change:transform; }
+  #zoom img { width:100%; height:100%; display:block; }
+  #hl { position:absolute; left:7.4%; top:26.3%; width:60.2%; height:35.1%; border:7px solid var(--violet); border-radius:20px; opacity:0; }
+  #scrCap { top:1225px; font-size:48px; font-weight:700; white-space:nowrap; left:20px; right:20px; }
+  #scrNote { top:1315px; font-size:30px; color:var(--lilac); }
   /* cover only */
   #dim { position:absolute; inset:0; background:rgba(17,17,17,.9); opacity:0; }
   #cv1 { top:640px; font-size:96px; font-weight:700; white-space:nowrap; left:20px; right:20px; opacity:0; }
@@ -110,6 +140,8 @@
 <div id="cap1" class="txt">المدير: عايز الريبورت كمان ساعة 🙂</div>
 <div id="chipClock" class="chip"><div>⏳ فاضل <span id="clockNum">60:00</span></div></div>
 <div id="chipFound" class="chip"><div>👀 لقينا حد يفهمنا</div></div>
+<div id="chipBefore" class="chip"><div>قبل 😵</div></div>
+<div id="chipAfter" class="chip"><div>بعد ✨ ريبورت جاهز</div></div>
 
 <div id="phone">
   <div id="head">
@@ -151,12 +183,22 @@
       <div class="img"><span class="mk">f<i></i></span></div>
       <div class="meta"><div class="t">فهمنـا تك</div><div class="d">بنشرحهالك… لحد ما تقول: فهمت. خلاص.</div><div class="s">أكاديمية داتا · لايف</div></div>
     </div></div></div>
-    <div class="it" data-in="13.2"><div class="b">اسمهم كده حرفيًا 😂</div></div>
-    <div class="it me" data-in="14.1"><div class="b">ده متفصّل علينا 😂👌</div></div>
+    <div class="it" data-in="13.0"><div class="b">اسمهم كده حرفيًا 😂</div></div>
+    <div class="it me" data-in="13.8"><div class="b">ده متفصّل علينا 😂👌</div></div>
   </div>
   <div id="input"><div id="field">اكتب رسالة…</div><div id="send"></div></div>
 </div>
 
+
+<div id="big"><div class="sheet2">
+  <div class="fx2"><b>fx</b><span id="fx2t">=SUM(Sheet3!B2:B9</span></div>
+  <div id="brows"></div>
+  <div class="tabs2" id="tabs2"></div>
+  <div id="scan"></div>
+</div></div>
+<div id="screen"><div class="view"><div id="zoom"><img src="assets/dashboard-overview.png" alt=""><div id="hl"></div></div></div></div>
+<div id="scrCap" class="txt">المبيعات والإعلانات شهر بشهر… في صفحة واحدة 📊</div>
+<div id="scrNote" class="txt">مثال: داشبورد <span class="en">Power BI</span> · شركة وهمية</div>
 <div id="mark" class="txt"><span class="mk">f<i></i></span></div>
 <div id="name" class="txt">فهمنـا تك</div>
 <div id="mean" class="txt">بنشرحهالك… لحد ما تقول: <b>فهمت. خلاص.</b></div>
@@ -179,8 +221,16 @@ const win = (t, s, e, fi = .3, fo = .3) => Math.min(fi ? eo(prog(t, s, fi)) : (t
 const set = (id, o, ty = 0, sc = 1) => { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${ty}px) scale(${sc})`; };
 
 // Timeline is locked to the music: 100 BPM → beat 0.6 s, bar 2.4 s. Reveal on bar 5 (12.0 s).
-const DUR = 21.6;
-const T = { clock: 2.4, reveal: 12.0, out: 15.0, end: 15.4, loop: DUR - 0.6 };
+const DUR = 26.4;
+const T = { clock: 2.4, reveal: 12.0, out: 14.7, end: 21.6, loop: DUR - 0.6 };
+// before → after scene (locked to bars: sweep riser 15.6–16.65, second hit on bar 7 = 16.8 s)
+const X = { sheetIn: 14.8, sweep0: 15.6, sweep1: 16.6, morph: 16.8, push0: 17.8, push: 1.6, hl: 18.6, back: 20.2, out: 20.8 };
+const MESSY = [['Q1', '#REF!', '???', '#N/A', '4,2O0'], ['=SUM(', '', '#DIV/0!', 'old', '17%'],
+               ['#REF!', "don't", '#VALUE!', '', '#REF!'], ['total?', '#N/A', '', '#REF!', '=A1*']];
+const CLEAN = [['Month', 'Net Sales', 'Ad Spend', 'ROAS', 'Orders'], ['Jan', '3.1M', '0.6M', '5.2', '1,420'],
+               ['Feb', '3.4M', '0.7M', '4.9', '1,510'], ['Mar', '7.9M', '1.6M', '4.9', '3,080']];
+const ROT = [-1.6, 1.2, -1.0, 1.5], OFF = [-14, 18, -10, 12];
+let BROWS = [];
 const TYPING = [[0.3, 1.2], [4.5, 5.0], [5.3, 6.0], [7.8, 9.0], [10.6, 12.0]];
 
 let ITEMS = [], BODY_H = 0;
@@ -216,6 +266,58 @@ function clock(t) {
   return Math.sin(t * 40) * 3 * urgency * urgency;
 }
 
+function buildBig() {
+  const wrap = $('brows');
+  wrap.innerHTML = '<div class="brow hdr"><div class="hd"></div>' + 'ABCDE'.split('').map(c => `<div class="hd">${c}</div>`).join('') + '</div>';
+  BROWS = MESSY.map((row, r) => {
+    const el = document.createElement('div'); el.className = 'brow' + (r === 0 ? ' first' : '');
+    el.innerHTML = `<div class="hd">${r + 1}</div>` + row.map(() => '<div class="c"></div>').join('');
+    wrap.appendChild(el); return el;
+  });
+}
+function scene(t) {
+  // the messy sheet flies in, gets swept clean row by row, then turns into the real dashboard
+  const big = $('big');
+  const inU = back(prog(t, X.sheetIn, .5)), morphU = eio(prog(t, X.morph, .35));
+  big.style.opacity = eo(prog(t, X.sheetIn, .25)) * (1 - morphU);
+  big.style.transform = `translateY(${(1 - eo(prog(t, X.sheetIn, .5))) * 320}px) scale(${(.8 + .2 * inU) * (1 - .08 * morphU)})`;
+  BROWS.forEach((el, r) => {
+    const ts = X.sweep0 + (r + .5) / BROWS.length * (X.sweep1 - X.sweep0), u = eo(prog(t, ts, .3)), done = t >= ts;
+    el.style.transform = `translateX(${OFF[r] * (1 - u)}px) rotate(${ROT[r] * (1 - u)}deg)`;
+    el.classList.toggle('clean', done);
+    [...el.querySelectorAll('.c')].forEach((c, k) => {
+      c.textContent = done ? CLEAN[r][k] : MESSY[r][k];
+      c.classList.toggle('err', !done && /^#|\?\?\?/.test(MESSY[r][k]));
+      c.style.opacity = done ? .4 + .6 * eo(prog(t, ts, .25)) : (/^#/.test(MESSY[r][k]) ? .55 + .45 * Math.max(0, Math.sin(t * 6 - k)) : 1);
+    });
+  });
+  const clean = t >= X.sweep1;
+  $('fx2t').textContent = clean ? '=SUM(B2:B4)' : '=SUM(Sheet3!B2:B9';
+  $('tabs2').innerHTML = clean ? '<span>Sales Report ✓</span>'
+    : '<span>Sheet1</span><span>Final</span><span>Final2</span><span>Copy of Final</span><span>DON\'T TOUCH</span><span class="more">+37</span>';
+  const su = prog(t, X.sweep0, X.sweep1 - X.sweep0);
+  const scan = $('scan');
+  scan.style.top = (70 + 52 + su * (BROWS.length * 106)) + 'px';
+  scan.style.opacity = t >= X.sweep0 && t <= X.sweep1 + .1 ? 1 : 0;
+
+  // the dashboard screen
+  const sc = $('screen');
+  const inS = eo(prog(t, X.morph, .8)), outS = eio(prog(t, X.out, .6));
+  sc.style.opacity = eo(prog(t, X.morph, .35)) * (1 - outS);
+  sc.style.transform = `perspective(1800px) rotateX(${(1 - inS) * 16}deg) scale(${(.86 + .14 * inS) * (1 - .06 * outS)}) translateY(${(1 - inS) * 60}px)`;
+  sc.style.filter = outS > 0 ? `blur(${outS * 8}px)` : 'none';
+  const z = 1 + .75 * eio(prog(t, X.push0, X.push)) - .75 * eio(prog(t, X.back, .6));
+  $('zoom').style.transform = `scale(${z})`;
+  const h = eo(prog(t, X.hl, .3)) * (1 - prog(t, X.back, .3));
+  const hl = $('hl');
+  hl.style.opacity = h;
+  hl.style.boxShadow = `0 0 0 4000px rgba(17,17,17,${.5 * h}), 0 0 40px rgba(124,58,237,${.8 * h})`;
+  set('scrCap', win(t, X.hl, X.out + .1), (1 - eo(prog(t, X.hl, .4))) * 20);
+  set('scrNote', win(t, X.morph + .3, X.out + .1));
+  set('chipBefore', win(t, X.sheetIn + .1, X.sweep1 + .1, .25, .2));
+  set('chipAfter', win(t, X.morph, X.out + .2, .3, .3), 0, .9 + .1 * back(prog(t, X.morph, .45)));
+}
+
 function render(t) {
   $('glow').style.transform = `translate(${Math.sin(t * .35) * 60}px, ${Math.cos(t * .3) * 40}px)`;
   const looping = t >= T.loop;
@@ -223,6 +325,7 @@ function render(t) {
   const tc = looping ? 0 : t;
 
   chat(tc);
+  scene(looping ? -1 : t);
   const shake = clock(tc);
 
   // top area: hook caption → countdown chip → "found" chip
@@ -231,7 +334,7 @@ function render(t) {
   cc.style.opacity = looping ? 0 : win(t, T.clock, T.reveal + .05, .3, .2);
   cc.style.transform = `translateX(${shake}px) scale(${.9 + .1 * back(prog(t, T.clock, .4))})`;
   const cf = $('chipFound');
-  cf.style.opacity = looping ? 0 : win(t, T.reveal, T.out + .3, .25, .3);
+  cf.style.opacity = looping ? 0 : win(t, T.reveal, X.sheetIn + .1, .25, .2);
   cf.style.transform = `scale(${.7 + .3 * back(prog(t, T.reveal, .45))})`;
 
   // reveal flash on the beat
@@ -259,7 +362,8 @@ function cover() {
   $('phone').style.filter = 'blur(14px)';
 }
 
-window.__ready = document.fonts.ready.then(() => { measure(); render(0); return true; });
+const IMG = new Promise(r => { const i = document.querySelector('#zoom img'); i.complete ? r() : (i.onload = r, i.onerror = r); });
+window.__ready = Promise.all([document.fonts.ready, IMG]).then(() => { buildBig(); measure(); render(0); return true; });
 window.render = render; window.cover = cover; window.DUR = DUR;
 </script>
 </body>

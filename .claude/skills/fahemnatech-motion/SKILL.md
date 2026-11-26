@@ -68,6 +68,14 @@ and a loop. A piece defines `window.REEL` (timeline, typing windows, chip behavi
 visuals; see `2026-11/FT-261129-I-02…` and `…-I-03…`. `tools/score-chat-reveal.mjs` is the matching score (100 BPM,
 reveal on bar 5 = 12.0 s; options: transpose, melody, swing, bright). Lock message times to the beat grid (0.6 s).
 
+## Real assets (reports, PDFs, screenshots)
+
+- Render a PDF page to PNG without local tools: `node marketing-content/tools/pdf2png.mjs <file.pdf> <page> <out.png> [--width 2988]`
+  (pdf.js in headless Chrome). Trim white margins, never edit the content, and save it in `<piece>/source/assets/`.
+- Show it honestly: label examples (e.g. «مثال: داشبورد Power BI · شركة وهمية»), check that its labels are correct before
+  zooming in, and ask who owns it (student work needs their OK and a credit line).
+- To fix part of a full render, re-render just that span: `render-reel.mjs … .frames/<piece> --range 15.5,17.2`, then re-encode.
+
 ## Motion style
 
 - Easing: ease-out for entrances, ease-in-out for moves, a little overshoot (`back`) for pops. Nothing linear.

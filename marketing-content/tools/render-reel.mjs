@@ -6,6 +6,7 @@
 //   --only  renders just those times (seconds) as check-NN.png, for proofing
 //   --cover also renders window.cover() to the given file
 //   --size  viewport WxH (default 1080x1920), e.g. 1080x1350 for a 4:5 still
+//   --range a,b  re-render only frames between a and b seconds (same file names), to patch part of a full render
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -17,6 +18,7 @@ const page = resolve(args[0]); const out = resolve(args[1]);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const fps = Number(opt('--fps', 30));
 const only = opt('--only', null);
+const range = opt('--range', null)?.split(',').map(Number);
 const coverPath = opt('--cover', null);
 const [W, H] = opt('--size', '1080x1920').split('x').map(Number);
 mkdirSync(out, { recursive: true });
@@ -82,7 +84,8 @@ if (only) {
   for (const [i, t] of times.entries()) { await evaluate(`render(${t})`); await shot(join(out, `check-${String(i).padStart(2, '0')}-${t}s.png`)); }
 } else {
   const n = Math.round(dur * fps);
-  for (let f = 0; f < n; f++) {
+  const f0 = range ? Math.max(0, Math.floor(range[0] * fps)) : 0, f1 = range ? Math.min(n, Math.ceil(range[1] * fps) + 1) : n;
+  for (let f = f0; f < f1; f++) {
     await evaluate(`render(${f / fps})`);
     await shot(join(out, `f${String(f).padStart(5, '0')}.png`));
     if (f % 60 === 0) process.stdout.write(`frame ${f}/${n}\n`);

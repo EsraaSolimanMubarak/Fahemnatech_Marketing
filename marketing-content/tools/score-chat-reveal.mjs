@@ -6,6 +6,8 @@
 //   end       0.6 s fade so the loop restarts on the quiet intro
 // Options: transpose (semitones), melody (4 bars of [beat, midi] in C), swing (0..0.1), bright (pluck tone 0..1),
 //          hatOpen (open hat on the last 8th), out (wav path).
+//          Optional extras for longer pieces: bars (total, default 9; the groove repeats its 4-bar cycle),
+//          accents [s] (impact + crash), risers [[start, end]] (s), dropouts [[start, end]] (s: groove muted).
 import { inst, track, midi } from './synth.mjs';
 
 export const BEAT = 0.6, BAR = 2.4, DUR = 21.6, REVEAL = 12.0;
@@ -16,8 +18,9 @@ export const MELODIES = {
   playful: [[[0, 72], [.25, 76], [.5, 79], [1.5, 76], [2, 79], [3, 84]], [[0, 83], [.5, 79], [1.5, 74], [2.5, 79]], [[0, 81], [.25, 79], [.5, 76], [1.5, 72], [2.5, 76]], [[0, 77], [.5, 81], [1, 79], [2, 77], [3, 72]]],
 };
 
-export function scoreChatReveal({ transpose = 0, melody = MELODIES.office, swing = 0, bright = .6, hatOpen = true, out }) {
-  const tr = track(DUR);
+export function scoreChatReveal({ transpose = 0, melody = MELODIES.office, swing = 0, bright = .6, hatOpen = true,
+                                  bars = 9, accents = [], risers = [], dropouts = [], out }) {
+  const tr = track(bars * BAR);
   const at = (bar, beat = 0) => bar * BAR + (beat + (beat % 1 === .5 ? swing : 0)) * BEAT;
   const T = n => n + transpose;
 
@@ -48,15 +51,19 @@ export function scoreChatReveal({ transpose = 0, melody = MELODIES.office, swing
   tr.add(inst.impact(), REVEAL, .9, 0, .25);
   tr.add(inst.hat(1, true), REVEAL, .5, .2, .4);
   const groove = [[48, [60, 64, 67]], [43, [59, 62, 67]], [45, [57, 60, 64]], [41, [57, 60, 65]]];
-  groove.forEach(([root, chord], i) => {
-    const bar = 5 + i;
-    for (const b of [0, 2, 2.5]) tr.add(inst.kick(), at(bar, b), .7);
-    for (const b of [1, 3]) tr.add(inst.clap(), at(bar, b), .55, 0, .15);
-    for (let k = 0; k < 8; k++) tr.add(inst.hat(1, hatOpen && k === 7), at(bar, k * .5), k % 2 ? .22 : .12, .35);
-    for (const [b, iv] of [[0, 0], [1, 0], [1.5, 12], [2, 0], [2.5, 0], [3, 7], [3.5, 12]]) tr.add(inst.bass(midi(T(root + iv)), BEAT * .45), at(bar, b), .5);
-    for (const b of [.5, 1.5, 2.5, 3.5]) chord.forEach((n, j) => tr.add(inst.pluck(midi(T(n)), .35, 1, bright), at(bar, b), .12, (j - 1) * .4, .25));
-    for (const [b, n] of melody[i]) tr.add(inst.pluck(midi(T(n)), .55, 1, bright * .6), at(bar, b), .3, 0, .5);
-  });
+  const muted = t => dropouts.some(([a, b]) => t >= a && t < b);
+  const g = (buf, t, ...rest) => { if (!muted(t)) tr.add(buf, t, ...rest); };
+  for (let i = 0; 5 + i < bars; i++) {
+    const [root, chord] = groove[i % 4], bar = 5 + i;
+    for (const b of [0, 2, 2.5]) g(inst.kick(), at(bar, b), .7);
+    for (const b of [1, 3]) g(inst.clap(), at(bar, b), .55, 0, .15);
+    for (let k = 0; k < 8; k++) g(inst.hat(1, hatOpen && k === 7), at(bar, k * .5), k % 2 ? .22 : .12, .35);
+    for (const [b, iv] of [[0, 0], [1, 0], [1.5, 12], [2, 0], [2.5, 0], [3, 7], [3.5, 12]]) g(inst.bass(midi(T(root + iv)), BEAT * .45), at(bar, b), .5);
+    for (const b of [.5, 1.5, 2.5, 3.5]) chord.forEach((n, j) => g(inst.pluck(midi(T(n)), .35, 1, bright), at(bar, b), .12, (j - 1) * .4, .25));
+    for (const [b, n] of melody[i % 4]) g(inst.pluck(midi(T(n)), .55, 1, bright * .6), at(bar, b), .3, 0, .5);
+  }
+  for (const [a, b] of risers) tr.add(inst.riser(b - a), a, .4, 0, .1);
+  for (const t of accents) { tr.add(inst.impact(), t, .75, 0, .25); tr.add(inst.hat(1, true), t, .45, -.2, .4); }
 
   return tr.render(out, { echo: BEAT * .75, feedback: .35, mix: .45, fadeOut: .6, peakDb: -1 });
 }
