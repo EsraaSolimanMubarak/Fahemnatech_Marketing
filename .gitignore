@@ -1,0 +1,15 @@
+# Finished media stays out of git
+marketing-content/**/*.mp4
+marketing-content/**/*.mov
+marketing-content/**/*.psd
+marketing-content/**/frames/
+
+# Secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Tooling
+node_modules/
+.DS_Store
+Thumbs.db
