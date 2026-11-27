@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Code** | Facebook `FT-261128-F-01` |
-| **Post** | Sat 28 Nov 2026, 20:00 Cairo · Facebook Page, then **pin it** to the top of the page (it's the page's first post, the day before Reel #1) |
+| **Post** | **Alternative, not scheduled.** On 27 Nov the manager picked `FT-261128-F-02` («اعترف… إنت مين فيهم؟») as the first post. This can run later as a regular post |
 | **Pillar / goal** | Behind the scenes (brand intro through a concrete before → after) · page likes and follows, comments |
 | **Build** | T: image post, 1080×1350 (4:5) + caption |
 | **Direction** | "Before → after", chosen by the marketing manager on 27 Nov from 4 options |

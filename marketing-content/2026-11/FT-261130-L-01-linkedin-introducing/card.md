@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Code** | `FT-261130-L-01` |
-| **Post** | Mon 30 Nov 2026, 10:00 Cairo · LinkedIn company page (posted by hand) |
+| **Post** | **Alternative, not scheduled.** On 27 Nov the manager picked `FT-261130-L-02` («طلّعلي Insight») for Mon 30 Nov. This can run in a later LinkedIn slot |
 | **Pillar / goal** | Behind the scenes · introduce the academy, gain page followers, start comments |
 | **Build** | T: text post + one image card (1080×1350, 4:5) |
 | **Language** | Egyptian Arabic in a clean, professional register (as you asked, instead of formal Arabic) |
