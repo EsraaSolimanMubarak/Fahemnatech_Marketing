@@ -6,13 +6,13 @@
 | **Post** | Sun 29 Nov 2026, 20:30 Cairo, the same video on all 4 platforms |
 | **Pillar / goal** | Behind the scenes (brand teaser) · awareness, follows, comments |
 | **Build** | Animated in code, 1080×1920, 30 fps, **30.0 s**; **original music** + synced sound effects; no voice-over |
-| **Version** | v4, idea 1 «ريبورت المدير» (chosen by the marketing manager) + a before → after scene and a tour of 4 visuals across the 4 pages of the real report. v1–v3 are in git history |
+| **Version** | v5 (final), idea 1 «ريبورت المدير» (chosen by the marketing manager) + a before → after scene: a tour of 3 visuals on 3 pages of the real report, then all 4 pages in a grid. Earlier versions are in git history |
 | **Status** | DRAFT, waiting for approval (`approved.txt` is empty) |
 
 **Story:** مي (you) and her colleague أحمد. The manager wants the sales report in an hour; the file is
 `Final_Final_v7.xlsx`, made by someone who left two years ago. **No solution is given.** أحمد: «لو عايزين
 الحل، لازم نلاقي حد يفهمنا» → shares the **فهمنـا تك** card → **before → after**: the messy sheet gets swept clean and
-turns into the real dashboard (`Report Dashboard.pdf`): a quick tour of one visual on each of its 4 pages, then all 4 pages in a grid → logo → «استنونا… 👀 Stay tuned.»
+turns into the real dashboard (`Report Dashboard.pdf`): a quick tour of one visual on each of 3 pages, then all 4 pages in a grid → logo → «تابعنا… حاجة جاية قريب 👀» + the comment question.
 
 ## Files
 
@@ -127,10 +127,10 @@ Later: `https://fahemnatech.com/ar?utm_source=instagram&utm_medium=social&utm_co
 | Colours / logo | Volt only on dark or violet. **Placeholder logo** (f + dot) |
 | Safe zones | Top caption/chips at y≈192–290 (clear of TikTok's tabs); phone 318–1500; dashboard screen 90–990 px wide (clear of the right-hand buttons); end scene ends ~1320 (< 1540) |
 | Report pages | Pages 2–5 of `Report Dashboard.pdf`, shown **unaltered** (margins trimmed only). Per the marketing manager, no on-screen "example / fictional company" note; the report's own cover says Saffa Home is fictional, and nothing in the Reel or captions presents it as a real client or a promised result |
-| ⚠ Report label | Page 1's first KPI card says **"Gross Margin 87.02M"** (the cover calls 87.02M **Net Sales**). Mitigation in the Reel: the spotlight dims everything outside the chart to ~80% during the zoom. Real fix: correct the label in Power BI, re-export, and I re-render 16.8–19.0 s |
-| [CONFIRM: report owner] | Who built this report? If it's a student's project (a "Saffa Home" report appears on the test /results page), we need their OK and a credit line in the caption |
+| ⚠ Report label | Page 1's first KPI card says **"Gross Margin 87.02M"** (the cover calls 87.02M **Net Sales**). In the Reel the page-1 zoom keeps the KPI row out of frame and the spotlight dims the rest, so the label never reads on screen. Still worth fixing in Power BI for the report itself; no re-render needed |
+| ✅ Report owner | Confirmed by the owner (2026-11-27): an original internal FahemnaTech project built by Abd Elrahman Ashour and Esraa Mubarak. No student credit needed; captions don't need to call it an academy project |
 | Clean-sheet numbers | The cleaned sheet's numbers (Jan 3.1M / 0.6M / 5.2 …) are illustrative and internally consistent (sales ÷ spend ≈ ROAS) |
-| [CONFIRM: Power BI in the curriculum] | The "after" is a Power BI report, so viewers will assume Power BI is taught. Confirm before posting (the video makes no claim in words) |
+| ✅ Power BI in the curriculum | Confirmed by the owner (2026-11-27): Power BI is taught in the first batch, so the Power BI "after" is accurate |
 | Tatweel | One tatweel in «فهمنـا تك» renders very short in IBM Plex Sans Arabic, so it reads like «فهمنا تك». Kept as the owner's confirmed spelling |
 | Payoff wording | «بعد ما فهمنا ✨» and «نفس الداتا… بس مفهومة ✨» frame the result as learning, not a done-for-you service; no time promise |
 | Emoji | Noto Color Emoji (SIL OFL) for a consistent, platform-neutral look |
@@ -145,4 +145,4 @@ Reviewed by a QA agent (content writer, motion, Reels and marketing reviewer for
 - **Round 2:** approved with polish. Applied: «الحقني», the page-1 zoom now keeps the mislabelled KPI row out of frame, end-screen width, «؟» placement, name timing.
 - **Round 3:** **APPROVED, no comments** (hook, story, copy, visuals and marketing all 8/10).
 
-**Pre-publish checklist (not creative):** report owner's OK (+ credit line if a student made it) · Power BI in the first batch's curriculum · fix the "Gross Margin" label in Power BI · listen once on a phone at low volume.
+**Pre-publish checklist (not creative):** ~~report owner's OK~~ ✅ internal project · ~~Power BI in the curriculum~~ ✅ confirmed · optional: fix the "Gross Margin" label in the Power BI file (not visible in the Reel) · listen once on a phone at low volume.

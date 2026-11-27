@@ -8,6 +8,8 @@
 > - The first batch starts **11 Jan 2027**.
 > - The instructors are **Abd Elrahman Ashour** and **Esraa Mubarak**.
 > - There is no fixed discount deadline yet.
+> - **Power BI** is taught in the first batch (2026-11-27). The rest of the tool list is still unconfirmed.
+> - The Saffa Home Marketing Performance Report is an **original internal FahemnaTech project** by Abd Elrahman Ashour and Esraa Mubarak, not a student's work (2026-11-27). Free to use in content; no credit line needed.
 >
 > Until the owner confirms anything else, use `[CONFIRM: …]`.
 
@@ -89,7 +91,7 @@ name "البشمهندس عبد الرحمن"; one of them mentions freelancing.
 - [CONFIRM: instructor name] The course page says "Led by **Ahmed Mohammed**" and also
   "Your instructor: **Ahmed Sayed**". Testimonials thank "Eng. **Abdelrahman**".
 - [CONFIRM: diploma scope] The course page lists Excel tools only, but the home page and
-  testimonials mention SQL, Power BI and Python. Which tools does the January batch cover?
+  testimonials mention SQL, Power BI and Python. Power BI is confirmed; are SQL and Python in the January batch too?
 - [CONFIRM: Arabic brand name] The owner confirmed **فهمنـا تك**, but the site's page title says
   "فاهمنا تك". The site title may need fixing.
 - [CONFIRM: discount end date] "EGP 9,000 −17%": is there a deadline for the EGP 7,500 price?
