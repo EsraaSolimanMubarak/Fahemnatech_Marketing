@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Reel #4 · XLOOKUP (FT-261202)</title>
+<!-- render(t) is a pure function of time. Proof:
+     node marketing-content/tools/render-reel.mjs <this file> <out> --only 0,1.5,3 --cover <out>/cover.png
+     ?guides=1 shows the safe zones. All table data is invented sample data. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; --bad:#E11D48; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  #glow { position:absolute; width:1600px; height:1600px; left:-260px; top:-100px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .txt { position:absolute; left:60px; right:60px; text-align:center; direction:rtl; opacity:0; will-change:transform,opacity; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); }
+  .cap { top:190px; font-size:68px; font-weight:700; line-height:1.32; }
+  .cap .sub { display:block; font-size:48px; font-weight:600; color:var(--lilac); margin-top:8px; }
+  .cap .red { color:#FF6B85; }
+
+  /* the sheet (light, Excel-like). Volt is never used on it. */
+  #sheet { position:absolute; top:500px; background:#fff; border-radius:22px; overflow:hidden; color:#111;
+           font-family:'Space Grotesk', sans-serif; box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 110px rgba(124,58,237,.38); }
+  #fx { height:76px; display:flex; align-items:center; gap:18px; padding:0 22px; background:#f4f4f7; border-bottom:2px solid #e2e2e8;
+        font-size:31px; font-weight:500; white-space:nowrap; direction:ltr; overflow:hidden; }
+  #fx .fxl { font-style:italic; color:#8a8a99; }
+  #fx .n3 { background:rgba(124,58,237,.16); color:var(--violet); font-weight:700; border-radius:8px; padding:0 8px; }
+  #fx .ref { color:var(--violet); font-weight:700; }
+  #fx .caret { display:inline-block; width:3px; height:36px; background:#111; vertical-align:middle; margin-left:2px; }
+  #fx .sela { background:rgba(124,58,237,.22); }
+  #grid { display:flex; direction:ltr; }
+  .col { flex:none; overflow:hidden; }
+  .cell { height:68px; line-height:68px; padding:0 14px; border-right:1px solid #e2e2e8; border-bottom:1px solid #e2e2e8;
+          font-size:31px; font-weight:500; white-space:nowrap; overflow:hidden; }
+  .cell.lt { height:46px; line-height:46px; background:#ececf2; color:#777; font-size:22px; text-align:center; padding:0; }
+  .col.rn .cell { background:#ececf2; color:#777; font-size:22px; text-align:center; padding:0; }
+  .cell.hd { font-weight:700; background:#f3f0ff; }
+  .cell.num { text-align:right; }
+  .cell.res { text-align:right; font-weight:700; }
+  .cell.bad { color:var(--bad); background:#FFE4E8; }
+  .cell.badh { color:var(--bad); background:#FFE4E8; }
+  .ok { color:var(--violet); margin-left:8px; display:inline-block; }
+  #sel, #pcol { position:absolute; pointer-events:none; }
+  #sel { border:4px solid var(--violet); border-radius:4px; }
+  #pcol { border:5px solid var(--violet); border-radius:10px; box-shadow:0 0 0 6px rgba(124,58,237,.18); }
+
+  /* overlays on the dark background */
+  .chip { position:absolute; top:410px; height:64px; padding:0 26px; border-radius:32px; background:var(--violet); color:#fff;
+          font-size:32px; font-weight:700; line-height:64px; white-space:nowrap; direction:rtl; opacity:0; transform-origin:50% 100%; }
+  .hop { position:absolute; top:410px; width:64px; height:64px; margin-left:-32px; border-radius:50%; background:var(--volt); color:var(--carbon);
+         font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:36px; line-height:64px; text-align:center; opacity:0;
+         box-shadow:0 0 30px rgba(198,244,50,.45); }
+  .hop:after { content:''; position:absolute; left:50%; bottom:-12px; margin-left:-10px; border:10px solid transparent; border-bottom:0; border-top-color:var(--volt); }
+  .hop.li { background:var(--lilac); box-shadow:none; } .hop.li:after { border-top-color:var(--lilac); }
+  .cell.hit { box-shadow:inset 0 0 0 4px var(--bad); color:var(--bad); font-weight:700; }
+  #note { top:1400px; font-size:38px; font-weight:600; color:var(--lilac); line-height:1.45; }
+
+  /* bonus */
+  #bh { font-size:96px; font-weight:700; }
+  .bl { font-size:60px; font-weight:700; line-height:1.35; }
+  #bh { top:470px; }
+  #b1 { top:650px; } #b2 { top:880px; }
+  .bl .s2 { display:block; font-size:46px; font-weight:600; color:var(--lilac); }
+  #nf { position:absolute; left:330px; width:420px; top:1150px; height:120px; border-radius:24px; border:4px solid var(--violet);
+        background:rgba(124,58,237,.28); text-align:center; line-height:112px; font-size:60px; font-weight:700; opacity:0; }
+  #nf .na { font-family:'Space Grotesk', sans-serif; color:#FF6B85; direction:ltr; }
+  #nf .mm { direction:rtl; color:#fff; }
+  .bl .tag { display:inline-block; font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; background:rgba(124,58,237,.35);
+             border:2px solid var(--violet); border-radius:16px; padding:0 16px; font-size:52px; }
+  .bl .tag.x { text-decoration:line-through; text-decoration-thickness:5px; color:#FF6B85; text-decoration-color:#FF6B85; }
+
+  /* end scene */
+  #mark { top:400px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:250px; line-height:1; direction:ltr; }
+  #mark .mk { display:inline-flex; align-items:baseline; gap:18px; }
+  #mark i { width:64px; height:64px; border-radius:50%; background:var(--volt); display:inline-block; box-shadow:0 0 40px rgba(198,244,50,.5); }
+  #name { top:720px; font-size:140px; font-weight:700; line-height:1.2; }
+  #save { top:960px; font-size:64px; font-weight:700; }
+  #ask { top:1100px; font-size:58px; font-weight:600; color:var(--white); }
+  #slogan { top:1260px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:48px; color:var(--lilac); direction:ltr; letter-spacing:.04em; }
+
+  .guide { position:absolute; left:0; right:0; background:rgba(255,0,80,.18); pointer-events:none; display:none; z-index:9; }
+  body.guides .guide { display:block; }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<div id="c1" class="txt cap">زوّدت عمود… والأرقام باظت؟ 😳</div>
+<div id="c2" class="txt cap">الأرقام بقت <span class="red">غلط</span>…<span class="sub">ومن غير ولا <span class="en">Error</span> واحد!</span></div>
+<div id="c3" class="txt cap">السبب: <span class="en">VLOOKUP</span> بتعدّ الأعمدة<span class="sub">برقم ثابت… والعمود رقم 3 بقى <span class="en">Stock</span></span></div>
+<div id="c4" class="txt cap">الحل: <span class="en">XLOOKUP</span> ✨<span class="sub">بتختار عمود النتيجة نفسه… مش رقمه</span></div>
+<div id="c5" class="txt cap">زوّد عمود تاني…<span class="sub">ولا حاجة اتغيرت ✓</span></div>
+
+<div id="sheet">
+  <div id="fx"><span class="fxl">fx</span><span id="formula"></span></div>
+  <div id="grid"></div>
+  <div id="pcol"></div>
+  <div id="sel"></div>
+</div>
+
+<div id="chip1" class="chip">+ عمود جديد</div>
+<div id="chip2" class="chip">+ عمود كمان</div>
+<div id="hop1" class="hop li">1</div>
+<div id="hop2" class="hop li">2</div>
+<div id="hop3" class="hop">3</div>
+
+<div id="note" class="txt"><span class="en">XLOOKUP</span> موجودة في <span class="en">Excel 2021</span> و<span class="en">Microsoft 365</span><br>في النسخ الأقدم استخدم <span class="en">INDEX + MATCH</span></div>
+
+<div id="bh" class="txt">وكمان <span class="en">XLOOKUP</span>:</div>
+<div id="b1" class="txt bl"><span class="en l">⇄</span> بتجيب النتيجة من أي عمود<span class="s2">حتى لو على شمال عمود البحث</span></div>
+<div id="b2" class="txt bl">مش لاقية القيمة؟<br>تكتب «مش موجود» بدل <span class="tag x">#N/A</span></div>
+<div id="nf"><span class="na">#N/A</span></div>
+
+<div id="mark" class="txt"><span class="mk">f<i></i></span></div>
+<div id="name" class="txt">فهمنـا تك</div>
+<div id="save" class="txt">احفظ الريل ده 📌 هتحتاجه</div>
+<div id="ask" class="txt">قولّنا: <span class="en">VLOOKUP</span> ولا <span class="en">XLOOKUP</span>؟ 👇</div>
+<div id="slogan" class="txt">Learn live. Build for real.</div>
+
+<div class="guide" style="top:0;height:150px"></div>
+<div class="guide" style="bottom:0;height:380px"></div>
+<div class="guide" style="top:960px;bottom:380px;left:auto;width:120px"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, s, d) => clamp((t - s) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (t, s, e, fi = .3, fo = .3) => Math.min(fi ? eo(prog(t, s, fi)) : (t >= s ? 1 : 0), 1 - prog(t, e - fo, fo));
+const set = (id, o, ty = 0, sc = 1) => { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${ty}px) scale(${sc})`; };
+
+const DUR = 20.8, LOOP = 20.2;
+const FXH = 76, LTH = 46, RH = 68, SHEET_TOP = 500;
+// Sample data (invented). Lookups: Headset → 450, Speaker → 1200, Mouse → 250.
+const COLS = [
+  { id: 'rn', w: 48 },
+  { id: 'A', w: 200, head: 'Product', data: ['Mouse', 'Keyboard', 'Headset', 'Webcam', 'Speaker'], lkHead: 'Product', lk: ['Headset', 'Speaker', 'Mouse'] },
+  { id: 'B', w: 180, head: 'Category', data: ['Input', 'Input', 'Audio', 'Video', 'Audio'], lkHead: 'Price', res: true },
+  { id: 'S', w: 130, head: 'Stock', data: ['40', '15', '12', '8', '5'], num: true, ins: .35 },
+  { id: 'K', w: 120, head: 'Code', data: ['P-01', 'P-02', 'P-03', 'P-04', 'P-05'], ins: 10.25 },
+  { id: 'P', w: 150, head: 'Price', data: ['250', '600', '450', '900', '1200'], num: true },
+];
+const RIGHT = [450, 1200, 250], WRONG = [12, 5, 40];
+const res = [];
+
+const grid = $('grid');
+for (const c of COLS) {
+  const d = document.createElement('div'); d.className = 'col ' + c.id; c.el = d;
+  for (let r = 0; r <= 11; r++) {
+    const e = document.createElement('div'); e.className = 'cell';
+    if (r === 0) { e.classList.add('lt'); c.lt = e; }
+    else if (c.id === 'rn') e.textContent = r;
+    else if (r === 1) { e.textContent = c.head; e.classList.add('hd'); c.hd = e; }
+    else if (r <= 6) { e.textContent = c.data[r - 2]; if (c.num) e.classList.add('num'); (c.cells = c.cells || []).push(e); }
+    else if (r === 8 && c.lkHead) { e.textContent = c.lkHead; e.classList.add('hd'); }
+    else if (r >= 9 && c.lk) e.textContent = c.lk[r - 9];
+    else if (r >= 9 && c.res) { e.classList.add('res'); res.push(e); }
+    d.appendChild(e);
+  }
+  grid.appendChild(d);
+}
+
+const F_V1 = '=VLOOKUP(A9, A2:C6, 3, FALSE)';
+const F_V2 = '=VLOOKUP(A9, A2:D6, <span class="n3">3</span>, FALSE)';
+const F_X = '=XLOOKUP(A9, A2:A6, D2:D6)';
+
+function sheetState(ts) {
+  // column widths (inserted columns open from 0)
+  const f = { S: eio(prog(ts, .35, .4)), K: eio(prog(ts, 10.25, .45)) };
+  let total = 0; const x = {};
+  for (const c of COLS) { const w = c.w * (f[c.id] ?? 1); x[c.id] = total; c.cw = w; total += w; c.el.style.width = w + 'px'; }
+  const left = (1080 - total) / 2;
+  const sh = $('sheet'); sh.style.left = left + 'px'; sh.style.width = total + 'px';
+  // inserted columns flash lilac while they open
+  COLS.forEach(c => { if (c.ins !== undefined) c.el.style.background = `rgba(196,181,253,${.55 * (1 - prog(ts, c.ins + .5, .9)) * (ts >= c.ins ? 1 : 0)})`; });
+  // column letters follow the real order
+  let k = 0;
+  for (const c of COLS) { if (c.id === 'rn') continue; if ((f[c.id] ?? 1) > .5) { c.lt.textContent = String.fromCharCode(65 + k); k++; } else c.lt.textContent = ''; }
+  // results: right → wrong (silently) → right with XLOOKUP
+  res.forEach((e, i) => {
+    if (ts < .9) { e.className = 'cell res'; e.textContent = RIGHT[i]; e.style.transform = ''; }
+    else if (ts < 8.0) {
+      e.className = 'cell res bad'; e.textContent = WRONG[i];
+      const pul = prog(ts, 5.6, .5);
+      const sh = Math.sin((ts - .9) * 42) * 10 * (1 - prog(ts, .9 + i * .06, .55)) + Math.sin((ts - 5.6) * 42) * 6 * (ts >= 5.6 ? 1 - pul : 0);
+      e.style.transform = `translateX(${sh}px)`;
+    } else {
+      e.className = 'cell res'; e.innerHTML = `${RIGHT[i]}<span class="ok">✓</span>`;
+      const p = prog(ts, 8.0 + i * .12, .32), q = prog(ts, 10.75 + i * .1, .35);
+      const s = (p < 1 ? .6 + .4 * back(p) : 1) + .25 * Math.sin(q * Math.PI);
+      e.querySelector('.ok').style.transform = `scale(${s})`;
+    }
+  });
+  // the Stock header turns red when the count lands on it
+  const sb = ts >= 5.6 && ts < 8.0;
+  COLS[3].cells.forEach((e, j) => { const hit = sb && [0, 2, 4].includes(j); e.classList.toggle('hit', hit); }); COLS[3].hd.className = 'cell hd' + (sb ? ' badh' : '');
+  // formula bar
+  let fx;
+  if (ts < .9) fx = F_V1;
+  else if (ts < 7.2) fx = F_V2;
+  else if (ts < 7.35) fx = `<span class="sela">${F_V2}</span>`;
+  else if (ts < 8.0) { const n = Math.round(F_X.length * prog(ts, 7.35, .6)); fx = F_X.slice(0, n) + '<span class="caret"></span>'; }
+  else fx = `=XLOOKUP(A9, A2:A6, <span class="ref">${ts < 10.45 ? 'D2:D6' : 'E2:E6'}</span>)`;
+  $('formula').innerHTML = fx;
+  const n3 = document.querySelector('#fx .n3');
+  if (n3) { const a = prog(ts, 4.3, .3) * (1 - prog(ts, 7.0, .2)); n3.style.background = `rgba(124,58,237,${.04 + .26 * a})`; n3.style.fontSize = (31 + 9 * a) + 'px'; }
+  // selected cell B9
+  const sel = $('sel'); sel.style.left = (x.B - 2) + 'px'; sel.style.width = (COLS[2].cw + 3) + 'px';
+  sel.style.top = (FXH + LTH + 8 * RH - 2) + 'px'; sel.style.height = (RH + 3) + 'px';
+  // outline on the Price column (XLOOKUP returns it by reference)
+  const pc = $('pcol'), po = win(ts, 8.4, 11.9, .35, .3);
+  pc.style.opacity = po; pc.style.left = (x.P + 2) + 'px'; pc.style.width = (COLS[5].cw - 4) + 'px';
+  pc.style.top = (FXH + 2) + 'px'; pc.style.height = (LTH + 6 * RH - 4) + 'px';
+  return { left, x, f };
+}
+
+function render(t) {
+  $('glow').style.transform = `translate(${Math.sin(t * .35) * 60}px, ${Math.cos(t * .3) * 40}px)`;
+  const looping = t >= LOOP, ts = looping ? 0 : t;
+  // loop: the end scene fades out first, then frame 0 fades in (no blend of the two)
+  const L = eio(prog(t, LOOP + .25, DUR - LOOP - .25)), Lout = eio(prog(t, LOOP, .25));
+  const S = sheetState(ts);
+
+  // sheet
+  const shO = looping ? L : 1 - prog(t, 11.9, .35);
+  $('sheet').style.opacity = shO;
+  $('sheet').style.transform = `translateY(${looping ? 0 : -40 * eio(prog(t, 11.9, .35))}px) scale(${looping ? 1 : 1 - .06 * eio(prog(t, 11.9, .35))})`;
+
+  // captions
+  set('c1', looping ? L : win(t, 0, 2.4, 0, .25));
+  const capIn = (id, s, e) => set(id, win(t, s, e, .3, .25), (1 - eo(prog(t, s, .35))) * 30);
+  capIn('c2', 2.2, 4.2); capIn('c3', 4.2, 7.2); capIn('c4', 7.2, 10.15); capIn('c5', 10.2, 11.95);
+
+  // insert chips
+  const chip = (id, s, e, xc) => { const el = $(id), p = prog(t, s, .3), o = looping ? 0 : win(t, s, e, .15, .25);
+    el.style.opacity = o; el.style.left = (xc - el.offsetWidth / 2) + 'px'; el.style.transform = `scale(${p < 1 ? .5 + .5 * back(p) : 1})`; };
+  chip('chip1', .1, 1.1, S.left + S.x.S + 4);
+  chip('chip2', 9.85, 11.0, S.left + S.x.K + 4);
+
+  // volt hop markers 1-2-3 over A, B, C (= Stock)
+  [['hop1', 'A', 4.6], ['hop2', 'B', 5.1], ['hop3', 'S', 5.6]].forEach(([id, c, s]) => {
+    const el = $(id), col = COLS.find(k => k.id === c), p = prog(t, s, .35);
+    el.style.left = (S.left + S.x[c] + col.cw / 2) + 'px';
+    el.style.opacity = looping ? 0 : (t >= s ? 1 : 0) * (1 - prog(t, 7.05, .2));
+    el.style.transform = `translateY(${-30 * (1 - eo(p))}px) scale(${p < 1 ? .3 + .7 * back(p) : 1})`;
+  });
+
+  // version note
+  set('note', looping ? 0 : win(t, 7.8, 11.95, .4, .3));
+
+  // bonus
+  set('bh', win(t, 12.1, 16.4, .35, .3), (1 - eo(prog(t, 12.1, .4))) * 30);
+  set('b1', win(t, 12.5, 16.4, .35, .3), (1 - eo(prog(t, 12.5, .4))) * 30);
+  set('b2', win(t, 13.3, 16.4, .35, .3), (1 - eo(prog(t, 13.3, .4))) * 30);
+  // the "not found" cell flips from #N/A to «مش موجود» at 14.6
+  const nf = $('nf'), fl = prog(t, 14.6, .3);
+  nf.style.opacity = win(t, 13.6, 16.4, .3, .3);
+  nf.style.transform = `translateY(${(1 - eo(prog(t, 13.6, .4))) * 30}px) scaleY(${Math.abs(Math.cos(fl * Math.PI))})`;
+  nf.innerHTML = fl < .5 ? '<span class="na">#N/A</span>' : '<span class="mm">مش موجود ✓</span>';
+
+  // end scene
+  const endO = s => looping ? 1 - Lout : win(t, s, DUR + 1, .4);
+  set('mark', endO(16.6), 0, .7 + .3 * back(prog(t, 16.6, .5)));
+  set('name', endO(16.9), (1 - eo(prog(t, 16.9, .45))) * 36);
+  set('save', endO(17.2), (1 - eo(prog(t, 17.2, .45))) * 30, .9 + .1 * back(prog(t, 17.2, .45)));
+  set('ask', endO(17.9), (1 - eo(prog(t, 17.9, .4))) * 24);
+  set('slogan', endO(18.5));
+}
+// cover: the broken moment, hook moved inside the 4:5 grid crop
+function cover() { render(2.0); const c = $('c1'); c.style.top = '340px'; c.style.fontSize = '70px'; c.style.whiteSpace = 'nowrap'; c.style.left = '20px'; c.style.right = '20px'; $('note').style.opacity = 0; }
+
+if (new URLSearchParams(location.search).has('guides')) document.body.classList.add('guides');
+window.__ready = document.fonts.ready.then(() => { render(0); return true; });
+window.render = render; window.cover = cover; window.DUR = DUR;
+</script>
+</body>
+</html>
