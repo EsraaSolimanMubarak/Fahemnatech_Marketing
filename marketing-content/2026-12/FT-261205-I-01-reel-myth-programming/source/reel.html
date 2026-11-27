@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Reel #7 · Myth: programming (FT-261205)</title>
+<!-- render(t) is a pure function of time. Proof:
+     node marketing-content/tools/render-reel.mjs <this file> <out> --only 0,1.5,3 --cover <out>/cover.png
+     ?guides=1 shows the safe zones. All table numbers are invented sample data. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  #glow { position:absolute; width:1600px; height:1600px; left:-260px; top:-60px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .txt { position:absolute; left:60px; right:60px; text-align:center; direction:rtl; opacity:0; will-change:transform,opacity; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); }
+
+  /* code wall */
+  #wall { position:absolute; left:0; right:0; top:0; bottom:0; overflow:hidden; }
+  #code { position:absolute; left:60px; right:60px; top:120px; font-family:'Courier New', monospace; font-size:34px; line-height:50px;
+          color:rgba(255,255,255,.55); direction:ltr; white-space:pre; }
+  #code .k { color:#A78BFA; } #code .s { color:rgba(196,181,253,.8); } #code .c { color:rgba(255,255,255,.3); }
+  #shade { position:absolute; left:0; right:0; top:0; height:680px; background:linear-gradient(#111 0%, #111 69%, rgba(17,17,17,0) 100%); }
+
+  .cap { top:190px; font-size:72px; font-weight:700; line-height:1.32; }
+  .cap .sub { display:block; font-size:50px; font-weight:600; color:var(--lilac); margin-top:8px; }
+
+  #dot { position:absolute; width:72px; height:72px; margin:-36px 0 0 -36px; border-radius:36px; background:var(--volt);
+         box-shadow:0 0 50px rgba(198,244,50,.55); opacity:0; }
+
+  #mlab, #tlab { top:640px; font-size:56px; font-weight:600; color:var(--lilac); }
+  #myth { top:740px; font-size:118px; font-weight:700; white-space:nowrap; left:20px; right:20px; }
+  #myth .w { display:inline-block; }
+  #truth { top:740px; font-size:108px; font-weight:700; line-height:1.25; }
+  #truth .sub { display:block; font-size:58px; font-weight:600; color:var(--lilac); margin-top:22px; }
+
+  /* mini sheets */
+  .step { top:520px; font-size:76px; font-weight:700; }
+  .badge { display:inline-block; width:92px; height:92px; border-radius:46px; background:var(--volt); color:var(--carbon);
+           font-family:'Space Grotesk', sans-serif; font-size:56px; line-height:92px; text-align:center; margin-left:22px; vertical-align:middle; }
+  .card { position:absolute; left:140px; width:800px; top:710px; background:#fff; border-radius:24px; overflow:hidden; color:#111;
+          font-family:'Space Grotesk', sans-serif; opacity:0; box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 110px rgba(124,58,237,.38); }
+  .row { display:flex; height:84px; border-bottom:1px solid #e4e4ea; font-size:40px; font-weight:500; align-items:center; overflow:hidden; }
+  .row > div { padding:0 34px; white-space:pre; }
+  .row .a { flex:1; } .row .b { width:350px; text-align:right; border-left:1px solid #e4e4ea; height:100%; line-height:84px; }
+  .row.hd { background:#f3f0ff; font-weight:700; color:#333; }
+  .messy { color:#B4235A; } .sp { color:#BBB; font-size:40px; } .dup { text-decoration:line-through; color:#aaa; }
+  #scan { position:absolute; left:0; right:0; height:8px; background:var(--violet); box-shadow:0 0 24px rgba(124,58,237,.8); }
+  #dash { padding:44px 50px 50px; }
+  #dash .kpi { font-size:30px; color:#666; font-weight:500; }
+  #dash .kv { font-size:96px; font-weight:700; color:#111; line-height:1.1; }
+  #dash .bars { display:flex; gap:60px; align-items:flex-end; height:330px; margin-top:30px; padding:0 40px; border-bottom:3px solid #ddd; }
+  #dash .bar { flex:1; background:var(--violet); border-radius:14px 14px 0 0; position:relative; }
+  #dash .bar span { position:absolute; top:-50px; left:0; right:0; text-align:center; font-size:34px; font-weight:700; color:#111; }
+  #dash .lbl { display:flex; gap:60px; padding:12px 40px 0; font-size:32px; color:#555; }
+  #dash .lbl div { flex:1; text-align:center; }
+
+  /* stairs */
+  .stair { position:absolute; background:rgba(124,58,237,.28); border:3px solid var(--violet); border-radius:18px; opacity:0;
+           font-family:'Space Grotesk', sans-serif; font-size:58px; font-weight:700; text-align:center; color:var(--white); }
+  .stair.on { background:var(--violet); }
+  #here { position:absolute; top:1440px; font-size:54px; font-weight:700; color:var(--white); direction:rtl; opacity:0; white-space:nowrap; }
+
+  /* end scene */
+  #mark { top:400px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:250px; line-height:1; direction:ltr; }
+  #mark .mk { display:inline-flex; align-items:baseline; gap:18px; }
+  #mark i { width:64px; height:64px; border-radius:50%; background:var(--volt); display:inline-block; box-shadow:0 0 40px rgba(198,244,50,.5); }
+  #name { top:720px; font-size:140px; font-weight:700; line-height:1.2; }
+  #ask { top:960px; font-size:66px; font-weight:700; line-height:1.35; }
+  #slogan { top:1250px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:48px; color:var(--lilac); direction:ltr; letter-spacing:.04em; }
+
+  .guide { position:absolute; left:0; right:0; background:rgba(255,0,80,.18); pointer-events:none; display:none; z-index:9; }
+  body.guides .guide { display:block; }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<div id="wall"><div id="code"></div><div id="shade"></div></div>
+
+<div id="c1" class="txt cap">عايز تبدأ داتا…<br>ومرعوب من البرمجة؟ 😰</div>
+<div id="c3" class="txt cap">بـ <span class="en">Excel</span> بس تقدر:</div>
+<div id="c4" class="txt cap"><span class="en">SQL</span> و<span class="en">Python</span> بييجوا بعدين…<span class="sub">خطوة خطوة… مش كله مرة واحدة</span></div>
+
+<div id="mlab" class="txt">الخرافة 👇</div>
+<div id="myth" class="txt"><span class="w" id="mythw">لازم تبقى مبرمج</span></div>
+<div id="tlab" class="txt">الحقيقة ✅</div>
+<div id="truth" class="txt">تقدر تبدأ بـ <span class="en v">Excel</span><span class="sub" id="tsub">من غير ولا سطر كود 👌</span></div>
+
+<!-- step 1: clean -->
+<div id="s1" class="txt step"><span class="badge">1</span>تنضّف الداتا 🧹</div>
+<div id="k1" class="card">
+  <div class="row hd"><div class="a">City</div></div>
+  <div class="row"><div class="a" id="r1">  cairo</div></div>
+  <div class="row"><div class="a" id="r2">CAIRO  </div></div>
+  <div class="row"><div class="a" id="r3"> Giza</div></div>
+  <div class="row"><div class="a" id="r4">giza   </div></div>
+  <div class="row"><div class="a" id="r5">  cairo</div></div>
+  <div id="scan"></div>
+</div>
+<!-- step 2: pivot -->
+<div id="s2" class="txt step"><span class="badge">2</span>تعمل <span class="en">Pivot</span> 📊</div>
+<div id="k2" class="card">
+  <div class="row hd"><div class="a">City</div><div class="b" id="sh">Sales</div></div>
+  <div class="row pr" data-c="0"><div class="a">Cairo</div><div class="b">1200</div></div>
+  <div class="row pr" data-c="1"><div class="a">Giza</div><div class="b">800</div></div>
+  <div class="row pr" data-c="0"><div class="a">Cairo</div><div class="b">900</div></div>
+  <div class="row pr" data-c="1"><div class="a">Giza</div><div class="b">1300</div></div>
+  <div class="row pr" data-c="0"><div class="a">Cairo</div><div class="b">1300</div></div>
+  <div class="row sm"><div class="a"><b>Cairo</b></div><div class="b"><b>3400</b></div></div>
+  <div class="row sm"><div class="a"><b>Giza</b></div><div class="b"><b>2100</b></div></div>
+</div>
+<!-- step 3: dashboard -->
+<div id="s3" class="txt step"><span class="badge">3</span>تطلّع <span class="en">Dashboard</span> 📈</div>
+<div id="k3" class="card"><div id="dash">
+  <div class="kpi">Total Sales</div><div class="kv" id="kv">5,500</div>
+  <div class="bars"><div class="bar" id="bc"><span>3,400</span></div><div class="bar" id="bg"><span>2,100</span></div></div>
+  <div class="lbl"><div>Cairo</div><div>Giza</div></div>
+</div></div>
+
+<!-- stairs: Excel → SQL → Python (rising right to left, Arabic reading order) -->
+<div id="st1" class="stair on">Excel</div>
+<div id="st2" class="stair">SQL</div>
+<div id="st3" class="stair">Python</div>
+<div id="here">👆 ابدأ من هنا</div>
+
+<div id="dot"></div>
+
+<div id="mark" class="txt"><span class="mk">f<i></i></span></div>
+<div id="name" class="txt">فهمنـا تك</div>
+<div id="ask" class="txt">قولّنا في الكومنتات:<br>إيه أكتر حاجة مخوّفاك في الداتا؟ 👇</div>
+<div id="slogan" class="txt">Learn live. Build for real.</div>
+
+<div class="guide" style="top:0;height:150px"></div>
+<div class="guide" style="bottom:0;height:380px"></div>
+<div class="guide" style="top:960px;bottom:380px;left:auto;width:120px"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, s, d) => clamp((t - s) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (t, s, e, fi = .3, fo = .3) => Math.min(fi ? eo(prog(t, s, fi)) : (t >= s ? 1 : 0), 1 - prog(t, e - fo, fo));
+const set = (id, o, ty = 0, sc = 1) => { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${ty}px) scale(${sc})`; };
+const rise = (id, s, e, d = 30) => set(id, win(t_, s, e, .3, .25), (1 - eo(prog(t_, s, .35))) * d);
+let t_ = 0;
+
+const DUR = 20.4, LOOP = 19.8;
+
+// generic code (illustrative only)
+const SRC = [
+  ['k:import', ' pandas ', 'k:as', ' pd'], ['k:import', ' numpy ', 'k:as', ' np'], [''],
+  ['df = pd.read_csv(', 's:"sales_2026.csv"', ')'], ['df = df.dropna(subset=[', 's:"region"', '])'],
+  ['df[', 's:"month"', '] = pd.to_datetime(df[', 's:"date"', ']).dt.month'], [''],
+  ['k:SELECT', ' region, ', 'k:SUM', '(amount) ', 'k:AS', ' total'], ['k:FROM', ' orders o'],
+  ['k:JOIN', ' customers c ', 'k:ON', ' o.cust_id = c.id'], ['k:WHERE', ' o.status = ', 's:\'paid\''],
+  ['k:GROUP BY', ' region'], ['k:HAVING', ' total > 10000'], ['k:ORDER BY', ' total ', 'k:DESC', ';'], [''],
+  ['c:# monthly growth'], ['g = df.groupby(', 's:"month"', ')[', 's:"amount"', '].sum()'],
+  ['g = g.pct_change().fillna(0)'], ['k:for', ' m, v ', 'k:in', ' g.items():'], ['    ', 'k:if', ' v < -0.1:'],
+  ['        print(', 's:f"drop in {m}: {v:.0%}"', ')'], [''],
+  ['k:def', ' clean(s):'], ['    ', 'k:return', ' s.str.strip().str.title()'], [''],
+  ['k:WITH', ' ranked ', 'k:AS', ' ('], ['  ', 'k:SELECT', ' *, ', 'k:ROW_NUMBER', '() ', 'k:OVER', ' ('],
+  ['    ', 'k:PARTITION BY', ' region ', 'k:ORDER BY', ' amount ', 'k:DESC'], ['  ) ', 'k:AS', ' rn ', 'k:FROM', ' orders)'],
+  ['k:SELECT', ' * ', 'k:FROM', ' ranked ', 'k:WHERE', ' rn <= 3;'], [''],
+  ['model = LinearRegression()'], ['model.fit(X_train, y_train)'], ['pred = model.predict(X_test)'],
+  ['print(r2_score(y_test, pred))'], [''], ['pivot = df.pivot_table(index=', 's:"region"', ','],
+  ['    columns=', 's:"month"', ', values=', 's:"amount"', ', aggfunc=', 's:"sum"', ')'],
+];
+$('code').innerHTML = [...SRC, ...SRC].map(parts => parts.map(p => {
+  const m = /^([ksc]):(.*)$/.exec(p); const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return m ? `<span class="${m[1]}">${esc(m[2])}</span>` : esc(p);
+}).join('')).join('\n');
+
+// stairs geometry (bottom-right → top-left)
+const ST = [{ id: 'st1', x: 640, y: 1120, w: 300, h: 300 }, { id: 'st2', x: 340, y: 900, w: 300, h: 520 }, { id: 'st3', x: 40, y: 680, w: 300, h: 740 }];
+ST.forEach(s => { const e = $(s.id); e.style.left = s.x + 'px'; e.style.top = s.y + 'px'; e.style.width = s.w + 'px'; e.style.height = s.h + 'px'; e.style.lineHeight = '120px'; });
+
+function render(t) {
+  t_ = t;
+  $('glow').style.transform = `translate(${Math.sin(t * .35) * 60}px, ${Math.cos(t * .3) * 40}px)`;
+  const looping = t >= LOOP, ts = looping ? 0 : t;
+  // loop: the end scene fades out first, then frame 0 fades in (no blend of the two)
+  const L = eio(prog(t, LOOP + .25, DUR - LOOP - .25)), Lout = eio(prog(t, LOOP, .25));
+
+  // code wall: fast scroll that brakes to a stop at 1.6 s, then dims/blurs away
+  const off = 1250 * (1 - Math.pow(1 - clamp(ts / 1.6), 2));
+  $('code').style.transform = `translateY(${-off}px)`;
+  const dim = looping ? 0 : prog(t, 1.65, .5), gone = looping ? 0 : prog(t, 4.3, .4);
+  $('wall').style.opacity = (looping ? L : 1) * (1 - .78 * eo(dim)) * (1 - gone);
+  $('code').style.filter = `blur(${6 * eo(dim)}px)`;
+
+  // hook caption
+  set('c1', looping ? L : win(t, 0, 2.35, 0, .25));
+
+  // the volt dot: drops in at 1.3–1.6, sits, then becomes the strike line through the myth (3.45–3.9), then shrinks away
+  const dot = $('dot');
+  if (!looping && t >= 1.25 && t < 4.75) {
+    const fall = eo(prog(t, 1.25, .35)), squash = Math.sin(prog(t, 1.6, .25) * Math.PI);
+    const my = $('mythw').getBoundingClientRect();
+    const mid = my.top + my.height * .55;
+    let cx = 540, cy = -60 + (960 + 60) * fall, w = 72, h = 72;
+    const toStart = eio(prog(t, 2.45, .5));               // glide from the centre to the start (right end) of the myth
+    cy = cy + (mid - 960) * toStart; cx = 540 + (my.right + 50 - 540) * toStart;
+    const strike = eio(prog(t, 3.45, .45));               // stretch leftwards across the words
+    const len = (my.width + 20) * strike;
+    h = 72 - 54 * strike; w = 72 + len - 72 * strike;
+    if (strike > 0) cx = (my.right + 50) - w / 2 + 36 * (1 - strike);
+    const out = prog(t, 4.45, .3);
+    dot.style.opacity = 1 - out;
+    dot.style.width = w + 'px'; dot.style.height = h + 'px'; dot.style.margin = `${-h / 2}px 0 0 ${-w / 2}px`;
+    dot.style.borderRadius = (h / 2) + 'px';
+    dot.style.left = cx + 'px'; dot.style.top = cy + 'px';
+    dot.style.transform = `scale(${1 + .25 * squash}, ${1 - .25 * squash})`;
+  } else dot.style.opacity = 0;
+
+  // myth
+  set('mlab', win(t, 2.45, 4.7, .3, .25), (1 - eo(prog(t, 2.45, .35))) * 24);
+  set('myth', win(t, 2.6, 4.7, .3, .25), (1 - eo(prog(t, 2.6, .35))) * 36);
+  $('myth').style.color = `rgba(255,255,255,${1 - .55 * prog(t, 3.6, .4)})`;
+
+  // truth (the hit at 4.8)
+  set('tlab', win(t, 4.8, 7.1, .25, .25), (1 - eo(prog(t, 4.8, .3))) * 24);
+  set('truth', win(t, 4.85, 7.1, .25, .25), (1 - eo(prog(t, 4.85, .35))) * 30, .85 + .15 * back(prog(t, 4.85, .45)));
+  $('tsub').style.opacity = eo(prog(t, 5.6, .35)); $('tsub').style.transform = `translateY(${(1 - eo(prog(t, 5.6, .35))) * 20}px)`;
+
+  // three Excel steps
+  rise('c3', 7.2, 13.15);
+  const step = (sid, kid, s, e) => { rise(sid, s, e, 24); const k = $(kid); k.style.opacity = win(t, s + .1, e, .3, .25);
+    k.style.transform = `translateY(${(1 - eo(prog(t, s + .1, .4))) * 60}px)`; };
+  step('s1', 'k1', 7.2, 9.2); step('s2', 'k2', 9.2, 11.2); step('s3', 'k3', 11.2, 13.2);
+
+  // step 1: scan line cleans each row
+  const sc = prog(t, 7.55, .7), rows = ['r1', 'r2', 'r3', 'r4', 'r5'];
+  const clean = ['Cairo', 'Cairo', 'Giza', 'Giza', 'Cairo'], messy = ['  cairo', 'CAIRO  ', ' Giza', 'giza   ', 'Cairo.'];
+  const show = m => m.replace(/ /g, '<span class="sp">·</span>');
+  rows.forEach((id, i) => { const done = sc * 6 > i + 1; const e = $(id); e.innerHTML = done ? clean[i] : show(messy[i]); e.className = 'a' + (done ? '' : ' messy'); });
+  $('scan').style.top = (84 + sc * 5 * 84) + 'px'; $('scan').style.opacity = sc > 0 && sc < 1 ? 1 : 0;
+
+  // step 2: rows collapse into a pivot (Cairo 3400, Giza 2100)
+  const pv = eio(prog(t, 9.55, .5)); $('sh').textContent = pv > .5 ? 'Sum of Sales' : 'Sales';
+  document.querySelectorAll('#k2 .pr').forEach(r => { r.style.height = (84 * (1 - pv)) + 'px'; r.style.opacity = 1 - pv; r.style.borderBottomWidth = pv > .98 ? '0' : '1px'; });
+  document.querySelectorAll('#k2 .sm').forEach((r, i) => { const p = prog(t, 9.95 + i * .12, .3); r.style.height = (84 * eo(p)) + 'px'; r.style.opacity = p;
+    r.style.background = `rgba(124,58,237,${.14 * p})`; });
+
+  // step 3: bars grow
+  const gb = eo(prog(t, 11.45, .55));
+  $('bc').style.height = (300 * gb) + 'px'; $('bg').style.height = (300 * 2100 / 3400 * gb) + 'px';
+  $('bc').firstChild.style.opacity = prog(t, 11.9, .2); $('bg').firstChild.style.opacity = prog(t, 12.0, .2);
+  $('kv').textContent = Math.round(5500 * eo(prog(t, 11.35, .65))).toLocaleString('en-US');
+
+  // stairs
+  rise('c4', 13.2, 15.85);
+  ST.forEach((s, i) => { const p = prog(t, 13.35 + i * .3, .4); const e = $(s.id);
+    e.style.opacity = win(t, 13.35 + i * .3, 15.85, .3, .25); e.style.transform = `translateY(${(1 - eo(p)) * 80}px)`; });
+  const h = $('here'); h.style.opacity = win(t, 14.4, 15.85, .3, .25);
+  h.style.left = (ST[0].x + ST[0].w / 2 - h.offsetWidth / 2) + 'px';
+  h.style.transform = `translateY(${(1 - eo(prog(t, 14.4, .35))) * 20}px)`;
+  // volt dot sits on the Excel step
+  if (!looping && t >= 13.8 && t < 15.85) {
+    const p = prog(t, 13.8, .4);
+    dot.style.opacity = win(t, 13.8, 15.85, .15, .25); dot.style.width = '72px'; dot.style.height = '72px'; dot.style.margin = '-36px 0 0 -36px'; dot.style.borderRadius = '36px';
+    dot.style.left = (ST[0].x + ST[0].w / 2) + 'px'; dot.style.top = (ST[0].y - 40 - 200 * (1 - eo(p)) + 20 * Math.abs(Math.sin(prog(t, 13.0, 1.2) * Math.PI * 2)) * 0) + 'px';
+    dot.style.transform = `scale(${p < 1 ? .4 + .6 * back(p) : 1})`;
+  }
+
+  // end scene
+  const endO = s => looping ? 1 - Lout : win(t, s, DUR + 1, .4);
+  set('mark', endO(15.95), 0, .7 + .3 * back(prog(t, 15.95, .5)));
+  set('name', endO(16.25), (1 - eo(prog(t, 16.25, .45))) * 36);
+  set('ask', endO(16.7), (1 - eo(prog(t, 16.7, .45))) * 30, .92 + .08 * back(prog(t, 16.7, .45)));
+  set('slogan', endO(17.4));
+}
+// cover: the myth struck through, hook moved inside the 4:5 grid crop
+function cover() { render(4.1); const c = $('c1'); c.style.opacity = 1; c.style.top = '330px'; c.style.transform = 'none';
+  $('shade').style.height = '700px'; }
+
+if (new URLSearchParams(location.search).has('guides')) document.body.classList.add('guides');
+window.__ready = document.fonts.ready.then(() => { render(0); return true; });
+window.render = render; window.cover = cover; window.DUR = DUR;
+</script>
+</body>
+</html>
