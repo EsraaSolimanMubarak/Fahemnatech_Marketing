@@ -2,7 +2,7 @@
 <html lang="ar">
 <head>
 <meta charset="utf-8">
-<title>FT-261129 Reel v3: ريبورت المدير (1-on-1 chat)</title>
+<title>FT-261129 Reel v6: ريبورت المدير (1-on-1 chat)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Noto+Color+Emoji&display=block" rel="stylesheet">
@@ -122,7 +122,7 @@
   .pg { position:absolute; inset:0; will-change:transform; }
   .pg .z { position:absolute; inset:0; transform-origin:0 0; will-change:transform; }
   .pg img { width:100%; height:100%; display:block; }
-  .pg .hl { position:absolute; border:7px solid var(--violet); border-radius:20px; opacity:0; }
+  .pg .hl { position:absolute; outline:7px solid var(--violet); outline-offset:3px; border-radius:18px; opacity:0; }
   #grid { position:absolute; left:90px; width:900px; top:610px; height:532px; opacity:0; }
   #grid .gc { position:absolute; width:443px; height:259px; border-radius:16px; overflow:hidden; background:#0d0d0f; padding:6px;
               border:2px solid rgba(255,255,255,.12); box-shadow:0 20px 60px rgba(0,0,0,.55), 0 0 60px rgba(124,58,237,.25); will-change:transform,opacity; }
@@ -224,17 +224,25 @@ const win = (t, s, e, fi = .3, fo = .3) => Math.min(fi ? eo(prog(t, s, fi)) : (t
 const set = (id, o, ty = 0, sc = 1) => { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${ty}px) scale(${sc})`; };
 
 // Timeline is locked to the music: 100 BPM → beat 0.6 s, bar 2.4 s. Reveal on bar 5 (12.0 s).
-const DUR = 30.0;
-const T = { clock: 2.4, reveal: 12.0, out: 14.7, end: 25.2, loop: DUR - 0.6 };
-// before → after scene (locked to bars: sweep riser 15.6–16.65, second hit on bar 7 = 16.8 s)
-const X = { sheetIn: 14.8, sweep0: 15.6, sweep1: 16.6, morph: 16.8, grid: 22.8, out: 24.9 };
-// dashboard tour: one visual per report page, landing on the beat (100 BPM → 0.6 s)
-// box = the visual's card in page fractions (left, top, width, height)
+const DUR = 32.4;
+const T = { clock: 2.4, reveal: 12.0, out: 14.7, end: 27.6, loop: DUR - 0.6 };
+// before → after scene (locked to bars: sweep riser 15.6–16.65, second hit on bar 7 = 16.8 s, third hit on the grid = 25.2 s)
+const X = { sheetIn: 14.8, sweep0: 15.6, sweep1: 16.6, morph: 16.8, grid: 25.2, out: 27.3 };
+// dashboard tour: 5 stops across the 4 report pages, each landing on the beat (100 BPM → 0.6 s)
+// sw = when the screen slides to this page (lands on the beat); stops: box = card in page fractions (left, top, width, height),
+// z0 = camera arrives (pans straight from the previous stop on the same page), z1 = camera leaves (pulls back to the full page)
 const PAGES = [
-  { img: 'assets/dashboard-overview.png',  sw: 16.8, z0: 17.35, z1: 18.75, box: [.0756, .268, .5856, .342], s: 1.7, dy: 50, cap: 'المبيعات والإعلانات شهر بشهر 📊' },
-  { img: 'assets/dashboard-channels.png',  sw: 19.2, z0: 19.4,  z1: 20.75, box: [.6755, .268, .3046, .342], cap: 'من الإعلان… لحد الأوردر 🛒' },
-  { img: 'assets/dashboard-ramadan.png',   sw: 21.0, z0: 21.2,  z1: 22.4,  box: [.0756, .268, .5856, .342], cap: 'رمضان: أنهي قناة بتكسب أكتر؟ 🌙' },
+  { img: 'assets/dashboard-overview.png', sw: 16.8, stops: [
+    { box: [.2643, .1223, .1707, .1209], s: 3.2, z0: 17.4, z1: null, dim: .88, dimEarly: true, cap: 'الرقم المهم… في كارت واحد 🎯' },          // Total Ad Spend 13M ج.م. (= scorecard total)
+    { box: [.0756, .268, .5856, .342], s: 1.7, dy: 50, z0: 18.6, z1: 19.95, cap: 'المبيعات والإعلانات شهر بشهر 📊' } ] },
+  { img: 'assets/dashboard-channels.png', sw: 20.2, stops: [
+    { box: [.686, .268, .311, .342], z0: 20.4, z1: 21.75, cap: 'من الإعلان… لحد الأوردر 🛒' } ] },
+  { img: 'assets/dashboard-ramadan.png', sw: 22.0, stops: [
+    { box: [.0756, .268, .597, .342], z0: 22.2, z1: 23.55, cap: 'أنهي قناة كسبت في رمضان؟ 🌙' } ] },
+  { img: 'assets/dashboard-customers.png', sw: 23.8, stops: [
+    { box: [.0756, .268, .597, .342], z0: 24.0, z1: 25.05, cap: 'كل منطقة… بنظرة واحدة 📍' } ] },
 ];
+PAGES.forEach(P => P.stops.forEach((S, k) => { if (S.z1 == null) S.z1 = P.stops[k + 1].z0; S.last = k === P.stops.length - 1; }));
 const GRID_IMGS = ['assets/dashboard-overview.png', 'assets/dashboard-channels.png', 'assets/dashboard-ramadan.png', 'assets/dashboard-customers.png'];
 const VW = 872, VH = 499;
 const MESSY = [['Q1', '#REF!', '???', '#N/A', '4,2O0'], ['=SUM(', '', '#DIV/0!', 'old', '17%'],
@@ -284,8 +292,8 @@ function buildPages() {
   const v = $('view'), g = $('grid');
   PG = PAGES.map(P => {
     const el = document.createElement('div'); el.className = 'pg';
-    const [l, tp, w, h] = P.box;
-    el.innerHTML = `<div class="z"><img src="${P.img}" alt=""><div class="hl" style="left:${l * 100}%;top:${tp * 100}%;width:${w * 100}%;height:${h * 100}%"></div></div>`;
+    el.innerHTML = `<div class="z"><img src="${P.img}" alt="">` + P.stops.map(({ box: [l, tp, w, h] }) =>
+      `<div class="hl" style="left:${l * 100}%;top:${tp * 100}%;width:${w * 100}%;height:${h * 100}%"></div>`).join('') + '</div>';
     v.appendChild(el); return el;
   });
   GC = GRID_IMGS.map(src => { const c = document.createElement('div'); c.className = 'gc'; c.innerHTML = `<img src="${src}" alt="">`; g.appendChild(c); return c; });
@@ -332,22 +340,29 @@ function scene(t) {
   // page position: slides to the next page 0.2 s before each switch so it lands on the beat
   let pos = 0;
   for (let k = 1; k < PAGES.length; k++) pos += eio(prog(t, PAGES[k].sw - .2, .4));
-  let capIdx = -1, capO = 0;
+  let capIdx = null, capO = 0;
   PAGES.forEach((P, i) => {
     const el = PG[i];
     el.style.transform = `translateX(${(i - pos) * 104}%)`;
     el.style.visibility = Math.abs(i - pos) < 1.02 ? 'visible' : 'hidden';
-    const [l, tp, w, h] = P.box, bx = l * VW, by = tp * VH, bw = w * VW, bh = h * VH;
-    const sMax = P.s || Math.min(VW / bw, VH / bh) * .88, cx = bx + bw / 2, cy = by + bh / 2 + (P.dy || 0);
-    const tx = VW / 2 - sMax * cx, ty = VH / 2 - sMax * cy;
-    const z = eio(prog(t, P.z0, .45)) - eio(prog(t, P.z1, .3));
-    el.querySelector('.z').style.transform = `translate(${tx * z}px, ${ty * z}px) scale(${1 + (sMax - 1) * z})`;
-    const hl = eo(prog(t, P.z0 + .3, .25)) * (1 - prog(t, P.z1, .2));
-    const box = el.querySelector('.hl');
-    box.style.opacity = hl;
-    box.style.boxShadow = `0 0 0 4000px rgba(17,17,17,${.82 * hl}), 0 0 40px rgba(124,58,237,${.8 * hl})`;
-    const co = win(t, P.z0 + .2, P.z1 + .25, .25, .2);
-    if (co > capO) { capO = co; capIdx = i; }
+    // camera: full page → stop 1 → (pan) → stop 2 … → full page; lerp of scale + offset with eased timing
+    let cam = { s: 1, x: 0, y: 0 };
+    const hls = el.querySelectorAll('.hl');
+    P.stops.forEach((S, k) => {
+      const [l, tp, w, h] = S.box, bx = l * VW, by = tp * VH, bw = w * VW, bh = h * VH;
+      const sMax = S.s || Math.min(VW / bw, VH / bh) * .88, cx = bx + bw / 2, cy = by + bh / 2 + (S.dy || 0);
+      const tgt = { s: sMax, x: VW / 2 - sMax * cx, y: VH / 2 - sMax * cy };
+      const u = eio(prog(t, S.z0, .45));
+      cam = { s: cam.s + (tgt.s - cam.s) * u, x: cam.x + (tgt.x - cam.x) * u, y: cam.y + (tgt.y - cam.y) * u };
+      if (S.last) { const v = eio(prog(t, S.z1, .3)); cam = { s: cam.s + (1 - cam.s) * v, x: cam.x * (1 - v), y: cam.y * (1 - v) }; }
+      // a mid-page pan keeps this stop's dimming until the camera lands on the next stop (so other KPI cards never read)
+      const hl = eo(prog(t, S.z0 + (S.dimEarly ? 0 : .3), S.dimEarly ? .3 : .25)) * (1 - (S.last ? prog(t, S.z1, .2) : prog(t, S.z1 + .35, .15)));
+      hls[k].style.opacity = hl;
+      hls[k].style.boxShadow = `0 0 0 4000px rgba(17,17,17,${(S.dim || .82) * hl}), 0 0 40px rgba(124,58,237,${.8 * hl})`;
+      const co = win(t, S.z0 + .2, S.z1 + (S.last ? .25 : .05), .25, .2);
+      if (co > capO) { capO = co; capIdx = [i, k]; }
+    });
+    el.querySelector('.z').style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.s})`;
   });
   // finale: the four pages spread into a 2×2 grid
   const g = $('grid'), gIn = prog(t, X.grid, .5), gOut = eio(prog(t, X.out, .4));
@@ -366,7 +381,7 @@ function scene(t) {
   const cap = $('scrCap');
   const gridCapO = win(t, X.grid + .15, X.out + .2, .3, .3);
   if (gridCapO > 0) { cap.textContent = 'نفس الداتا… بس مفهومة ✨'; set('scrCap', gridCapO, (1 - eo(prog(t, X.grid + .15, .4))) * 20); }
-  else if (capIdx >= 0) { cap.textContent = PAGES[capIdx].cap; set('scrCap', capO, (1 - eo(prog(t, PAGES[capIdx].z0 + .2, .4))) * 20); }
+  else if (capIdx) { const S = PAGES[capIdx[0]].stops[capIdx[1]]; cap.textContent = S.cap; set('scrCap', capO, (1 - eo(prog(t, S.z0 + .2, .4))) * 20); }
   else set('scrCap', 0);
   set('chipBefore', win(t, X.sheetIn + .1, X.sweep1 + .1, .25, .2));
   set('chipAfter', win(t, X.morph, X.out + .2, .3, .3), 0, .9 + .1 * back(prog(t, X.morph, .45)));
