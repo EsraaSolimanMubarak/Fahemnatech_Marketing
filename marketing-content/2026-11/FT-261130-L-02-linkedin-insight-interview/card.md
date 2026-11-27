@@ -8,7 +8,7 @@
 | **Build** | T: text post + one image card (1080×1350, 4:5) |
 | **Language** | Egyptian Arabic in a clean, professional register |
 | **Direction** | Idea L1, chosen by the marketing manager on 27 Nov. The intro post `FT-261130-L-01` stays on file as an alternative for a later slot |
-| **Status** | DRAFT, waiting for approval (`approved.txt` is empty) |
+| **Status** | APPROVED by the marketing manager (27 Nov 2026) |
 
 ## Files
 

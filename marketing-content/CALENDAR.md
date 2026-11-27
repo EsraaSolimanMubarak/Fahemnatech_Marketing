@@ -4,18 +4,22 @@ Times are Cairo time. Status: draft / approved / scheduled / published.
 
 | Date | Time (Cairo) | Platform | Pillar | Code | Status |
 |---|---|---|---|---|---|
-| 2026-11-28 | 20:00 | Facebook post (pin) | Behind the scenes | FT-261128-F-02 | draft |
+| 2026-11-28 | 20:00 | Facebook post (pin) | Behind the scenes | FT-261128-F-02 | approved |
 | 2026-11-29 | 20:30 | Instagram Reel | Behind the scenes | FT-261129-I-01 | draft |
 | 2026-11-29 | 20:30 | Facebook Reel | Behind the scenes | FT-261129-F-01 | draft |
 | 2026-11-29 | 20:30 | TikTok | Behind the scenes | FT-261129-T-01 | draft |
 | 2026-11-29 | 20:30 | YouTube Shorts | Behind the scenes | FT-261129-Y-01 | draft |
-| 2026-11-30 | 10:00 | LinkedIn | Career | FT-261130-L-02 | draft |
+| 2026-11-30 | 10:00 | LinkedIn | Career | FT-261130-L-02 | approved |
 | 2026-12-01 | 20:00 | Instagram carousel | Career | FT-261201-I-01 | draft |
 | 2026-12-01 | 20:00 | Facebook carousel | Career | FT-261201-F-01 | draft |
 | 2026-12-02 | 20:30 | Instagram Reel | Learn live | FT-261202-I-01 | draft |
 | 2026-12-02 | 20:30 | Facebook Reel | Learn live | FT-261202-F-01 | draft |
 | 2026-12-02 | 20:30 | TikTok | Learn live | FT-261202-T-01 | draft |
 | 2026-12-02 | 20:30 | YouTube Shorts | Learn live | FT-261202-Y-01 | draft |
+| 2026-12-05 | 20:30 | Instagram Reel | Career | FT-261205-I-01 | draft |
+| 2026-12-05 | 20:30 | Facebook Reel | Career | FT-261205-F-01 | draft |
+| 2026-12-05 | 20:30 | TikTok | Career | FT-261205-T-01 | draft |
+| 2026-12-05 | 20:30 | YouTube Shorts | Career | FT-261205-Y-01 | draft |
 | TBD (alt to FT-261129) | 20:30 | Instagram Reel | Career | FT-261129-I-02 | draft |
 | TBD (alt to FT-261129) | 20:30 | Facebook Reel | Career | FT-261129-F-02 | draft |
 | TBD (alt to FT-261129) | 20:30 | TikTok | Career | FT-261129-T-02 | draft |

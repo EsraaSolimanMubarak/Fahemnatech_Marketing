@@ -7,7 +7,7 @@
 | **Pillar / goal** | Behind the scenes (relatable brand intro) · comments, tags, page likes |
 | **Build** | T: image post, 1080×1350 (4:5) + caption |
 | **Direction** | Idea F1, chosen by the marketing manager on 27 Nov. It replaces `FT-261128-F-01` («من ده… لده.»), which stays on file as an alternative |
-| **Status** | DRAFT, waiting for approval (`approved.txt` is empty) |
+| **Status** | APPROVED by the marketing manager (27 Nov 2026) |
 
 ## Files
 
