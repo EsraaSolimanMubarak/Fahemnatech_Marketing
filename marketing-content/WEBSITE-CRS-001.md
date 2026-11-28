@@ -92,19 +92,20 @@ CV لمحلل بيانات · بروفايل LinkedIn · بورتفوليو با
 ## 2. Instructor block (course page + `/instructors`)
 
 **AR:**
-> **عبد الرحمن عاشور** `[CONFIRM: spelling]`
+> **م. عبد الرحمن عاشور** `[CONFIRM: spelling + title]`
 > Head of Data Analytics & BI في YallaCompare، والمدير العام لفهمنـا تك.
-> اشتغل قبل كده Data Science Consultant في Groupe SEB (Tefal)، وMid-Senior Data Analyst في DigiTell بدبي.
-> بقاله 6 سنين في الداتا والـ AI، و4 سنين بيدرّس تحليل البيانات، منهم سنتين في مبادرة رواد مصر الرقمية (DEPI)، واتخرّج على إيده أكتر من 1000 طالب.
-> اشتغل على داتا من مجالات كتير: Retail، تجارة إلكترونية، سلاسل إمداد، خدمات مالية، ماركتنج وHR،
-> بـ Python وSQL وSAP وPower BI وTableau وLooker Studio وQlik.
+> 6 سنوات خبرة في تحليل البيانات والذكاء الاصطناعي، تشمل أدوار Data Science Consultant في Groupe SEB (Tefal) وMid-Senior Data Analyst في DigiTell بدبي.
+> 4 سنوات خبرة في تدريس تحليل البيانات، منها سنتين مدرّبًا في مبادرة رواد مصر الرقمية (DEPI)، وأكتر من 1000 متدرّب أنهوا برامجه.
+> خبرة عملية في مجالات Retail والتجارة الإلكترونية وسلاسل الإمداد والخدمات المالية والماركتنج وHR،
+> باستخدام Python وSQL وSAP وPower BI وTableau وLooker Studio وQlik.
 > بكالوريوس علوم الحاسب، جامعة بني سويف.
 
 **EN:**
-> **AbdelRahman Ashour**: Head of Data Analytics & BI at YallaCompare and General Manager of FahemnaTech. Previously a Data
-> Science Consultant at Groupe SEB (Tefal) and a Mid-Senior Data Analyst at DigiTell (Dubai). 6 years in data and AI; 4 years teaching data analytics, 2 of them at
-> Digital Egypt Pioneers (DEPI); 1,000+ students have graduated with him. He has worked
-> with data in retail, e-commerce, supply chain, financial services, marketing and HR. BSc Computer Science, Beni-Suef University.
+> **Eng. AbdelRahman Ashour**: Head of Data Analytics & BI at YallaCompare and General Manager of FahemnaTech. 6 years of
+> experience in data analytics and AI, including roles as Data Science Consultant at Groupe SEB (Tefal) and Mid-Senior Data
+> Analyst at DigiTell (Dubai). 4 years teaching data analytics, including two years as an instructor at Digital Egypt Pioneers
+> (DEPI); 1,000+ trainees have completed his programmes. Hands-on experience across retail, e-commerce, supply chain,
+> financial services, marketing and HR. BSc Computer Science, Beni-Suef University.
 
 Left out on purpose: the CIB role (a 2-month internship) and phone/email (personal). `[CONFIRM: headshot]`
 

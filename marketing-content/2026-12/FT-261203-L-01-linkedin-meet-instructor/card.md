@@ -1,4 +1,4 @@
-# LinkedIn: «تعرّف على المدرّب» AbdelRahman Ashour
+# LinkedIn: «مدرّب الدبلومة» Eng. AbdelRahman Ashour
 
 | | |
 |---|---|
@@ -7,7 +7,8 @@
 | **Pillar / goal** | Behind the scenes · trust in the instructor before the diploma launch (13 Dec); page follows, profile visits |
 | **Build** | T: text post + one image card (1080×1350, 4:5) with his photo |
 | **Campaign** | `CAMPAIGN-CRS-001.md`, W1. Soft: no price, no booking CTA yet |
-| **Status** | DRAFT v2 (numbers corrected by the manager, 28 Nov), waiting for approval (`approved.txt` is empty) |
+| **Tone** | Professional register (manager, 28 Nov): present his experience as current expertise, no casual "he used to work at" wording |
+| **Status** | DRAFT v3, waiting for approval (`approved.txt` is empty) |
 
 ## Files
 
@@ -18,63 +19,67 @@
 
 ## Image text
 
-تعرّف على المدرّب 👋 · عبد الرحمن عاشور · AbdelRahman Ashour · Head of Data Analytics & BI في YallaCompare ·
-ومدرّب في DEPI من سنتين · **1000+** طالب اتخرّجوا معاه · **4** سنين تدريس · **6** سنين داتا و AI ·
-اشتغل قبل كده مع: Groupe SEB (Tefal) · DigiTell (دبي) · f● فهمنـا تك · Learn live. Build for real.
+مدرّب الدبلومة · م. عبد الرحمن عاشور · AbdelRahman Ashour · Head of Data Analytics & BI في YallaCompare ·
+مدرّب تحليل البيانات في DEPI · **6** سنوات خبرة · **4** سنوات في التدريس · **1000+** متدرّب ·
+خبرة في تحليل البيانات والذكاء الاصطناعي مع: YallaCompare · Groupe SEB (Tefal) · DigiTell · f● فهمنـا تك · Learn live. Build for real.
 
 ## Post text (copy-paste)
 
 ```
-مين اللي هيشرحلك في فهمنـا تك؟ 👋
+يسعدنا نقدّملكم مدرّب دبلومة تحليل البيانات في فهمنـا تك: م. عبد الرحمن عاشور.
 
-عبد الرحمن عاشور، Head of Data Analytics & BI في YallaCompare.
-بقاله 6 سنين في مجال الداتا والـ AI، واشتغل قبل كده مع Groupe SEB (Tefal) وDigiTell في دبي.
-وبقاله 4 سنين بيدرّس تحليل البيانات، منهم سنتين في مبادرة رواد مصر الرقمية (DEPI).
-واتخرّج على إيده أكتر من 1000 طالب.
+م. عبد الرحمن هو Head of Data Analytics & BI في YallaCompare، وعنده 6 سنوات خبرة في تحليل البيانات والذكاء الاصطناعي، مع شركات زي Groupe SEB (Tefal) وDigiTell في دبي.
 
-اللي بيفرق معاه في الشرح حاجة واحدة:
-إنك متحفظش الخطوات… لكن تفهم ليه بنعملها، وتطبّقها بإيدك على داتا من شغل حقيقي.
-عشان كده اسمنا فهمنـا: لحد ما تقول «فهمت. خلاص.»
+في التدريس:
+● 4 سنوات خبرة في تدريس تحليل البيانات
+● مدرّب تحليل البيانات في مبادرة رواد مصر الرقمية (DEPI) لمدة سنتين
+● أكتر من 1000 متدرّب أنهوا برامجه
 
-ومن كلام واحد من طلابه:
+خبرته العملية بتغطي مجالات زي Retail والتجارة الإلكترونية وسلاسل الإمداد والخدمات المالية والماركتنج وHR.
+وده اللي بيميّز طريقته في الشرح: كل أداة بتتعلمها على داتا ومشكلة من بيئة شغل حقيقية، وبتفهم سبب كل خطوة، مش بس إزاي تنفّذها.
+
+ومن رسايل المتدرّبين:
 «الاستفادة كانت كبيرة جدًا والمتابعة والاهتمام مكنتش متوقعة. كل الشكر والتقدير للبشمهندس عبد الرحمن على تعبه ودعمه لينا طوال الكورس ❤»
 
-قريب هنعلن عن الدبلومة الكاملة، من Excel لحد Power BI. تابع الصفحة عشان تعرف التفاصيل أول بأول.
+قريبًا هنعلن تفاصيل الدبلومة الكاملة، من Excel لحد Power BI. تابع الصفحة عشان توصلك التفاصيل أول بأول.
 
-لو عندك سؤال لعبد الرحمن عن مجال الداتا، اكتبه في كومنت 👇 وهيرد عليه.
+عندك سؤال لـ م. عبد الرحمن عن مجال تحليل البيانات؟ اكتبه في كومنت 👇
 
 #فهمنا_تك #تحليل_البيانات #DataAnalytics #PowerBI #SQL #LearnLive #FahemnaTech
 ```
 
-**English (for reference only):** "Who'll teach you at FahemnaTech? AbdelRahman Ashour, Head of Data Analytics & BI at
-YallaCompare. 6 years in data and AI; worked with Groupe SEB (Tefal) and DigiTell in Dubai. 4 years teaching data analytics,
-2 of them at DEPI, with 1,000+ students graduated. What matters to him: understand why, apply it to real data. A student's
-words: 'I benefited a lot, and the follow-up and care were more than I expected. All thanks to Eng. Abdelrahman…' The full
-diploma is coming soon. Follow the page; ask him a question in the comments."
+**English (for reference only):** "We're glad to introduce the instructor of FahemnaTech's Data Analytics Diploma:
+Eng. AbdelRahman Ashour, Head of Data Analytics & BI at YallaCompare, with 6 years of experience in data analytics and AI
+with companies such as Groupe SEB (Tefal) and DigiTell in Dubai. Teaching: 4 years teaching data analytics; a data analytics
+instructor at DEPI for two years; 1,000+ trainees have completed his programmes. His hands-on experience covers retail,
+e-commerce, supply chain, financial services, marketing and HR, which shapes how he teaches: every tool on real business
+data and problems, understanding why each step matters. A trainee's words: '…' Full diploma details coming soon.
+Have a question for Eng. AbdelRahman about data analytics? Comment below."
 
-**Repost line for AbdelRahman (his own words; he edits it):**
+**Repost line for AbdelRahman (he edits it):**
 ```
-من النهارده هتلاقوني بشرح في فهمنـا تك 👇 اسألوني أي حاجة عن الداتا في الكومنتات.
+سعيد إني هكون مدرّب دبلومة تحليل البيانات في فهمنـا تك. لو عندك أي سؤال عن المجال، اكتبه في الكومنتات وهرد عليه 👇
 ```
 
 **Image alt text:**
 ```
-كارت بخلفية سودا وبنفسجي. على اليمين صورة عبد الرحمن عاشور مبتسم وإيديه متكتفة. جنبها اسمه، وتحته Head of Data Analytics & BI في YallaCompare، ومدرّب في DEPI من سنتين. وتحت تلات أرقام: أكتر من 1000 طالب اتخرّجوا معاه، 4 سنين تدريس، 6 سنين داتا وAI. وتحتها: اشتغل قبل كده مع Groupe SEB (Tefal) وDigiTell في دبي. وتحت خالص لوجو فهمنـا تك.
+كارت بخلفية سودا وبنفسجي. على اليمين صورة م. عبد الرحمن عاشور. جنبها اسمه، وتحته Head of Data Analytics & BI في YallaCompare، ومدرّب تحليل البيانات في DEPI. وتحت تلات أرقام: 6 سنوات خبرة، 4 سنوات في التدريس، أكتر من 1000 متدرّب. وتحتها: خبرة في تحليل البيانات والذكاء الاصطناعي مع YallaCompare وGroupe SEB (Tefal) وDigiTell. وتحت خالص لوجو فهمنـا تك.
 ```
 
 ## CTA and link
-- **CTA:** follow the page + ask him a question in the comments (he needs to reply in the first 2–3 hours).
+- **CTA:** follow the page + ask him a question in the comments (he replies in the first 2–3 hours).
 - **No link** yet. Tag his profile (@AbdelRahman Ashour) when posting, by hand.
 
 ## Checks
 
 | Check | Result |
 |---|---|
-| Facts | Roles and companies from his LinkedIn profile PDF. **6 years in data and AI, 4 years teaching (2 at DEPI), 1,000+ students graduated: confirmed by the manager on 28 Nov** (they replace the PDF's "4+ years / 500+ students"). Use these numbers everywhere from now on, and fix the home page's "6+ years" only if it means data experience (it does) |
-| Quote | Verbatim from fahemnatech.com/ar/results ("Diploma graduate, Data Analytics Diploma"), which the manager confirmed are real student messages (28 Nov). Not edited |
+| Facts | Roles and companies from his LinkedIn profile PDF. 6 years in data and AI, 4 years teaching (2 at DEPI), 1,000+ trainees: confirmed by the manager (28 Nov) |
+| Tone | Professional register per the manager (28 Nov): no «اشتغل قبل كده», no «اتخرّجوا معاه»; «م.» title; experience shown as expertise "with" companies |
+| Quote | Verbatim from fahemnatech.com/ar/results ("Diploma graduate, Data Analytics Diploma"); real student messages (manager, 28 Nov). Not edited |
 | Left out | CIB (a 2-month internship), phone/email, YAT |
 | Claims | No job or salary promises; no price, date or seats. "The full diploma, from Excel to Power BI" is on the course page |
-| Photo | `img/Abdelrahman.jpeg` from the repo; cropped below the event backdrop text, not retouched. `[CONFIRM: he's OK with this photo; the lanyard says MENTOR from another event]` |
-| Name | Arabic spelling «عبد الرحمن عاشور» `[CONFIRM]`; brand «فهمنـا تك»; hashtag `#فهمنا_تك` |
-| Colours / logo | Carbon, violet glow, Lilac labels; Volt only on the 3 numbers and the logo dot. **Placeholder logo** |
-| Layout | 1080×1350; rendered and looked at full size; RTL mixed with English checked (no stuck «و», «AI» on the same line) |
+| Photo | `img/Abdelrahman.jpeg`; cropped below the event backdrop text, not retouched. `[CONFIRM: he's OK with this photo]` |
+| Name | «م. عبد الرحمن عاشور» `[CONFIRM: spelling + the «م.» title]`; brand «فهمنـا تك»; hashtag `#فهمنا_تك` |
+| Colours / logo | Carbon, violet glow, Lilac labels and company chips; Volt only on the 3 numbers and the logo dot. **Placeholder logo** |
+| Layout | 1080×1350; rendered and looked at full size; RTL mixed with English checked |
