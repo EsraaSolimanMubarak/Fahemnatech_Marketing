@@ -83,3 +83,46 @@ Have a question for Eng. AbdelRahman about data analytics? Comment below."
 | Name | «م. عبد الرحمن عاشور» `[CONFIRM: spelling + the «م.» title]`; brand «فهمنـا تك»; hashtag `#فهمنا_تك` |
 | Colours / logo | Carbon, violet glow, Lilac labels and company chips; Volt only on the 3 numbers and the logo dot. **Placeholder logo** |
 | Layout | 1080×1350; rendered and looked at full size; RTL mixed with English checked |
+
+## English version (manager's request, 28 Nov)
+
+**Image:** `card-en-1080x1350.png` (source `source/card-en.html`, left-to-right layout, Space Grotesk).
+Text: Meet the Diploma Instructor · AbdelRahman Ashour · Head of Data Analytics & BI at YallaCompare · Data Analytics
+Instructor at DEPI · **6** Years of experience · **4** Years teaching · **1,000+** Trainees · Data analytics & AI experience
+with: YallaCompare · Groupe SEB (Tefal) · DigiTell · f● FahemnaTech · Learn live. Build for real.
+
+Use: an English LinkedIn post, AbdelRahman's own repost, or the website's English instructor section. The Arabic version
+stays the main post on 3 Dec unless the manager decides otherwise.
+
+**Post text (English):**
+```
+We're pleased to introduce the instructor of the FahemnaTech Data Analytics Diploma: AbdelRahman Ashour.
+
+AbdelRahman is Head of Data Analytics & BI at YallaCompare, with 6 years of experience in data analytics and AI, including work with Groupe SEB (Tefal) and DigiTell in Dubai.
+
+In teaching:
+● 4 years teaching data analytics
+● Data Analytics Instructor at the Digital Egypt Pioneers Initiative (DEPI) for two years
+● 1,000+ trainees have completed his programmes
+
+His hands-on experience spans retail, e-commerce, supply chain, financial services, marketing and HR. That shapes how he teaches: every tool is learned on real business data and real problems, so you understand why each step matters, not just how to do it.
+
+From a trainee's message:
+"The benefit was huge, and the follow-up and care were more than I expected. All thanks and appreciation to Eng. Abdelrahman for his effort and support throughout the course."
+(translated from Arabic)
+
+Full details of the diploma, from Excel to Power BI, are coming soon. Follow the page to stay updated.
+
+Have a question for AbdelRahman about data analytics? Leave it in the comments.
+
+#FahemnaTech #DataAnalytics #PowerBI #SQL #DataAnalyst #LearnLive
+```
+
+**Alt text (English):**
+```
+Black and violet card. On the left, a photo of AbdelRahman Ashour smiling with his arms crossed. Next to it his name, Head of Data Analytics & BI at YallaCompare, and Data Analytics Instructor at DEPI. Below, three numbers: 6 years of experience, 4 years teaching, 1,000+ trainees. Then: data analytics and AI experience with YallaCompare, Groupe SEB (Tefal) and DigiTell. FahemnaTech logo at the bottom.
+```
+
+**Checks (English):** same facts as the Arabic card; the quote is marked as translated from the Arabic original on /results;
+"Eng." used only inside the quote (as the student wrote it); no promises, price or dates. Rendered and viewed at full size; the
+name fits inside the margins.
