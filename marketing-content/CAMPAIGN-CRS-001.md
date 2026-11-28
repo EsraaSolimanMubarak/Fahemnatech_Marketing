@@ -10,7 +10,7 @@
 Three proof points, used everywhere:
 1. **All the tools, in order:** Excel → Power Query → SQL → Python → Power BI → Figma → AI.
 2. **Real business domains:** every stage ends with a project from a real field (sales, e-commerce, supply chain, marketing, HR / finance). `[CONFIRM]`
-3. **A working instructor:** AbdelRahman Ashour, Head of Data Analytics & BI at YallaCompare; 500+ students in 10+ diplomas.
+3. **A working instructor:** AbdelRahman Ashour, Head of Data Analytics & BI at YallaCompare; 6 years in data and AI, 4 teaching, 1,000+ graduates; real student feedback on /results.
 
 Visual thread: **the path map**, 9 stops on one line. Every tip piece ends with its stop lit in Volt, so the feed builds the map.
 No job promises: "ready for the market", never "a job guaranteed".
@@ -84,7 +84,7 @@ UTM: `https://fahemnatech.com/courses/CRS-001?utm_source=<instagram|facebook|tik
 | Mon 28 | LinkedIn | The data skills employers asked for this year (no invented stats) | T | |
 | Tue 29 | Carousel | Design a dashboard in Figma before building it (stop 7) | S | |
 | Wed 30 | Reel | Power BI Service: auto refresh (stop 6) | A | |
-| Thu 31 | LinkedIn | The instructor's note: what 500+ students taught him | T | |
+| Thu 31 | LinkedIn | The instructor's note: what 1,000+ students taught him | T | |
 | Fri 1 | Carousel | New year checklist: what to prepare before round 1 (laptop, Excel, time) | S | O |
 | Sat 2 | Reel | Don't trust AI without checking it (stop 9) | A | |
 

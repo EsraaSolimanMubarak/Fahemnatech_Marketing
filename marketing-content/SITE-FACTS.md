@@ -143,3 +143,8 @@ Usable professional facts (phone and email in the PDF are personal: not stored, 
 - Conflict: the home page says "6+ years"; the profile says "4+". [CONFIRM which]
 - The manager says (28 Nov) the diploma runs in rounds, covers all data-analysis tools, several business domains with real
   projects, every level, and job-market prep. Project names and prep items are not defined yet.
+
+## Confirmed by the manager on 2026-11-28 (these override the PDF numbers)
+
+- AbdelRahman Ashour: **6 years in data and AI**; **4 years teaching**, **2 of them at DEPI**; **1,000+ students** graduated under him.
+- The student feedback on `/results` (message screenshots + written quotes) is **real** and may be quoted verbatim, keeping the site's labels.

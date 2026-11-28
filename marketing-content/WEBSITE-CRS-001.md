@@ -16,7 +16,7 @@ AbdelRahman Ashour's LinkedIn profile PDF. Anything not confirmed is marked `[CO
 | 3 | **Job-market prep**: what exactly (CV review, LinkedIn, portfolio, mock interview)? | We can't promise it until it's defined; no job guarantee either way |
 | 4 | Price, discount end, deposit (EGP 2,000), schedule, seats: final for round 1? | Used in offer pieces |
 | 5 | Is **Esraa Mubarak** teaching this round? | The page shows only AbdelRahman |
-| 6 | Experience number: home page says "6+ years", the profile says "4+ years" | One number everywhere |
+| 6 | ~~Experience number~~ settled 28 Nov: 6 years data + AI, 4 years teaching, 1,000+ students | — |
 | 7 | Arabic spelling «عبد الرحمن عاشور» | Not confirmed yet |
 
 ---
@@ -95,15 +95,15 @@ CV لمحلل بيانات · بروفايل LinkedIn · بورتفوليو با
 > **عبد الرحمن عاشور** `[CONFIRM: spelling]`
 > Head of Data Analytics & BI في YallaCompare، والمدير العام لفهمنـا تك.
 > اشتغل قبل كده Data Science Consultant في Groupe SEB (Tefal)، وMid-Senior Data Analyst في DigiTell بدبي.
-> بيدرّس تحليل البيانات في مبادرة رواد مصر الرقمية (DEPI) وYAT، وقدّم أكتر من 10 دبلومات لأكتر من 500 طالب.
+> بقاله 6 سنين في الداتا والـ AI، و4 سنين بيدرّس تحليل البيانات، منهم سنتين في مبادرة رواد مصر الرقمية (DEPI)، واتخرّج على إيده أكتر من 1000 طالب.
 > اشتغل على داتا من مجالات كتير: Retail، تجارة إلكترونية، سلاسل إمداد، خدمات مالية، ماركتنج وHR،
 > بـ Python وSQL وSAP وPower BI وTableau وLooker Studio وQlik.
 > بكالوريوس علوم الحاسب، جامعة بني سويف.
 
 **EN:**
 > **AbdelRahman Ashour**: Head of Data Analytics & BI at YallaCompare and General Manager of FahemnaTech. Previously a Data
-> Science Consultant at Groupe SEB (Tefal) and a Mid-Senior Data Analyst at DigiTell (Dubai). He teaches data analytics at
-> Digital Egypt Pioneers (DEPI) and YAT, and has led 500+ students through 10+ data analytics and BI diplomas. He has worked
+> Science Consultant at Groupe SEB (Tefal) and a Mid-Senior Data Analyst at DigiTell (Dubai). 6 years in data and AI; 4 years teaching data analytics, 2 of them at
+> Digital Egypt Pioneers (DEPI); 1,000+ students have graduated with him. He has worked
 > with data in retail, e-commerce, supply chain, financial services, marketing and HR. BSc Computer Science, Beni-Suef University.
 
 Left out on purpose: the CIB role (a 2-month internship) and phone/email (personal). `[CONFIRM: headshot]`
