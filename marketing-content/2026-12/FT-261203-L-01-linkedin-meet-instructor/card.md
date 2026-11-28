@@ -38,9 +38,6 @@
 خبرته العملية بتغطي مجالات زي Retail والتجارة الإلكترونية وسلاسل الإمداد والخدمات المالية والماركتنج وHR.
 وده اللي بيميّز طريقته في الشرح: كل أداة بتتعلمها على داتا ومشكلة من بيئة شغل حقيقية، وبتفهم سبب كل خطوة، مش بس إزاي تنفّذها.
 
-ومن رسايل المتدرّبين:
-«الاستفادة كانت كبيرة جدًا والمتابعة والاهتمام مكنتش متوقعة. كل الشكر والتقدير للبشمهندس عبد الرحمن على تعبه ودعمه لينا طوال الكورس ❤»
-
 قريبًا هنعلن تفاصيل الدبلومة الكاملة، من Excel لحد Power BI. تابع الصفحة عشان توصلك التفاصيل أول بأول.
 
 عندك سؤال لـ م. عبد الرحمن عن مجال تحليل البيانات؟ اكتبه في كومنت 👇
@@ -53,7 +50,7 @@ Eng. AbdelRahman Ashour, Head of Data Analytics & BI at YallaCompare, with 6 yea
 with companies such as Groupe SEB (Tefal) and DigiTell in Dubai. Teaching: 4 years teaching data analytics; a data analytics
 instructor at DEPI for two years; 1,000+ trainees have completed his programmes. His hands-on experience covers retail,
 e-commerce, supply chain, financial services, marketing and HR, which shapes how he teaches: every tool on real business
-data and problems, understanding why each step matters. A trainee's words: '…' Full diploma details coming soon.
+data and problems, understanding why each step matters. Full diploma details coming soon.
 Have a question for Eng. AbdelRahman about data analytics? Comment below."
 
 **Repost line for AbdelRahman (he edits it):**
@@ -76,7 +73,7 @@ Have a question for Eng. AbdelRahman about data analytics? Comment below."
 |---|---|
 | Facts | Roles and companies from his LinkedIn profile PDF. 6 years in data and AI, 4 years teaching (2 at DEPI), 1,000+ trainees: confirmed by the manager (28 Nov) |
 | Tone | Professional register per the manager (28 Nov): no «اشتغل قبل كده», no «اتخرّجوا معاه»; «م.» title; experience shown as expertise "with" companies |
-| Quote | Verbatim from fahemnatech.com/ar/results ("Diploma graduate, Data Analytics Diploma"); real student messages (manager, 28 Nov). Not edited |
+| Quote | Removed on 28 Nov (manager): the post carries no student quote
 | Left out | CIB (a 2-month internship), phone/email, YAT |
 | Claims | No job or salary promises; no price, date or seats. "The full diploma, from Excel to Power BI" is on the course page |
 | Photo | `img/Abdelrahman.jpeg`; cropped below the event backdrop text, not retouched. `[CONFIRM: he's OK with this photo]` |
@@ -107,10 +104,6 @@ In teaching:
 
 His hands-on experience spans retail, e-commerce, supply chain, financial services, marketing and HR. That shapes how he teaches: every tool is learned on real business data and real problems, so you understand why each step matters, not just how to do it.
 
-From a trainee's message:
-"The benefit was huge, and the follow-up and care were more than I expected. All thanks and appreciation to Eng. Abdelrahman for his effort and support throughout the course."
-(translated from Arabic)
-
 Full details of the diploma, from Excel to Power BI, are coming soon. Follow the page to stay updated.
 
 Have a question for AbdelRahman about data analytics? Leave it in the comments.
@@ -123,6 +116,6 @@ Have a question for AbdelRahman about data analytics? Leave it in the comments.
 Black and violet card. On the left, a photo of AbdelRahman Ashour smiling with his arms crossed. Next to it his name, Head of Data Analytics & BI at YallaCompare, and Data Analytics Instructor at DEPI. Below, three numbers: 6 years of experience, 4 years teaching, 1,000+ trainees. Then: data analytics and AI experience with YallaCompare, Groupe SEB (Tefal) and DigiTell. FahemnaTech logo at the bottom.
 ```
 
-**Checks (English):** same facts as the Arabic card; the quote is marked as translated from the Arabic original on /results;
-"Eng." used only inside the quote (as the student wrote it); no promises, price or dates. Rendered and viewed at full size; the
+**Checks (English):** same facts as the Arabic card; no student quote (removed 28 Nov);
+no promises, price or dates. Rendered and viewed at full size; the
 name fits inside the margins.
