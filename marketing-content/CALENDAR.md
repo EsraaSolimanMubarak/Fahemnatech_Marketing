@@ -40,3 +40,15 @@ Times are Cairo time. Status: draft / approved / scheduled / published.
 | 2026-12-14 | 10:00 | LinkedIn document post (AR; EN version ready) | Offer | FT-261214-L-01 | approved |
 | 2026-12-15 | 20:00 | Instagram carousel (AR, pin) | Offer | FT-261215-I-01 | approved |
 | 2026-12-15 | 20:00 | Facebook carousel (AR, pin) | Offer | FT-261215-F-01 | approved |
+| 2026-11-30 | 18:00 | YouTube community post (poll) | Learn live | FT-261130-Y-11 | draft |
+| 2026-12-03 | 18:00 | YouTube community post (news) | Learn live | FT-261203-Y-11 | draft |
+| 2026-12-05 | 18:00 | YouTube community post (tip) | Learn live | FT-261205-Y-11 | draft |
+| 2026-12-07 | 18:00 | YouTube community post (quiz) | Learn live | FT-261207-Y-11 | draft |
+| 2026-12-10 | 18:00 | YouTube community post (news) | Learn live | FT-261210-Y-11 | draft |
+| 2026-12-12 | 18:00 | YouTube community post (tip) | Learn live | FT-261212-Y-11 | draft |
+| 2026-12-14 | 18:00 | YouTube community post (offer) | Offer | FT-261214-Y-11 | draft |
+| 2026-12-17 | 18:00 | YouTube community post (quiz) | Learn live | FT-261217-Y-11 | draft |
+| 2026-12-19 | 18:00 | YouTube community post (tip) | Learn live | FT-261219-Y-11 | draft |
+| 2026-12-21 | 18:00 | YouTube community post (poll) | Career | FT-261221-Y-11 | draft |
+| 2026-12-24 | 18:00 | YouTube community post (quiz) | Build for real | FT-261224-Y-11 | draft |
+| 2026-12-26 | 18:00 | YouTube community post (tip) | Learn live | FT-261226-Y-11 | draft |
