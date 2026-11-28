@@ -8,7 +8,7 @@
 | **Build** | T: text post + one image card (1080×1350, 4:5) with his photo |
 | **Campaign** | `CAMPAIGN-CRS-001.md`, W1. Soft: no price, no booking CTA yet |
 | **Tone** | Professional register (manager, 28 Nov): present his experience as current expertise, no casual "he used to work at" wording |
-| **Status** | DRAFT v3, waiting for approval (`approved.txt` is empty) |
+| **Status** | APPROVED by the marketing manager (28 Nov 2026) |
 
 ## Files
 
