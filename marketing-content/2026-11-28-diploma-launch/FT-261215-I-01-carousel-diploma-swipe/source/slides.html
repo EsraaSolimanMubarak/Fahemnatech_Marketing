@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>FT-261215-I-01 The diploma in one swipe (8 slides, 1080x1350)</title>
+<!-- Render: node marketing-content/tools/render-reel.mjs slides.html <tmp> --only 0,1,2,3,4,5,6,7 --size 1080x1350 -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1350px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  .glow { position:absolute; width:1500px; height:1500px; left:-210px; top:-520px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .slide { position:absolute; inset:0; padding:84px 88px 74px; display:none; flex-direction:column; direction:rtl; }
+  .slide.on { display:flex; }
+  .main { flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); }
+  .nw { white-space:nowrap; }
+
+  .top { display:flex; justify-content:space-between; align-items:center; font-size:32px; font-weight:600; color:var(--lilac); }
+  .foot { margin-top:auto; display:flex; align-items:center; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:14px; font-size:36px; font-weight:700; }
+  /* PLACEHOLDER logo: replace with the real SVG when it arrives */
+  .mark { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:56px; line-height:1; direction:ltr; display:flex; align-items:baseline; gap:6px; }
+  .mark i { width:15px; height:15px; border-radius:50%; background:var(--volt); display:inline-block; }
+  .slogan { font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:30px; color:var(--lilac); direction:ltr; }
+  .swipe { font-size:34px; font-weight:600; color:var(--lilac); }
+
+  h1 { font-size:118px; font-weight:700; line-height:1.12; }
+  h2 { font-size:84px; font-weight:700; line-height:1.18; }
+  .sub { margin-top:28px; font-size:50px; line-height:1.45; color:rgba(255,255,255,.86); }
+  .kicker { font-size:38px; font-weight:600; color:var(--lilac); margin-bottom:18px; }
+  .chips { margin-top:54px; display:flex; flex-wrap:wrap; gap:18px; }
+  .chip { font-size:38px; font-weight:600; padding:10px 30px 14px; border-radius:999px; background:rgba(124,58,237,.24); border:2px solid rgba(124,58,237,.85); }
+
+  .rows { margin-top:50px; display:flex; flex-direction:column; gap:24px; }
+  .row { display:flex; gap:28px; align-items:center; padding:26px 30px; border-radius:26px; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.24); }
+  .row .ic { flex:none; width:92px; height:92px; border-radius:24px; background:rgba(124,58,237,.3); display:flex; align-items:center; justify-content:center; font-size:50px; }
+  .row > div > b { display:block; font-size:46px; font-weight:700; line-height:1.3; }
+  .row > div > span { display:block; margin-top:4px; font-size:40px; color:rgba(255,255,255,.75); line-height:1.4; }
+
+  /* vertical path */
+  .path { margin-top:40px; position:relative; padding-right:0; }
+  .path:before { content:''; position:absolute; right:34px; top:34px; bottom:34px; width:4px; background:var(--violet); border-radius:2px; }
+  .stop { position:relative; display:flex; align-items:center; gap:32px; height:122px; }
+  .stop b { flex:none; width:72px; height:72px; border-radius:50%; background:var(--violet); font-family:'Space Grotesk', sans-serif; font-size:32px;
+            display:flex; align-items:center; justify-content:center; z-index:1; }
+  .stop .t { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:56px; direction:ltr; unicode-bidi:isolate; }
+  .stop .d { font-size:40px; color:rgba(255,255,255,.72); }
+  .stop.last b { background:var(--volt); color:var(--carbon); box-shadow:0 0 24px rgba(198,244,50,.5); }
+
+  .grid { margin-top:46px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .cell { padding:26px 28px; border-radius:24px; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.24); }
+  .cell .ic { font-size:48px; }
+  .cell b { display:block; margin-top:8px; font-size:42px; font-weight:700; line-height:1.3; }
+  .cell.wide { grid-column:1 / span 2; background:rgba(124,58,237,.2); border-color:rgba(124,58,237,.7); }
+
+  .photo { width:330px; height:430px; border-radius:30px; border:3px solid rgba(196,181,253,.55); flex:none;
+           background:url('../../../../img/Abdelrahman.jpeg') no-repeat; background-size:470px 705px; background-position:-70px -110px; }
+  .inst { display:flex; gap:40px; align-items:center; margin-top:40px; }
+  .inst .nm { font-size:66px; font-weight:700; line-height:1.2; }
+  .inst .rl { margin-top:16px; font-size:38px; font-weight:600; line-height:1.45; color:rgba(255,255,255,.85); }
+  .stats { margin-top:44px; display:flex; gap:20px; }
+  .stat { flex:1; padding:22px 14px 24px; border-radius:24px; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.24); text-align:center; }
+  .stat b { display:block; font-family:'Space Grotesk', sans-serif; font-size:70px; line-height:1.05; color:var(--white); direction:ltr; }
+  .stat:first-child b { color:var(--volt); }
+  .stat > span { display:block; margin-top:8px; font-size:34px; font-weight:600; white-space:nowrap; }
+
+  .date { margin-top:30px; font-size:120px; font-weight:700; line-height:1.1; color:var(--volt); }
+  .facts { margin-top:40px; display:flex; flex-direction:column; gap:14px; font-size:44px; line-height:1.45; }
+  .cta { margin-top:50px; display:inline-flex; align-self:flex-start; font-size:46px; font-weight:700; padding:18px 40px 22px; border-radius:999px;
+         background:var(--violet); color:#fff; }
+  .small { margin-top:30px; font-size:40px; color:var(--lilac); }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<!-- 1 cover -->
+<section class="slide" data-i="0">
+  <div class="top"><span>الراوند الأول 🚀</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <div class="kicker">لايف · أونلاين · بالعربي</div>
+    <h1>دبلومة<br>تحليل البيانات</h1>
+    <div class="sub">من الصفر… <span class="v">لحد سوق الشغل.</span><br>كل اللي محتاجه في سوايب واحد.</div>
+    <div class="chips"><span class="chip">40 سيشن لايف</span><span class="chip">مشاريع عملية</span><span class="chip">تبدأ 11 يناير</span></div>
+  </div>
+  <div class="foot"><div class="brand">فهمنـا تك</div><div class="swipe">اسحب ←</div></div>
+</section>
+
+<!-- 2 who -->
+<section class="slide" data-i="1">
+  <div class="top"><span>1 · لمين؟</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h2>معمولة لكل <span class="v">المستويات</span></h2>
+    <div class="rows">
+      <div class="row"><div class="ic">🌱</div><div><b>مبتدئ تمامًا</b><span>ومعندكش خبرة داتا ولا برمجة</span></div></div>
+      <div class="row"><div class="ic">📊</div><div><b>بتشتغل على <span class="en">Excel</span> كل يوم</b><span>وعايز توصل لـ <span class="en">SQL</span> و <span class="en">Power BI</span></span></div></div>
+      <div class="row"><div class="ic">🎓</div><div><b>خريج أو بتغيّر مجالك</b><span>ومحتاج مشاريع تعرضها في البورتفوليو</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">فهمنـا تك</div><div class="swipe">اسحب ←</div></div>
+</section>
+
+<!-- 3 path -->
+<section class="slide" data-i="2">
+  <div class="top"><span>2 · هتتعلم إيه؟</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h2>مسار واحد، بالترتيب</h2>
+    <div class="path">
+      <div class="stop"><b>1</b><span class="t">Excel</span><span class="d">تحليل وداشبورد</span></div>
+      <div class="stop"><b>2</b><span class="t">Power Query</span><span class="d">أوتوميشن للتقارير</span></div>
+      <div class="stop"><b>3</b><span class="t">SQL</span><span class="d">قواعد البيانات</span></div>
+      <div class="stop"><b>4</b><span class="t">Python</span><span class="d">تنضيف وتحليل الداتا</span></div>
+      <div class="stop"><b>5</b><span class="t">Power BI</span><span class="d">داشبورد تفاعلي ونشره</span></div>
+      <div class="stop"><b>6</b><span class="t">Storytelling</span><span class="d">وتصميم بـ <span class="en">Figma</span></span></div>
+      <div class="stop last"><b>7</b><span class="t">AI</span><span class="d">تحليل أسرع ومراجعة لشغلك</span></div>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">فهمنـا تك</div><div class="swipe">اسحب ←</div></div>
+</section>
+
+<!-- 4 projects -->
+<section class="slide" data-i="3">
+  <div class="top"><span>3 · هتطبّق على إيه؟</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h2>مشاريع من<br>مجالات شغل حقيقية</h2>
+    <div class="grid">
+      <div class="cell"><div class="ic">🛒</div><b>المبيعات والتجارة الإلكترونية</b></div>
+      <div class="cell"><div class="ic">🚚</div><b>سلاسل الإمداد</b></div>
+      <div class="cell"><div class="ic">📣</div><b>الماركتنج</b></div>
+      <div class="cell"><div class="ic">👥</div><b>الموارد البشرية</b></div>
+      <div class="cell wide"><div class="ic">🎓</div><b>وفي الآخر: <span class="v">مشروع تخرج</span> بتعرضه</b></div>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">فهمنـا تك</div><div class="swipe">اسحب ←</div></div>
+</section>
+
+<!-- 5 how -->
+<section class="slide" data-i="4">
+  <div class="top"><span>4 · بنتعلم إزاي؟</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h2><span class="v">لايف…</span> مش فيديوهات<br>متسجّلة وخلاص</h2>
+    <div class="rows">
+      <div class="row"><div class="ic">🔴</div><div><b>سيشن لايف مع المدرّب</b><span>بتسأل في نفس اللحظة وتاخد الرد</span></div></div>
+      <div class="row"><div class="ic">🎥</div><div><b>تسجيل كل سيشن</b><span>على البورتال، لو فاتك حاجة</span></div></div>
+      <div class="row"><div class="ic">📝</div><div><b>واجبات ومتابعة</b><span>بعد كل سيشن، على داتا من الشغل</span></div></div>
+      <div class="row"><div class="ic">🏅</div><div><b>شهادة بكود تحقق</b><span>أي حد يقدر يتأكد منها</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">فهمنـا تك</div><div class="swipe">اسحب ←</div></div>
+</section>
+
+<!-- 6 outcome -->
+<section class="slide" data-i="5">
+  <div class="top"><span>5 · هتطلع بإيه؟</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h2>هتخلّص ومعاك<br><span class="v">شغل تقدر توريه</span></h2>
+    <div class="rows">
+      <div class="row"><div class="ic">📁</div><div><b>بورتفوليو بمشاريعك</b><span>مشاريع على مجالات مختلفة + مشروع التخرج</span></div></div>
+      <div class="row"><div class="ic">🧰</div><div><b>نفس أدوات الشغل الفعلي</b><span><span class="en">Excel · SQL · Python · Power BI</span></span></div></div>
+      <div class="row"><div class="ic">🗣️</div><div><b>تعرض نتايج تحليلك</b><span>تقول الـ <span class="en">Insight</span> وتقنع بيه</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">فهمنـا تك</div><div class="swipe">اسحب ←</div></div>
+</section>
+
+<!-- 7 instructor -->
+<section class="slide" data-i="6">
+  <div class="top"><span>6 · مين هيشرحلك؟</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <div class="inst">
+      <div class="photo"></div>
+      <div>
+        <div class="nm">م. عبد الرحمن<br>عاشور</div>
+        <div class="rl"><span class="en">Head of Data Analytics &amp; BI</span><br>في <span class="en">YallaCompare</span><br>ومدرّب تحليل البيانات في <span class="en">DEPI</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>1000+</b><span>متدرّب</span></div>
+      <div class="stat"><b>4</b><span>سنوات في التدريس</span></div>
+      <div class="stat"><b>6</b><span>سنوات خبرة</span></div>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">فهمنـا تك</div><div class="swipe">اسحب ←</div></div>
+</section>
+
+<!-- 8 CTA -->
+<section class="slide" data-i="7">
+  <div class="top"><span>7 · إمتى؟</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <div class="kicker">الراوند الأول بيبدأ</div>
+    <div class="date">الإتنين 11 يناير</div>
+    <div class="facts">
+      <div>📅 الإتنين والجمعة · من 10 الصبح لحد 1 الضهر</div>
+      <div>💻 أونلاين بالكامل، من أي مكان</div>
+    </div>
+    <div class="cta">للحجز والاستفسار: ابعتلنا "دبلومة" 💬</div>
+    <div class="small">🔖 احفظ البوست · وابعته لحد محتاجه</div>
+  </div>
+  <div class="foot"><div class="brand"><span class="mark">f<i></i></span>فهمنـا تك</div><div class="slogan">Learn live. Build for real.</div></div>
+</section>
+
+<script>
+  window.render = i => document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', +s.dataset.i === Math.round(i)));
+  window.__ready = document.fonts.ready.then(() => new Promise(r => { const im = new Image(); im.onload = im.onerror = () => { render(0); r(true); }; im.src = '../../../../img/Abdelrahman.jpeg'; }));
+  window.DUR = 8;
+</script>
+</body>
+</html>

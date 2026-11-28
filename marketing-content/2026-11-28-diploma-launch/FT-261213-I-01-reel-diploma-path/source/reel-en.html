@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diploma launch Reel · one path, ENGLISH (FT-261213)</title>
+<!-- render(t) is a pure function of time. Proof:
+     node marketing-content/tools/render-reel.mjs <this file> <out> --only 0,2.5,5,7,9.5,12,16,19,22 --cover <out>/cover.png
+     ?guides=1 shows the safe zones. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'Space Grotesk', sans-serif; color:var(--white); position:relative; }
+  #glow { position:absolute; width:1600px; height:1600px; left:-260px; top:-100px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .txt { position:absolute; left:60px; right:60px; text-align:center; direction:ltr; opacity:0; will-change:transform,opacity; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); }
+  .cap { top:190px; font-size:68px; letter-spacing:-.5px; font-weight:700; line-height:1.3; }
+  .cap .sub { display:block; font-size:48px; font-weight:600; color:var(--lilac); margin-top:10px; }
+
+  /* tool cards: scattered "videos" → one path */
+  .card { position:absolute; left:0; top:0; width:700px; height:104px; border-radius:26px; direction:ltr;
+          display:flex; align-items:center; gap:26px; padding:0 24px; background:#1c1926; border:2px solid rgba(196,181,253,.28);
+          box-shadow:0 18px 40px rgba(0,0,0,.45); will-change:transform; overflow:hidden; }
+  .card .n { flex:none; width:64px; height:64px; border-radius:50%; background:#3a3548; color:#fff; position:relative;
+             font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:32px; display:flex; align-items:center; justify-content:center; }
+  .card .n .num, .card .n .play { position:absolute; }
+  .card .t { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:50px; direction:ltr; unicode-bidi:isolate; white-space:nowrap; }
+  .card .d { font-size:36px; color:rgba(255,255,255,.72); white-space:nowrap; }
+  .card.now .n { background:var(--volt); color:var(--carbon); box-shadow:0 0 28px rgba(198,244,50,.6); }
+  .card.done .n { background:var(--violet); }
+  #pline, #pfill { position:absolute; width:6px; border-radius:3px; }
+  #pline { background:rgba(196,181,253,.22); } #pfill { background:var(--violet); }
+
+  /* features */
+  .feat { font-size:74px; font-weight:700; line-height:1.3; }
+  .feat .sub { display:block; font-size:48px; font-weight:600; color:var(--lilac); margin-top:6px; }
+  #f1 { top:660px; } #f2 { top:960px; } #f3 { top:1260px; }
+
+  /* instructor */
+  #photo { position:absolute; left:340px; top:470px; width:400px; height:400px; border-radius:50%; border:6px solid var(--violet);
+           background:url('../../../../img/Abdelrahman.jpeg') no-repeat; background-size:560px 840px; background-position:-80px -110px; opacity:0;
+           box-shadow:0 0 80px rgba(124,58,237,.5); }
+  #iname { top:920px; font-size:76px; font-weight:700; }
+  #irole { top:1040px; left:120px; right:120px; font-size:40px; font-weight:600; line-height:1.45; color:rgba(255,255,255,.88); }
+  #istat { top:1210px; font-size:48px; font-weight:700; }
+  #istat .sep { color:var(--lilac); margin:0 18px; }
+
+  /* date */
+  #dk { top:620px; font-size:60px; font-weight:600; color:var(--lilac); }
+  #dd { top:740px; font-size:150px; font-weight:700; line-height:1.15; }
+  #ds { top:1100px; font-size:52px; font-weight:600; line-height:1.5; }
+
+  /* end scene */
+  #mark { top:400px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:250px; line-height:1; direction:ltr; }
+  #mark .mk { display:inline-flex; align-items:baseline; gap:18px; }
+  #mark i { width:64px; height:64px; border-radius:50%; background:var(--volt); display:inline-block; box-shadow:0 0 40px rgba(198,244,50,.5); }
+  #name { top:740px; font-size:120px; letter-spacing:-1px; font-weight:700; line-height:1.2; }
+  #book { top:970px; font-size:62px; font-weight:700; }
+  #book2 { top:1070px; font-size:52px; font-weight:600; color:var(--lilac); }
+  #slogan { top:1240px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:48px; color:var(--lilac); direction:ltr; letter-spacing:.04em; }
+
+  .guide { position:absolute; left:0; right:0; background:rgba(255,0,80,.18); pointer-events:none; display:none; z-index:9; }
+  body.guides .guide { display:block; }
+  /* EN tweaks */
+  #c1 { font-size:60px; white-space:nowrap; left:30px; right:30px; }
+  #irole { font-size:36px; line-height:1.5; }
+  #istat { top:1240px; font-size:44px; }
+  .feat .sub { font-size:46px; }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<div id="c1" class="txt cap">Learning data from 10 places? 😵<span class="sub">A video here… a course there…</span></div>
+<div id="c2" class="txt cap">And in the end…<span class="sub">none of it connects 🤯</span></div>
+<div id="c3" class="txt cap">Make it <span class="v">one path.</span></div>
+<div id="c4" class="txt cap">Data Analytics Diploma<span class="sub">From Excel to AI… in order</span></div>
+<div id="c6" class="txt cap">Your instructor:</div>
+
+<div id="pline"></div><div id="pfill"></div>
+<div id="cards"></div>
+
+<div id="f1" class="txt feat">🔴 <span class="v">40</span> live sessions<span class="sub">Online, taught in Arabic</span></div>
+<div id="f2" class="txt feat">📁 Hands-on projects<span class="sub">Sales · Supply chain · Marketing · HR</span></div>
+<div id="f3" class="txt feat">🧭 For every level<span class="sub">From zero… to the job market</span></div>
+
+<div id="photo"></div>
+<div id="iname" class="txt">AbdelRahman Ashour</div>
+<div id="irole" class="txt">Head of Data Analytics &amp; BI, YallaCompare<br>Data Analytics Instructor, DEPI</div>
+<div id="istat" class="txt"><span class="v">1,000+</span> trainees<span class="sep">·</span>6 years of experience</div>
+
+<div id="dk" class="txt">Round 1 starts</div>
+<div id="dd" class="txt v">11 January<br>2027</div>
+<div id="ds" class="txt">Mondays &amp; Fridays · fully online</div>
+
+<div id="mark" class="txt"><span class="mk">f<i></i></span></div>
+<div id="name" class="txt">FahemnaTech</div>
+<div id="book" class="txt">To book or ask 💬</div>
+<div id="book2" class="txt">Message us the word “Diploma”</div>
+<div id="slogan" class="txt">Learn live. Build for real.</div>
+
+<div class="guide" style="top:0;height:150px"></div>
+<div class="guide" style="bottom:0;height:380px"></div>
+<div class="guide" style="top:960px;bottom:380px;left:auto;width:120px"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, s, d) => clamp((t - s) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (t, s, e, fi = .3, fo = .3) => Math.min(fi ? eo(prog(t, s, fi)) : (t >= s ? 1 : 0), 1 - prog(t, e - fo, fo));
+const set = (id, o, ty = 0, sc = 1) => { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${ty}px) scale(${sc})`; };
+const lerp = (a, b, p) => a + (b - a) * p;
+
+const DUR = 24, LOOP = 23.5;
+const SNAP = 4.8, LIGHT = 5.6, STEP = .55, EXIT = 9.95;
+const TOOLS = [
+  { t: 'Excel', d: 'analysis & dashboards', x: 330, y: 600, r: -8 },
+  { t: 'Power Query', d: 'automation', x: 660, y: 730, r: 6 },
+  { t: 'SQL', d: 'databases', x: 420, y: 880, r: 10 },
+  { t: 'Python', d: 'clean & analyse', x: 640, y: 1020, r: -5 },
+  { t: 'Power BI', d: 'dashboards', x: 360, y: 1160, r: 7 },
+  { t: 'Storytelling', d: 'make the case', x: 620, y: 1300, r: -9 },
+  { t: 'AI', d: 'faster, reviewed work', x: 420, y: 1440, r: 4 },
+];
+const PX = 540, PY0 = 560, PDY = 134, CW = 700, CH = 104;
+const cards = TOOLS.map((k, i) => {
+  const el = document.createElement('div'); el.className = 'card';
+  el.innerHTML = `<div class="n"><span class="play">▶</span><span class="num">${i + 1}</span></div><span class="t">${k.t}</span><span class="d">${k.d}</span>`;
+  $('cards').appendChild(el); return { ...k, el, play: el.querySelector('.play'), num: el.querySelector('.num'), d: el.querySelector('.d') };
+});
+// number circle centre in path state (RTL: circle sits at the right edge of the card)
+const CIRCLE_X = PX - CW / 2 + 24 + 32;
+
+function render(t) {
+  $('glow').style.transform = `translate(${Math.sin(t * .35) * 60}px, ${Math.cos(t * .3) * 40}px)`;
+  const looping = t >= LOOP, ts = looping ? 0 : t;
+  const L = eio(prog(t, LOOP + .25, DUR - LOOP - .25)), Lout = eio(prog(t, LOOP, .25));
+
+  // ---- cards
+  const lit = ts < LIGHT ? 0 : Math.min(7, Math.floor((ts - LIGHT) / STEP) + 1);
+  const exitP = eio(prog(ts, EXIT, .4));
+  const shake = 7 * prog(ts, 2.5, .4) * (1 - prog(ts, SNAP - .3, .3));
+  cards.forEach((c, i) => {
+    const p = eio(prog(ts, SNAP + i * .05, .6));
+    const dx = Math.sin(ts * .9 + i * 1.7) * 16 + Math.sin(ts * 31 + i * 2) * shake;
+    const dy = Math.cos(ts * .7 + i * 1.3) * 12 + Math.cos(ts * 27 + i) * shake * .6;
+    const rr = c.r + Math.sin(ts * 1.1 + i) * 2;
+    const cx = lerp(c.x + dx, PX, p), cy = lerp(c.y + dy, PY0 + i * PDY, p) - 40 * exitP, rot = lerp(rr, 0, p), sc = lerp(1.08, 1, p);
+    if (!c.w0) c.w0 = 24 + 64 + 26 + c.el.querySelector('.t').offsetWidth + 34;
+    const w = lerp(c.w0, CW, eio(prog(ts, SNAP + .15 + i * .05, .5))); c.el.style.width = w + 'px';
+    c.el.style.transform = `translate(${cx - w / 2}px, ${cy - CH / 2}px) rotate(${rot}deg) scale(${sc})`;
+    c.el.style.opacity = looping ? L : 1 - exitP;
+    c.play.style.opacity = 1 - prog(ts, SNAP + .2, .25); c.num.style.opacity = prog(ts, SNAP + .3, .25);
+    c.d.style.opacity = prog(ts, SNAP + .45 + i * .05, .35);
+    c.el.classList.toggle('now', lit > 0 && i === lit - 1);
+    c.el.classList.toggle('done', lit > 0 && i < lit - 1);
+  });
+  // path line behind the circles
+  const lineO = prog(ts, SNAP + .4, .3) * (1 - exitP);
+  const pl = $('pline'), pf = $('pfill');
+  pl.style.left = pf.style.left = (CIRCLE_X - 3) + 'px';
+  pl.style.top = pf.style.top = (PY0 - 40 * exitP) + 'px';
+  pl.style.height = (6 * PDY) + 'px'; pl.style.opacity = looping ? 0 : lineO;
+  const fillTo = lit <= 1 ? 0 : (lit - 1 + clamp((ts - LIGHT - (lit - 1) * STEP) / STEP) * 0) * PDY;
+  pf.style.height = Math.min(6 * PDY, fillTo) + 'px'; pf.style.opacity = looping ? 0 : lineO;
+
+  // ---- captions
+  set('c1', looping ? L : win(t, 0, 2.5, 0, .25));
+  const capIn = (id, s, e) => set(id, looping ? 0 : win(t, s, e, .3, .25), (1 - eo(prog(t, s, .35))) * 30);
+  capIn('c2', 2.4, 4.7);
+  set('c3', looping ? 0 : win(t, SNAP, 5.6, .2, .2), 0, .85 + .15 * back(prog(t, SNAP, .4)));
+  capIn('c4', 5.7, 14.6); capIn('c6', 14.8, 18.0);
+
+  // ---- features
+  [['f1', 10.3], ['f2', 11.5], ['f3', 12.7]].forEach(([id, s]) => set(id, looping ? 0 : win(t, s, 14.6, .35, .3), (1 - eo(prog(t, s, .4))) * 40));
+
+  // ---- instructor
+  const po = looping ? 0 : win(t, 14.75, 18.0, .35, .3);
+  $('photo').style.opacity = po; $('photo').style.transform = `scale(${.8 + .2 * back(prog(t, 14.75, .45))})`;
+  set('iname', looping ? 0 : win(t, 15.0, 18.0, .35, .3), (1 - eo(prog(t, 15.0, .4))) * 30);
+  set('irole', looping ? 0 : win(t, 15.25, 18.0, .35, .3), (1 - eo(prog(t, 15.25, .4))) * 30);
+  set('istat', looping ? 0 : win(t, 15.6, 18.0, .35, .3), (1 - eo(prog(t, 15.6, .4))) * 30);
+
+  // ---- date
+  set('dk', looping ? 0 : win(t, 18.2, 20.0, .3, .3), (1 - eo(prog(t, 18.2, .4))) * 30);
+  set('dd', looping ? 0 : win(t, 18.4, 20.0, .3, .3), 0, .8 + .2 * back(prog(t, 18.4, .45)));
+  set('ds', looping ? 0 : win(t, 18.9, 20.0, .3, .3), (1 - eo(prog(t, 18.9, .4))) * 30);
+
+  // ---- end scene
+  const endO = s => looping ? 1 - Lout : win(t, s, DUR + 1, .4);
+  set('mark', endO(20.1), 0, .7 + .3 * back(prog(t, 20.1, .5)));
+  set('name', endO(20.3), (1 - eo(prog(t, 20.3, .45))) * 36);
+  set('book', endO(20.6), (1 - eo(prog(t, 20.6, .45))) * 30, .9 + .1 * back(prog(t, 20.6, .45)));
+  set('book2', endO(20.9), (1 - eo(prog(t, 20.9, .4))) * 24);
+  set('slogan', endO(21.4));
+}
+// cover: the full path with the title, title moved inside the 4:5 grid crop (y 285–1635)
+function cover() { render(9.6); const c = $('c4'); c.style.top = '300px'; }
+
+if (new URLSearchParams(location.search).has('guides')) document.body.classList.add('guides');
+window.__ready = document.fonts.ready.then(() => new Promise(r => { const im = new Image(); im.onload = im.onerror = () => { render(0); r(true); }; im.src = '../../../../img/Abdelrahman.jpeg'; }));
+window.render = render; window.cover = cover; window.DUR = DUR;
+</script>
+</body>
+</html>
