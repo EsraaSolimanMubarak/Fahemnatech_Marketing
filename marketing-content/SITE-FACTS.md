@@ -95,3 +95,51 @@ name "البشمهندس عبد الرحمن"; one of them mentions freelancing.
 - [CONFIRM: Arabic brand name] The owner confirmed **فهمنـا تك**, but the site's page title says
   "فاهمنا تك". The site title may need fixing.
 - [CONFIRM: discount end date] "EGP 9,000 −17%": is there a deadline for the EGP 7,500 price?
+
+---
+
+## Update: CRS-001 page re-read on 2026-11-28 (still test data until the owner confirms)
+
+The course page changed a lot since 26 Nov. What it says now:
+
+| Field | Value on the site (28 Nov) |
+|---|---|
+| Name | **Analytics Engineer Diploma** (was "Data Analytics Diploma"), code `CRS-001` |
+| Format / level | Live online batch, fully online, taught in Arabic · Beginner |
+| Length | **40 live sessions** · 3 hours each · two a week |
+| Schedule | Monday, Friday · 10:00–13:00 Cairo |
+| Start / seats | 11 Jan 2027 · **19 seats left** |
+| Price | EGP 7,500 (against EGP 9,000, "17% off") |
+| Deposit | **EGP 2,000** online after booking (was EGP 3,750); the rest before the middle of the course. Booking itself is free |
+| Instructor | **AbdelRahman Ashour** only ("More about this instructor is coming soon") |
+| Projects | "Five hands-on projects along the way" + a Graduation Project you present |
+| Requirements | Basic computer skills, no data or programming experience; a **Windows** laptop (Power BI Desktop); Excel 2021 / Microsoft 365 recommended |
+| Who it's for | Beginners, Excel users who want SQL and Power BI, recent graduates who want projects to show |
+
+**Curriculum (9 modules):** 01 Excel for Data Analysis (6) · 02 Excel Automation (4) · 03 Database Design and SQL (8) ·
+04 Python and Automation for Reporting (7) · 05 Power BI (6) · 06 Power BI Service (2) · 07 Dashboard Design using Figma (2) ·
+08 Data Storytelling and Data Viz Best Practices (3) · 09 AI Analytics (2). Total = 40.
+
+**Tools:** Excel, Power Query, SQL, Python, Power BI, Figma.
+
+**FAQ (as on the page):** book = name + phone, team calls back, nothing to pay; deposit EGP 2,000 opens the course in the portal;
+live, in Arabic, by working professionals; recordings and assignments in the student portal; refund up to 48 h before the first
+session, pro-rated at our discretion after the start; certificate needs ~75% attendance, 70% of assignments, the final project
+and full payment, verifiable by code.
+
+**Open:** is this version real? Diploma name in Arabic? Is Esraa Mubarak teaching it? Names of the 5 projects? Price deadline?
+
+## Instructor: AbdelRahman Ashour (from his LinkedIn profile PDF, given by the manager on 2026-11-28)
+
+Usable professional facts (phone and email in the PDF are personal: not stored, not used):
+- Head of Data Analytics & BI, YallaCompare (May 2026 – now); General Manager, FahemnaTech (Jan 2025 – now)
+- Data Analytics Instructor: Digital Egypt Pioneers Initiative (DEPI, May 2025 – now), YAT Learning Centers (Jun 2025 – now)
+- Before: Data Science Consultant, Groupe SEB (Tefal) (Oct 2024 – May 2026); Mid-Senior Data Analyst, DigiTell, Dubai (2023–24);
+  Data Scientist on Upwork (2023–24) and at Najeh for universities (2022–23); WorldQuant University (2020, 5 months); CIB (2-month internship, 2023)
+- Says: 4+ years hands-on; mentored 100+ analysts; led 500+ students through 10+ data analytics / BI diplomas
+- Domains: retail, e-commerce, supply chain, financial services, marketing, HR
+- Stack: Python, advanced SQL, SAP B1 / HANA, Power BI, Tableau, Looker Studio, Qlik Sense, Power Automate, scikit-learn, TensorFlow
+- BSc Computer Science, Beni-Suef University
+- Conflict: the home page says "6+ years"; the profile says "4+". [CONFIRM which]
+- The manager says (28 Nov) the diploma runs in rounds, covers all data-analysis tools, several business domains with real
+  projects, every level, and job-market prep. Project names and prep items are not defined yet.
