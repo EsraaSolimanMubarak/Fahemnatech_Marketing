@@ -7,6 +7,14 @@ If the Posts option is missing, check that the channel has *advanced features* t
 **Rhythm:** 3 posts a week, **Mon / Thu / Sat at 18:00 Cairo time**. They don't clash with the Reels/Shorts at 20:30.
 **Mix (12 posts):** 4 tips · 3 quizzes · 2 polls · 2 news · 1 offer (≤ 1 in 4).
 **Codes:** `FT-<date>-Y-1N`. NN starts at 11 so these don't clash with the Shorts codes (`-Y-01`).
+**Images vs native polls/quizzes:** YouTube polls and quizzes can't carry a separate image. So:
+- **YouTube:** posts 1 and 10 are **native polls**, and posts 4, 8 and 11 are **native quizzes**, all *without* the image.
+  Posts 2, 3, 5, 6, 7, 9 and 12 are image posts (`post-NN.png`). `[CHECK in Studio]`
+- **Facebook / Instagram:** every post uses its image (`post-NN.png`). On the poll and quiz images people answer in the comments.
+  The quiz explanation goes in a pinned comment the next day.
+- An invisible right-to-left mark (U+200F) starts each line that begins with an English word, so YouTube shows it right to left.
+  Keep it when you copy and paste.
+
 **Links:** none in the posts. The site is pre-launch. The CTA is a comment, because YouTube has no DMs.
 
 **Engagement rule:** reply to every comment in the first hour. Pin the best answer on the quizzes.
@@ -32,7 +40,7 @@ If the Posts option is missing, check that the channel has *advanced features* t
 
 ```
 أهلًا بيكم في قناة فهمنـا تك 👋
-هنا هننزل Shorts وفيديوهات وأسئلة عن تحليل البيانات… من الصفر لحد الشغل الحقيقي.
+هنا هننزل Shorts وفيديوهات وأسئلة عن تحليل البيانات… من الصفر لحد مشاريع حقيقية.
 
 عشان نعرف نعمل محتوى مناسب ليك: إنت فين دلوقتي؟
 ```
@@ -52,9 +60,9 @@ Poll options:
 ```
 📰 جديد Excel في تحديث نوفمبر 2026:
 
-● رسائل أخطاء المعادلات بقت بتشرح المشكلة بالتفصيل، ومتاحة دلوقتي لكل مستخدمي Excel على Windows.
-● دوال جديدة زي IMPORTCSV و IMPORTTEXT بتجيب البيانات من ملف بمعادلة واحدة وتتحدث تلقائي. لسه في نسخة الـ Insiders بس.
-● Copilot بقى يقدر يجمّع بيانات الـ PivotTable بالتاريخ أو بالفئات. ولسه بيوصل للـ Insiders.
+● رسائل أخطاء المعادلات بقت بتشرح المشكلة بالتفصيل، وبدأت توصل لمستخدمي Excel على Windows.
+● دوال جديدة زي IMPORTCSV و IMPORTTEXT بتجيب البيانات من ملف بمعادلة واحدة وتقدر تعملها Refresh. لسه في نسخة الـ Insiders بس.
+● ‏Copilot بقى يقدر يجمّع بيانات الـ PivotTable بالتاريخ أو بالفئات. ولسه بيوصل للـ Insiders.
 
 إيه أكتر ميزة هتفرق معاك في الشغل؟ 👇
 ```
@@ -90,7 +98,7 @@ Source: [What's New in Excel (November 2026)](https://techcommunity.microsoft.co
 Quiz options: VLOOKUP · **XLOOKUP ✅** · SUMIF · COUNTIF
 Explanation (the quiz's explanation field):
 ```
-XLOOKUP بتاخد عمود البحث وعمود النتيجة كل واحد لوحده، فمش فارق مين قبل مين. VLOOKUP بتدوّر في أول عمود وترجّع من عمود بعده بس. (XLOOKUP موجودة في Excel 2021 و Microsoft 365)
+‏XLOOKUP بتاخد عمود البحث وعمود النتيجة كل واحد لوحده، فمش فارق مين قبل مين. VLOOKUP بتدوّر في أول عمود وترجّع من عمود بعده بس. (XLOOKUP موجودة في Excel 2021 و Microsoft 365)
 ```
 
 ---
@@ -101,9 +109,9 @@ XLOOKUP بتاخد عمود البحث وعمود النتيجة كل واحد �
 ```
 📰 أهم حاجات في تحديث Power BI لشهر نوفمبر 2026:
 
-● Visual جديد للـ Gantt (Preview) بيعرض المهام ومدتها ونسبة الإنجاز على خط زمني
+● ‏Visual جديد للـ Gantt (Preview) بيعرض المهام ومدتها ونسبة الإنجاز على خط زمني
 ● الحفظ والفتح والمشاركة من OneDrive و SharePoint جوه Power BI Desktop بقى متاح رسميًا للكل
-● Copilot المستقل في Power BI (على الويب و Teams والموبايل) هيتوقف لحد يناير 2027، لكن Copilot جوه التقارير مكمل
+● ‏Copilot المستقل في Power BI (على الويب و Teams والموبايل) هيتوقف بحلول يناير 2027، لكن Copilot جوه التقارير مكمل
 
 بتستخدم Power BI في شغلك ولا لسه؟ 👇
 ```
@@ -136,7 +144,7 @@ Same facts as the approved launch pieces. `[CONFIRM]` items are as listed in `..
 🚀 دبلومة تحليل البيانات من فهمنـا تك: الراوند الأول يبدأ 11 يناير
 
 مسار واحد بالترتيب من الصفر:
-Excel ثم Power Query ثم SQL ثم Python ثم Power BI ثم Storytelling ثم AI
+‏Excel ثم Power Query ثم SQL ثم Python ثم Power BI ثم Storytelling ثم AI
 
 ● لايف أونلاين، وبالعربي
 ● مشاريع على بيانات من مجالات بيزنس حقيقية
@@ -166,7 +174,7 @@ Explanation:
 ## 9 · Sat 19 Dec · Tip · `FT-261219-Y-11`
 
 ```
-🗄️ SQL مش بتتنفذ بالترتيب اللي بتكتبه!
+🗄️ ‏SQL مش بتتنفذ بالترتيب اللي بتكتبه!
 
 إنت بتكتب SELECT الأول، بس الترتيب الحقيقي:
 1. FROM
@@ -176,7 +184,7 @@ Explanation:
 5. SELECT
 6. ORDER BY
 
-وعشان كده مش هينفع تستخدم اسم مستعار (alias) من الـ SELECT جوه الـ WHERE.
+وعشان كده في أغلب قواعد البيانات مش هينفع تستخدم اسم مستعار (alias) من الـ SELECT جوه الـ WHERE.
 
 احفظ البوست ده 🔖
 ```
@@ -196,7 +204,7 @@ Poll options:
 4. الوقت
 5. حاجة تانية (قول في الكومنت)
 
-Use the results as hooks for January's content.
+The image shows options 1–4. On Facebook and Instagram, «قول في الكومنتات» covers option 5. Use the results as hooks for January's content.
 
 ---
 
@@ -209,7 +217,7 @@ Use the results as hooks for January's content.
 Quiz options: Copy & Paste · **Power Query ✅** · Conditional Formatting · Freeze Panes
 Explanation:
 ```
-Power Query بيسجّل كل خطوة تنضيف بتعملها. الشهر الجاي تحط الملف الجديد في نفس المكان وتدوس Refresh، والخطوات كلها تتعاد لوحدها.
+‏Power Query بيسجّل كل خطوة تنضيف بتعملها. الشهر الجاي تحط الملف الجديد في نفس المكان وبنفس الاسم وتدوس Refresh، والخطوات كلها تتعاد لوحدها.
 ```
 
 ---
@@ -222,11 +230,11 @@ Power Query بيسجّل كل خطوة تنضيف بتعملها. الشهر ا�
 df.isna().sum()
 
 بيقولك كام قيمة ناقصة في كل عمود، عشان تعرف تنضّف إيه قبل ما تحلّل.
-(df هنا هو الجدول اللي قريته بـ pandas)
+‏(df هنا هو الجدول اللي قريته بـ pandas)
 
 وإنت، إيه أول حاجة بتعملها لما تستلم داتا؟ 👇
 ```
-*Image:* a code card in Space Grotesk, with a small sample output (three columns and their counts).
+*Image:* a code card in Consolas (monospace), with a small sample output (three columns and their counts).
 
 ---
 
@@ -240,3 +248,15 @@ df.isna().sum()
 - Brand: «فهمنـا تك» is spelled correctly. The copy is Egyptian Arabic. There are no links. The CTA is a comment (YouTube has no DMs).
 - Not checked: whether the channel's Posts tab and quiz type are enabled. How the text looks in the YouTube app (RTL with English terms).
   Preview each post on a phone before posting.
+
+## Images
+
+`post-01…12.png` (1080×1080; post 07 reuses the approved carousel slide 1). Source: `source/images.html`
+(`render-reel.mjs images.html <tmp> --only 0,…,10 --size 1080x1080`). Overview: `preview-sheet.png`.
+
+## QA log
+
+| Round | Verdict | Main fixes |
+|---|---|---|
+| 1 | Changes needed (4 MUST) | RLM marks on lines that start with English; native polls/quizzes have no image on YouTube; «بحلول يناير 2027»; softer Excel rollout claims |
+| 2 | **APPROVED** (8–9/10) | Left as is: emoji icons, tatweel rendering, spacing on #1 |

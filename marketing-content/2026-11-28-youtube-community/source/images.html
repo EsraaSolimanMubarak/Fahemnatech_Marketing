@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>YouTube community batch 1, post images (1080x1080)</title>
+<!-- Render: node marketing-content/tools/render-reel.mjs images.html <tmp> --only 0,1,2,3,4,5,6,7,8,9,10 --size 1080x1080 -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1080px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  .glow { position:absolute; width:1300px; height:1300px; left:-110px; top:-560px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .slide { position:absolute; inset:0; padding:70px 80px 60px; display:none; flex-direction:column; direction:rtl; }
+  .slide.on { display:flex; }
+  .main { flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); }
+
+  .top { display:flex; justify-content:space-between; align-items:center; }
+  .tag { font-size:32px; font-weight:700; padding:6px 26px 10px; border-radius:999px; background:rgba(124,58,237,.3); border:2px solid rgba(124,58,237,.9); }
+  .mark { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:52px; line-height:1; direction:ltr; display:flex; align-items:baseline; gap:6px; }
+  .mark i { width:14px; height:14px; border-radius:50%; background:var(--volt); display:inline-block; }
+  .foot { display:flex; align-items:center; justify-content:space-between; font-size:30px; font-weight:700; }
+  .slogan { font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:26px; color:var(--lilac); direction:ltr; }
+
+  h2 { font-size:72px; font-weight:700; line-height:1.22; }
+  h3 { font-size:56px; font-weight:700; line-height:1.3; }
+  .sub { margin-top:18px; font-size:38px; line-height:1.5; color:rgba(255,255,255,.82); }
+  .note { margin-top:22px; font-size:28px; color:var(--lilac); }
+
+  .rows { margin-top:38px; display:flex; flex-direction:column; gap:18px; }
+  .row { display:flex; gap:24px; align-items:center; padding:20px 26px; border-radius:22px; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.24); font-size:36px; font-weight:600; line-height:1.4; }
+  .row .ic { flex:none; width:70px; height:70px; border-radius:18px; background:rgba(124,58,237,.3); display:flex; align-items:center; justify-content:center; font-size:38px; }
+  .row .o { flex:none; width:44px; height:44px; border-radius:50%; border:3px solid var(--lilac); }
+  .row .k { flex:none; width:62px; height:62px; border-radius:16px; background:rgba(124,58,237,.35); display:flex; align-items:center; justify-content:center;
+            font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:32px; }
+  .row small { display:block; font-size:28px; font-weight:400; color:rgba(255,255,255,.7); }
+
+  .keys { margin:34px 0 6px; display:flex; gap:22px; align-items:center; direction:ltr; justify-content:center; }
+  .key { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:84px; padding:14px 46px 22px; border-radius:26px;
+         background:#1d1d1f; border:3px solid rgba(196,181,253,.5); box-shadow:0 10px 0 rgba(124,58,237,.55); }
+  .key.hot { color:var(--carbon); background:var(--volt); border-color:var(--volt); box-shadow:0 10px 0 rgba(198,244,50,.35); }
+  .plus { font-family:'Space Grotesk', sans-serif; font-size:70px; color:var(--lilac); }
+
+  .code { margin-top:34px; direction:ltr; text-align:left; font-family:Consolas, 'Courier New', monospace; border-radius:26px; overflow:hidden;
+          border:2px solid rgba(196,181,253,.3); background:#18181b; }
+  .code .ln { padding:30px 36px; font-size:62px; font-weight:700; }
+  .code .out { padding:22px 36px 26px; font-size:34px; line-height:1.55; background:rgba(255,255,255,.04); border-top:2px solid rgba(196,181,253,.18); color:rgba(255,255,255,.85); white-space:pre; }
+
+  .steps { margin-top:30px; display:flex; flex-direction:column; gap:12px; }
+  .step { display:flex; align-items:center; gap:24px; height:78px; padding:0 24px; border-radius:18px; background:rgba(255,255,255,.05); }
+  .step b { flex:none; width:56px; height:56px; border-radius:50%; background:var(--violet); display:flex; align-items:center; justify-content:center;
+            font-family:'Space Grotesk', sans-serif; font-size:28px; }
+  .step .t { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:46px; direction:ltr; }
+  .step .d { font-size:30px; color:rgba(255,255,255,.65); }
+  .step.hot { background:rgba(198,244,50,.1); border:2px solid var(--volt); }
+  .step.hot b { background:var(--volt); color:var(--carbon); }
+  .step.hot .t { color:var(--volt); }
+
+  .charts { margin-top:34px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .ch { display:flex; align-items:center; gap:20px; padding:18px 22px; border-radius:22px; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.24); }
+  .ch svg { flex:none; }
+  .ch b { font-family:'Space Grotesk', sans-serif; font-size:36px; direction:ltr; }
+  .ch .k { font-family:'Space Grotesk', sans-serif; font-size:28px; color:var(--lilac); display:block; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<!-- 0 · post 1 · poll -->
+<section class="slide" data-i="0">
+  <div class="top"><span class="tag">📊 تصويت</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h2>إنت فين في<br>رحلة <span class="v">الداتا</span>؟</h2>
+    <div class="rows">
+      <div class="row"><span class="o"></span>لسه مبتدئ خالص</div>
+      <div class="row"><span class="o"></span>بعرف <span class="en">Excel</span> كويس</div>
+      <div class="row"><span class="o"></span>بدأت <span class="en">SQL</span> أو <span class="en">Python</span></div>
+      <div class="row"><span class="o"></span>شغال في المجال فعلًا</div>
+    </div>
+  </div>
+  <div class="foot"><span>فهمنـا تك</span><span class="slogan">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 1 · post 2 · Excel news -->
+<section class="slide" data-i="1">
+  <div class="top"><span class="tag">📰 جديد</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h2>جديد <span class="en">Excel</span><br><span class="v">نوفمبر 2026</span></h2>
+    <div class="rows">
+      <div class="row"><div class="ic">⚠️</div><div>رسايل أخطاء بتشرح المشكلة<small>بدأت توصل لمستخدمي Windows</small></div></div>
+      <div class="row"><div class="ic">📥</div><div><span class="en">IMPORTCSV</span> · <span class="en">IMPORTTEXT</span><small>داتا من ملف بمعادلة واحدة · Insiders</small></div></div>
+      <div class="row"><div class="ic">🗂️</div><div>تجميع الـ <span class="en">PivotTable</span> بـ <span class="en">Copilot</span><small>بيوصل للـ Insiders تدريجيًا</small></div></div>
+    </div>
+    <div class="note">المصدر: مدونة Microsoft Excel</div>
+  </div>
+  <div class="foot"><span>فهمنـا تك</span><span class="slogan">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 2 · post 3 · Ctrl+T -->
+<section class="slide" data-i="2">
+  <div class="top"><span class="tag">💡 معلومة</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h3>أسرع حركة هتغيّر<br>شغلك على <span class="en">Excel</span></h3>
+    <div class="keys"><span class="key">Ctrl</span><span class="plus">+</span><span class="key hot">T</span></div>
+    <div class="rows">
+      <div class="row"><div class="ic">⬇️</div>المعادلة بتنزل لوحدها لآخر صف</div>
+      <div class="row"><div class="ic">🔽</div>الفلتر والترتيب جاهزين في العناوين</div>
+      <div class="row"><div class="ic">➕</div>الصفوف الجديدة بتدخل الجدول تلقائي</div>
+    </div>
+  </div>
+  <div class="foot"><span>فهمنـا تك</span><span class="slogan">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 3 · post 4 · XLOOKUP quiz -->
+<section class="slide" data-i="3">
+  <div class="top"><span class="tag">🧠 سؤال</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h3>عايز ترجّع اسم المنتج من الكود…<br>بس عمود الاسم جاي <span class="v">قبل</span> عمود الكود.</h3>
+    <div class="sub">أنهي دالة تعملها من غير ما تغيّر ترتيب الأعمدة؟</div>
+    <div class="charts">
+      <div class="ch"><span class="k">A</span><b>VLOOKUP</b></div>
+      <div class="ch"><span class="k">B</span><b>XLOOKUP</b></div>
+      <div class="ch"><span class="k">C</span><b>SUMIF</b></div>
+      <div class="ch"><span class="k">D</span><b>COUNTIF</b></div>
+    </div>
+  </div>
+  <div class="foot"><span>جاوب في الكومنتات 👇</span><span class="slogan">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 4 · post 5 · Power BI news -->
+<section class="slide" data-i="4">
+  <div class="top"><span class="tag">📰 جديد</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h2>جديد <span class="en">Power BI</span><br><span class="v">نوفمبر 2026</span></h2>
+    <div class="rows">
+      <div class="row"><div class="ic">📅</div><div><span class="en">Gantt visual</span> جديد<small>مهام ومدة وإنجاز على خط زمني · Preview</small></div></div>
+      <div class="row"><div class="ic">☁️</div><div><span class="en">OneDrive</span> و <span class="en">SharePoint</span> جوه <span class="en">Desktop</span><small>فتح وحفظ ومشاركة · متاح رسميًا</small></div></div>
+      <div class="row"><div class="ic">🤖</div><div><span class="en">Copilot</span> المستقل هيتوقف بحلول يناير 2027<small>و Copilot جوه التقارير مكمل</small></div></div>
+    </div>
+    <div class="note">المصدر: Microsoft Power BI Blog</div>
+  </div>
+  <div class="foot"><span>فهمنـا تك</span><span class="slogan">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 5 · post 6 · mean vs median -->
+<section class="slide" data-i="5">
+  <div class="top"><span class="tag">💡 معلومة</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h2>المتوسط ممكن<br>يكدب عليك!</h2>
+    <svg width="920" height="480" viewBox="0 0 920 480" style="margin-top:26px; direction:ltr">
+      <g font-family="Space Grotesk" font-size="28" fill="#C4B5FD" text-anchor="middle">
+        <!-- baseline y=380; scale 2000 -> 300px -->
+        <rect x="40" y="403" width="110" height="17" rx="6" fill="#7C3AED"/><text x="95" y="462">100</text>
+        <rect x="200" y="401" width="110" height="19" rx="6" fill="#7C3AED"/><text x="255" y="462">110</text>
+        <rect x="360" y="400" width="110" height="20" rx="6" fill="#7C3AED"/><text x="415" y="462">120</text>
+        <rect x="520" y="398" width="110" height="22" rx="6" fill="#7C3AED"/><text x="575" y="462">130</text>
+        <rect x="680" y="80" width="110" height="340" rx="8" fill="#7C3AED"/><text x="735" y="462">2000</text>
+      </g>
+      <line x1="20" y1="336" x2="900" y2="336" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="14 10"/>
+      <text x="20" y="320" font-family="IBM Plex Sans Arabic" font-size="32" font-weight="700" fill="#FFFFFF">المتوسط = 492 😳</text>
+      <line x1="20" y1="400" x2="660" y2="400" stroke="#C6F432" stroke-width="5"/>
+      <text x="20" y="384" font-family="IBM Plex Sans Arabic" font-size="32" font-weight="700" fill="#C6F432">الوسيط = 120 ✅</text>
+    </svg>
+    <div class="sub">طلب واحد كبير شدّ المتوسط لفوق.<br>لو فيه أرقام شاذة، بص على الـ <span class="en">Median</span>.</div>
+  </div>
+  <div class="foot"><span>فهمنـا تك</span><span class="slogan">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 6 · post 8 · chart quiz -->
+<section class="slide" data-i="6">
+  <div class="top"><span class="tag">🧠 سؤال</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h3>عايز تقارن مبيعات <span class="v">5 فروع</span><br>في شهر واحد. أنسب رسم إيه؟</h3>
+    <div class="charts">
+      <div class="ch"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="#7C3AED"/><path d="M48 48 L48 8 A40 40 0 0 1 86 60 Z" fill="#C4B5FD"/></svg><div><span class="k">A</span><b>Pie</b></div></div>
+      <div class="ch"><svg width="96" height="96" viewBox="0 0 96 96"><g fill="#7C3AED"><rect x="8" y="50" width="14" height="40"/><rect x="26" y="30" width="14" height="60"/><rect x="44" y="60" width="14" height="30"/><rect x="62" y="20" width="14" height="70"/><rect x="80" y="42" width="12" height="48"/></g></svg><div><span class="k">B</span><b>Bar</b></div></div>
+      <div class="ch"><svg width="96" height="96" viewBox="0 0 96 96"><polyline points="6,80 28,56 48,64 70,30 90,18" fill="none" stroke="#C4B5FD" stroke-width="6" stroke-linejoin="round"/></svg><div><span class="k">C</span><b>Line</b></div></div>
+      <div class="ch"><svg width="96" height="96" viewBox="0 0 96 96"><g fill="#C4B5FD"><circle cx="16" cy="76" r="6"/><circle cx="30" cy="58" r="6"/><circle cx="48" cy="62" r="6"/><circle cx="56" cy="38" r="6"/><circle cx="74" cy="30" r="6"/><circle cx="86" cy="14" r="6"/></g></svg><div><span class="k">D</span><b>Scatter</b></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>جاوب في الكومنتات 👇</span><span class="slogan">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 7 · post 9 · SQL order -->
+<section class="slide" data-i="7">
+  <div class="top"><span class="tag">💡 معلومة</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h3><span class="en">SQL</span> مش بتتنفذ بالترتيب<br>اللي بتكتبه!</h3>
+    <div class="steps">
+      <div class="step"><b>1</b><span class="t">FROM</span><span class="d">منين؟</span></div>
+      <div class="step"><b>2</b><span class="t">WHERE</span><span class="d">فلترة الصفوف</span></div>
+      <div class="step"><b>3</b><span class="t">GROUP BY</span><span class="d">التجميع</span></div>
+      <div class="step"><b>4</b><span class="t">HAVING</span><span class="d">فلترة المجموعات</span></div>
+      <div class="step hot"><b>5</b><span class="t">SELECT</span><span class="d">بتكتبها الأول… وبتتنفذ هنا</span></div>
+      <div class="step"><b>6</b><span class="t">ORDER BY</span><span class="d">الترتيب</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>احفظ البوست 🔖</span><span class="slogan">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 8 · post 10 · poll -->
+<section class="slide" data-i="8">
+  <div class="top"><span class="tag">📊 تصويت</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h3>بصراحة… إيه أكتر حاجة<br><span class="v">موقفاك</span> إنك تبدأ؟</h3>
+    <div class="rows">
+      <div class="row"><span class="o"></span>الأدوات كتير ومش عارف أبدأ بإيه</div>
+      <div class="row"><span class="o"></span>بتعلم من حتت كتير ومفيش ترتيب</div>
+      <div class="row"><span class="o"></span>مفيش مشاريع حقيقية أتمرن عليها</div>
+      <div class="row"><span class="o"></span>الوقت</div>
+    </div>
+  </div>
+  <div class="foot"><span>قول في الكومنتات 👇</span><span class="slogan">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 9 · post 11 · Power Query quiz -->
+<section class="slide" data-i="9">
+  <div class="top"><span class="tag">🧠 سؤال</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h3 style="font-size:50px">نفس التقرير كل شهر:<br>تمسح أعمدة، تصلّح تواريخ،<br>تدمج شيتين… <span class="v">ساعتين.</span></h3>
+    <div class="sub">أنهي أداة في <span class="en">Excel</span> تخلّيها ضغطة <span class="en">Refresh</span>؟</div>
+    <div class="charts">
+      <div class="ch"><span class="k">A</span><b>Copy &amp; Paste</b></div>
+      <div class="ch"><span class="k">B</span><b>Power Query</b></div>
+      <div class="ch"><span class="k">C</span><b style="font-size:28px;white-space:nowrap">Conditional Formatting</b></div>
+      <div class="ch"><span class="k">D</span><b>Freeze Panes</b></div>
+    </div>
+  </div>
+  <div class="foot"><span>جاوب في الكومنتات 👇</span><span class="slogan">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 10 · post 12 · pandas -->
+<section class="slide" data-i="10">
+  <div class="top"><span class="tag">🐍 معلومة</span><span class="mark">f<i></i></span></div>
+  <div class="main">
+    <h3>أول سطر تكتبه لما تفتح<br>داتا جديدة في <span class="en">Python</span></h3>
+    <div class="code">
+      <div class="ln">df.<span class="v">isna</span>().sum()</div>
+      <div class="out">order_id     0
+order_date   3
+city        12</div>
+    </div>
+    <div class="sub">بيقولك كام قيمة ناقصة في كل عمود… قبل ما تحلّل. <span class="l" style="font-size:28px">(أرقام مثال)</span></div>
+  </div>
+  <div class="foot"><span>فهمنـا تك</span><span class="slogan">Learn live. Build for real.</span></div>
+</section>
+
+<script>
+  window.render = i => document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', +s.dataset.i === Math.round(i)));
+  window.__ready = document.fonts.ready.then(() => { render(0); return true; });
+  window.DUR = 11;
+</script>
+</body>
+</html>
