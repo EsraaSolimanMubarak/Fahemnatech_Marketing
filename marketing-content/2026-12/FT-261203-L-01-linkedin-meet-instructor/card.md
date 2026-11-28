@@ -84,7 +84,7 @@ Have a question for Eng. AbdelRahman about data analytics? Comment below."
 | Colours / logo | Carbon, violet glow, Lilac labels and company chips; Volt only on the 3 numbers and the logo dot. **Placeholder logo** |
 | Layout | 1080×1350; rendered and looked at full size; RTL mixed with English checked |
 
-## English version (manager's request, 28 Nov)
+## English version (manager's request, 28 Nov) · APPROVED 28 Nov 2026
 
 **Image:** `card-en-1080x1350.png` (source `source/card-en.html`, left-to-right layout, Space Grotesk).
 Text: Meet the Diploma Instructor · AbdelRahman Ashour · Head of Data Analytics & BI at YallaCompare · Data Analytics
