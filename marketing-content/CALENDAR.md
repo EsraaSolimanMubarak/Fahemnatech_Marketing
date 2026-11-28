@@ -33,10 +33,10 @@ Times are Cairo time. Status: draft / approved / scheduled / published.
 | TBD (alt to FT-261130-L-02) | 10:00 | LinkedIn | Behind the scenes | FT-261130-L-01 | draft |
 | TBD (alt to FT-261201-I-01, recommended for 1 Dec) | 20:00 | Instagram carousel | Career | FT-261201-I-02 | draft |
 | TBD (alt to FT-261201-F-01, recommended for 1 Dec) | 20:00 | Facebook carousel | Career | FT-261201-F-02 | draft |
-| 2026-12-13 | 20:30 | Instagram Reel (AR) | Offer | FT-261213-I-01 | draft |
-| 2026-12-13 | 20:30 | Facebook Reel (AR) | Offer | FT-261213-F-01 | draft |
-| 2026-12-13 | 20:30 | TikTok (AR) | Offer | FT-261213-T-01 | draft |
-| 2026-12-13 | 20:30 | YouTube Shorts (AR) | Offer | FT-261213-Y-01 | draft |
-| 2026-12-14 | 10:00 | LinkedIn document post (AR; EN version ready) | Offer | FT-261214-L-01 | draft |
-| 2026-12-15 | 20:00 | Instagram carousel (AR, pin) | Offer | FT-261215-I-01 | draft |
-| 2026-12-15 | 20:00 | Facebook carousel (AR, pin) | Offer | FT-261215-F-01 | draft |
+| 2026-12-13 | 20:30 | Instagram Reel (AR) | Offer | FT-261213-I-01 | approved |
+| 2026-12-13 | 20:30 | Facebook Reel (AR) | Offer | FT-261213-F-01 | approved |
+| 2026-12-13 | 20:30 | TikTok (AR) | Offer | FT-261213-T-01 | approved |
+| 2026-12-13 | 20:30 | YouTube Shorts (AR) | Offer | FT-261213-Y-01 | approved |
+| 2026-12-14 | 10:00 | LinkedIn document post (AR; EN version ready) | Offer | FT-261214-L-01 | approved |
+| 2026-12-15 | 20:00 | Instagram carousel (AR, pin) | Offer | FT-261215-I-01 | approved |
+| 2026-12-15 | 20:00 | Facebook carousel (AR, pin) | Offer | FT-261215-F-01 | approved |

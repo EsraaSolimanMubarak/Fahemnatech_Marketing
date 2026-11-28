@@ -6,7 +6,7 @@
 | **Post** | IG + FB: Tue 15 Dec 2026, 20:00 Cairo, then **pin** on both. LinkedIn: Mon 14 Dec, 10:00 (launch post) |
 | **Pillar / goal** | **Offer** · bookings (DMs «دبلومة»), saves, shares |
 | **Build** | S: 8 slides, 1080×1350 (4:5). Campaign: `CAMPAIGN-CRS-001.md`, W3 (launch) |
-| **Status** | DRAFT, waiting for approval (`approved.txt` is empty) |
+| **Status** | APPROVED by the marketing manager (28 Nov 2026), Arabic and English. Publish only after the `[CONFIRM]` facts are confirmed |
 
 ## Files
 

@@ -6,7 +6,7 @@
 | **Post** | Sun 13 Dec 2026, 20:30 Cairo (launch day) on all four; pin on IG and TikTok |
 | **Pillar / goal** | **Offer** (launch) · reach, profile visits, DMs «دبلومة» |
 | **Build** | A: animated Reel 1080×1920, 30 fps, 24 s, original music + effects |
-| **Status** | DRAFT, in QA (see `QA` below), `approved.txt` empty |
+| **Status** | APPROVED by the marketing manager (28 Nov 2026), Arabic and English. Publish only after the `[CONFIRM]` facts are confirmed |
 
 **Idea:** a real situation first. Someone learning data from scattered videos and courses: seven tool "video" chips float
 around and shake («وفي الآخر… مش عارف تربطهم ببعض»). On the music hit they snap into **one vertical path**, the stops light
