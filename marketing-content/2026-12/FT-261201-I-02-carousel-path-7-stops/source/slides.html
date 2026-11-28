@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>FT-261201-I-02 From Excel to Data Analyst: the path (9 slides, 1080x1350)</title>
+<!-- Render: node marketing-content/tools/render-reel.mjs slides.html <tmp> --only 0,1,2,3,4,5,6,7,8 --size 1080x1350 -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1350px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  .glow { position:absolute; width:1500px; height:1500px; left:-210px; top:-520px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .slide { position:absolute; inset:0; padding:84px 88px 74px; display:none; flex-direction:column; direction:rtl; }
+  .slide.on { display:flex; }
+  .main { flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); }
+
+  .top { display:flex; justify-content:space-between; align-items:center; font-size:32px; font-weight:600; color:var(--lilac); }
+  .foot { margin-top:auto; display:flex; align-items:center; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:14px; font-size:36px; font-weight:700; }
+  /* PLACEHOLDER logo: replace with the real SVG when it arrives */
+  .mark { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:56px; line-height:1; direction:ltr; display:flex; align-items:baseline; gap:6px; }
+  .mark i { width:15px; height:15px; border-radius:50%; background:var(--volt); display:inline-block; }
+  .slogan { font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:30px; color:var(--lilac); direction:ltr; }
+  .swipe { font-size:34px; font-weight:600; color:var(--lilac); }
+
+  /* path map: 7 stops, first stop on the right (RTL) */
+  .map { margin-top:46px; position:relative; height:110px; }
+  .map .line { position:absolute; top:22px; right:40px; left:40px; height:4px; background:rgba(196,181,253,.22); border-radius:2px; }
+  .map .fill { position:absolute; top:22px; right:40px; height:4px; background:var(--lilac); border-radius:2px; }
+  .map .stop { position:absolute; top:0; width:140px; margin-right:-70px; display:flex; flex-direction:column; align-items:center; }
+  .map .stop b { width:48px; height:48px; border-radius:50%; background:#1d1a26; border:3px solid rgba(196,181,253,.35);
+                 font-family:'Space Grotesk', sans-serif; font-size:24px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.55); }
+  .map .stop span { margin-top:10px; font-family:'Space Grotesk', sans-serif; font-size:21px; font-weight:500; color:rgba(255,255,255,.45); white-space:nowrap; }
+  .map .stop.done b { background:var(--violet); border-color:var(--violet); color:#fff; }
+  .map .stop.done span { color:var(--lilac); }
+  .map .stop.now b { background:var(--volt); border-color:var(--volt); color:var(--carbon); box-shadow:0 0 24px rgba(198,244,50,.55); transform:scale(1.18); }
+  .map .stop.now span { color:var(--white); font-weight:700; }
+
+  h1 { font-size:116px; font-weight:700; line-height:1.15; }
+  .sub { margin-top:34px; font-size:50px; line-height:1.5; color:rgba(255,255,255,.85); }
+
+  .tool { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:118px; line-height:1; direction:ltr; text-align:right; }
+  .tag { margin-top:22px; font-size:58px; font-weight:700; line-height:1.3; }
+  .learn { margin-top:44px; display:flex; flex-direction:column; gap:16px; }
+  .learn div { font-size:44px; line-height:1.4; display:flex; gap:20px; align-items:baseline; }
+  .learn div::before { content:''; flex:none; width:14px; height:14px; border-radius:50%; background:var(--lilac); transform:translateY(-8px); }
+  .done-box { margin-top:48px; padding:26px 32px 30px; border-radius:26px; background:rgba(124,58,237,.18); border:2px solid rgba(124,58,237,.65); }
+  .done-box small { display:block; font-size:32px; font-weight:600; color:var(--lilac); }
+  .done-box p { margin-top:8px; font-size:44px; font-weight:600; line-height:1.4; }
+
+  h2 { font-size:96px; font-weight:700; line-height:1.2; }
+  .cta { margin-top:46px; font-size:46px; line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div id="slides"></div>
+
+<script>
+  const STOPS = ['Excel', 'Power Query', 'SQL', 'Python', 'Power BI', 'Storytelling', 'AI'];
+  const en = t => '<span class="en">' + t + '</span>';
+  const STEPS = [
+    { tool: 'Excel', tag: 'الأساس اللي كل حاجة بتتبني عليه',
+      learn: ['تنضيف الداتا والتواريخ والمسافات', en('XLOOKUP') + ' · ' + en('SUMIFS') + ' · ' + en('IF'), en('PivotTables') + ' وداشبورد بسيط'],
+      done: 'تطلّع ملخص واضح من شيت متلخبط، من غير آلة حاسبة' },
+    { tool: 'Power Query', tag: 'متعملش نفس الشغل مرتين',
+      learn: ['تجمع ملفات وشيتات كتير في جدول واحد', 'خطوات تنضيف بتتحفظ وتتكرر لوحدها', en('Refresh') + ' بضغطة واحدة'],
+      done: 'تقرير الشهر الجاي بيتعمل بضغطة واحدة' },
+    { tool: 'SQL', tag: 'اسحب الداتا بنفسك',
+      learn: [en('SELECT') + ' · ' + en('WHERE') + ' · ' + en('GROUP BY'), en('JOIN') + ' بين أكتر من جدول', en('CTEs') + ' · ' + en('Window Functions')],
+      done: 'تجاوب على سؤال من قاعدة البيانات من غير ما تستنى حد يبعتلك شيت' },
+    { tool: 'Python', tag: 'خلّي الكود يشتغل بدالك',
+      learn: [en('pandas') + ' لتنضيف وتحليل الداتا', 'داتا أكبر من اللي ' + en('Excel') + ' يستحملها', 'تقارير بتطلع أوتوماتيك'],
+      done: 'سكريبت بينضّف الداتا ويطلّع التقرير لوحده' },
+    { tool: 'Power BI', tag: 'داشبورد بيجاوب قبل ما يتسأل',
+      learn: [en('Data Modelling') + ' وربط الجداول', en('DAX') + ' للمؤشرات', 'نشر الداشبورد ومشاركته مع الفريق'],
+      done: 'المدير يفتح الداشبورد ويفهم من غير ما يسألك' },
+    { tool: 'Storytelling', tag: 'الرقم لوحده مبيقنعش حد',
+      learn: ['ابدأ بالخلاصة، مش بالأرقام', 'اختار الـ ' + en('Chart') + ' المناسب للسؤال', 'صمّم الداشبورد قبل ما تبنيه (' + en('Figma') + ')'],
+      done: 'تقول الـ ' + en('Insight') + ' في جملة واحدة وتقنع بيها' },
+    { tool: 'AI', tag: 'سرّع شغلك… وراجع وراه',
+      learn: ['تكتب فورمولا وكود أسرع', 'تستكشف الداتا وتلخّصها', 'تراجع كل نتيجة قبل ما تعتمد عليها'],
+      done: 'تعرف إمتى الـ ' + en('AI') + ' بيغلط، وتصلّحه' },
+  ];
+
+  function map(now) { // now: 1..7 = current stop, 0 = none lit, 8 = all done
+    const n = STOPS.length, W = 904 - 80;
+    const filled = now >= 8 ? n - 1 : Math.max(0, now - 1);
+    let h = '<div class="map"><div class="line"></div><div class="fill" style="width:' + Math.round(W * filled / (n - 1)) + 'px"></div>';
+    STOPS.forEach((s, i) => {
+      const k = i + 1, cls = (now >= 8 || k < now) ? 'done' : (k === now ? 'now' : '');
+      h += '<div class="stop ' + cls + '" style="right:' + Math.round(40 + W * i / (n - 1)) + 'px"><b>' + k + '</b><span>' + s + '</span></div>';
+    });
+    return h + '</div>';
+  }
+  const foot = right => '<div class="foot"><div class="brand"><span class="mark">f<i></i></span>فهمنـا تك</div>' + right + '</div>';
+  const SWIPE = '<div class="swipe">اسحب ←</div>', SLOGAN = '<div class="slogan">Learn live. Build for real.</div>';
+
+  let html = '<section class="slide" data-i="0">'
+    + '<div class="top"><span>كارير 🧭</span><span>احفظه 🔖</span></div>'
+    + '<div class="main"><h1>من ' + en('Excel') + '…<br><span style="white-space:nowrap">لـ <span class="en v">Data Analyst</span></span></h1>'
+    + '<div class="sub">7 محطات، بالترتيب اللي بيوصّلك.<br>من غير ما تتوه بين الكورسات.</div>' + map(0) + '</div>'
+    + foot(SWIPE) + '</section>';
+
+  STEPS.forEach((s, i) => {
+    html += '<section class="slide" data-i="' + (i + 1) + '">'
+      + '<div class="top"><span>المحطة ' + (i + 1) + ' من 7</span><span class="mark">f<i></i></span></div>'
+      + map(i + 1)
+      + '<div class="main"><div class="tool">' + s.tool + '</div><div class="tag">' + s.tag + '</div>'
+      + '<div class="learn">' + s.learn.map(x => '<div><span>' + x + '</span></div>').join('') + '</div>'
+      + '<div class="done-box"><small>✓ هتعرف إنك خلّصتها لما:</small><p>' + s.done + '</p></div></div>'
+      + foot(i < 6 ? SWIPE : SLOGAN) + '</section>';
+  });
+
+  html += '<section class="slide" data-i="8">'
+    + '<div class="top"><span>المسار كامل ✓</span><span class="mark">f<i></i></span></div>'
+    + '<div class="main">' + map(8)
+    + '<h2 style="margin-top:70px">مش لازم تتعلمهم<br>كلهم مرة واحدة.</h2>'
+    + '<div class="sub">محطة… وبعدها اللي بعدها.<br>المهم إنك <span class="v">تمشي بالترتيب</span>.</div>'
+    + '<div class="cta">🔖 احفظ البوست عشان ترجعله<br>💬 إنت في أنهي محطة دلوقتي؟ قولّنا رقمها</div></div>'
+    + foot(SLOGAN) + '</section>';
+
+  document.getElementById('slides').innerHTML = html;
+  window.render = i => document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', +s.dataset.i === Math.round(i)));
+  window.__ready = document.fonts.ready.then(() => { render(0); return true; });
+  window.DUR = 9;
+</script>
+</body>
+</html>

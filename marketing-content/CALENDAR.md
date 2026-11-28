@@ -31,3 +31,5 @@ Times are Cairo time. Status: draft / approved / scheduled / published.
 | TBD (alt to FT-261129) | 20:30 | YouTube Shorts | Career | FT-261129-Y-03 | draft |
 | TBD (alt to FT-261128-F-02) | 20:00 | Facebook post | Behind the scenes | FT-261128-F-01 | draft |
 | TBD (alt to FT-261130-L-02) | 10:00 | LinkedIn | Behind the scenes | FT-261130-L-01 | draft |
+| TBD (alt to FT-261201-I-01, recommended for 1 Dec) | 20:00 | Instagram carousel | Career | FT-261201-I-02 | draft |
+| TBD (alt to FT-261201-F-01, recommended for 1 Dec) | 20:00 | Facebook carousel | Career | FT-261201-F-02 | draft |
