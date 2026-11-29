@@ -33,6 +33,11 @@
   .num { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:11vmin; line-height:1; color:var(--lilac); }
   .sub { font-size:3vmin; line-height:1.5; color:rgba(255,255,255,.85); }
   .lbl { font-size:2.5vmin; font-weight:700; color:var(--lilac); margin-bottom:.6vmin; }
+  .krs { display:flex; flex-direction:column; gap:1.1vmin; }
+  .kr { display:flex; align-items:center; gap:2vmin; padding:1.2vmin 2.2vmin 1.4vmin; border-radius:1.8vmin; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.2); }
+  .kr > b { flex:none; width:5.2vmin; height:5.2vmin; border-radius:50%; background:var(--violet); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk', sans-serif; font-size:2.5vmin; }
+  .kt { font-size:2.9vmin; font-weight:700; line-height:1.3; } .kt .en { font-size:2.4vmin; }
+  .kq { font-size:2.5vmin; color:rgba(255,255,255,.78); line-height:1.35; }
 .box2 { padding:1.8vmin 2.8vmin 2.2vmin; border-radius:2.2vmin; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.28); font-size:3vmin; font-weight:600; }
   .steps.sm { gap:1vmin; } .steps.sm .st { font-size:2.55vmin; padding:1.1vmin 2vmin; } .steps.sm .st b { width:4.4vmin; height:4.4vmin; }
   .st .nb { width:auto; height:auto; background:none; border-radius:0; display:inline; font-family:inherit; font-size:inherit; }
@@ -50,6 +55,8 @@
   .swipe { color:var(--lilac); }
   @media (min-aspect-ratio: 1/1) { .main { gap:2.1vmin; } }
   @media (max-aspect-ratio: 9/10) { .main { zoom:1.13; } .top, .foot { zoom:1.08; } }
+  @media (max-aspect-ratio: 9/10) { #fb .main { zoom:1.02; gap:2.2vmin; } }
+  #fb .kr { padding:1vmin 2.2vmin 1.2vmin; } #fb .krs { gap:1vmin; }
 </style>
 </head>
 <body>
@@ -170,10 +177,29 @@
   <div class="foot"><span>احفظ البوست ↓</span><span class="sl">Learn live. Build for real.</span></div>
 </section>
 
+
+<!-- 8 · Facebook single image: «ممكن تبيع بمليون… وتكون خسران» -->
+<section class="slide" data-i="8" id="fb">
+  <div class="top"><div class="lock"><img src="assets/logo-icon.png"><b>fahemna<span>tech</span><i>.</i></b></div><span class="tag">بيزنس · <span class="en">KPIs</span></span></div>
+  <div class="main">
+    <h1 style="font-size:6.4vmin">ممكن تبيع بمليون جنيه<br>في الشهر… <span class="v">وتكون خسران.</span></h1>
+    <div class="sub" style="font-size:2.9vmin">المبيعات لوحدها مش بتقول الحقيقة. اللي بيقولها <span class="en">5</span> أرقام:</div>
+    <div class="krs">
+      <div class="kr"><b>1</b><div><div class="kt">متوسط قيمة الأوردر <span class="en l">(AOV)</span></div><div class="kq">العميل بيصرف كام في المرة؟</div></div></div>
+      <div class="kr"><b>2</b><div><div class="kt">معدل التحويل <span class="en l">(Conversion Rate)</span></div><div class="kq">كام زائر بيشتري فعلًا؟</div></div></div>
+      <div class="kr"><b>3</b><div><div class="kt">هامش الربح <span class="en l">(Gross Margin)</span></div><div class="kq">بتكسب قد إيه من كل جنيه؟</div></div></div>
+      <div class="kr"><b>4</b><div><div class="kt">تكرار الشراء <span class="en l">(Repeat Purchase Rate)</span></div><div class="kq">العملاء بيرجعوا ولا لأ؟</div></div></div>
+      <div class="kr"><b>5</b><div><div class="kt">تكلفة العميل الجديد <span class="en l">(CAC)</span></div><div class="kq">بتدفع كام عشان تجيب عميل؟</div></div></div>
+    </div>
+    <div class="good" style="font-size:2.8vmin">لو تكلفة العميل الجديد <span class="en">(CAC)</span> أعلى من اللي بيكسّبهولك<br>على مدار تعامله معاك <span class="en">(LTV)</span>… يبقى كل عميل جديد = خسارة.</div>
+  </div>
+  <div class="foot"><span>احفظ البوست ↓</span><span class="sl">Learn live. Build for real.</span></div>
+</section>
+
 <script>
   window.render = i => document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', +s.dataset.i === Math.round(i)));
   window.__ready = document.fonts.ready.then(() => Promise.all([...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; })))).then(() => { render(0); return true; });
-  window.DUR = 8;
+  window.DUR = 9;
 </script>
 </body>
 </html>

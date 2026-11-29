@@ -39,14 +39,30 @@ In post B, the example ("the drop came from one product that ran out of stock") 
 #DataAnalytics #KPIs #BusinessAnalysis #تحليل_البيانات #فهمنا_تك
 ```
 
-**Facebook (multi-photo):**
-```
-5 أرقام لازم أي بيزنس يتابعها 📊
-من متوسط قيمة الأوردر لحد تكلفة العميل الجديد. كل رقم بطريقة حسابه ومثال 👇
+**Facebook image for v2:** `facebook-hook-1080x1350.png` (single image with the hook + 5 KPIs + the CAC/LTV line). Post it alone with the v2 text, or as the first image before carousel-02…07.
 
-احفظ البوست 🔖 وقولنا: أنهي رقم بتتابعه في شغلك؟
-#فهمنا_تك #تحليل_البيانات #بيزنس #DataAnalytics #KPIs
+**Facebook (multi-photo), v2, stronger (the manager asked for a punchier, more professional version on 29 Nov):**
 ```
+ممكن تبيع بمليون جنيه في الشهر… وتكون خسران. 😳
+
+المبيعات لوحدها مش بتقول الحقيقة.
+اللي بيقولها 5 أرقام، بيتابعهم أي بيزنس فاهم هو رايح فين:
+
+1️⃣ متوسط قيمة الأوردر (AOV): العميل بيصرف كام في المرة؟
+2️⃣ معدل التحويل (Conversion Rate): كام زائر بيشتري فعلًا؟
+3️⃣ هامش الربح (Gross Margin): بتكسب قد إيه من كل جنيه؟
+4️⃣ تكرار الشراء (Repeat Purchase Rate): العملاء بيرجعوا ولا لأ؟
+5️⃣ تكلفة العميل الجديد (CAC): بتدفع كام عشان تجيب عميل؟
+
+لو تكلفة العميل الجديد أعلى من اللي بيكسّبهولك على مدار تعامله معاك… يبقى كل عميل جديد = خسارة.
+
+📌 اسحب الصور: كل رقم بطريقة حسابه ومثال عملي
+💬 قولنا في الكومنت: أنهي رقم بتتابعه… وأنهي واحد أول مرة تسمع عنه؟
+🔖 احفظ البوست وارجعله وإنت بتعمل تقريرك الجاي
+
+#فهمنا_تك #تحليل_البيانات #بيزنس #ريادة_أعمال #DataAnalytics #KPIs #Ecommerce
+```
+(v1, shorter: «5 أرقام لازم أي بيزنس يتابعها 📊 / من متوسط قيمة الأوردر لحد تكلفة العميل الجديد…»)
 
 **YouTube Community (image post):**
 ```
