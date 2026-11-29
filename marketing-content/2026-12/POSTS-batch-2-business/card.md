@@ -5,7 +5,7 @@
 
 | Post | Format | LinkedIn | Facebook | YouTube Community |
 |---|---|---|---|---|
-| **A** «5 أرقام (KPIs) لازم أي بيزنس يتابعها» | Carousel, 7 slides | `carousel-linkedin.pdf` (document post) | `carousel-01…07-1080x1350.png` (multi-photo) | `carousel-01…05-1080x1080.png` (image post, up to 5 images: cover + 4 KPIs; the caption lists the 5th) `[CHECK in Studio]` |
+| **A** «5 أرقام (KPIs) لازم أي بيزنس يتابعها» | Carousel, 7 slides | `carousel-linkedin.pdf` (document post) | `carousel-01…07-1080x1350.png` (multi-photo) | all 7 `carousel-01…07-1080x1080.png` (image post; `[CHECK the image limit in Studio]`) |
 | **B** «من السؤال… للقرار» | Single image | `single-1080x1350.png` | `single-1080x1350.png` | `single-1080x1080.png` |
 
 Suggested slots (the manager decides):

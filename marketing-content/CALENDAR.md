@@ -94,3 +94,9 @@ Times are Cairo time. Status: draft / approved / scheduled / published.
 | 2026-12-03 | 10:00 | LinkedIn image (B: question to decision) | Learn live | FT-261203-L-03 | draft |
 | 2026-12-04 | 20:00 | Facebook image (B: question to decision) | Learn live | FT-261204-F-02 | draft |
 | 2026-12-05 | 18:00 | YouTube Community image (B: question to decision) | Learn live | FT-261205-Y-22 | draft |
+| 2026-12-08 | 10:00 | LinkedIn document (carousel A: dashboard rules) | Learn live | FT-261208-L-01 | draft |
+| 2026-12-08 | 20:00 | Facebook carousel (A: dashboard rules) | Learn live | FT-261208-F-01 | draft |
+| 2026-12-09 | 18:00 | YouTube Community images (A: dashboard rules) | Learn live | FT-261209-Y-21 | draft |
+| 2026-12-10 | 10:00 | LinkedIn image (B: correlation vs causation) | Learn live | FT-261210-L-01 | draft |
+| 2026-12-11 | 20:00 | Facebook image (B: correlation vs causation) | Learn live | FT-261211-F-02 | draft |
+| 2026-12-12 | 18:00 | YouTube Community image (B: correlation vs causation) | Learn live | FT-261212-Y-22 | draft |
