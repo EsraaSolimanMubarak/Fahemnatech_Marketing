@@ -83,3 +83,8 @@ Times are Cairo time. Status: draft / approved / scheduled / published.
 | 2026-12-23 | 20:30 | Facebook Reel | Learn live | FT-261223-F-01 | draft |
 | 2026-12-23 | 20:30 | TikTok | Learn live | FT-261223-T-01 | draft |
 | 2026-12-23 | 20:30 | YouTube Shorts | Learn live | FT-261223-Y-01 | draft |
+| 2026-12-11 | 10:00 / 20:00 / 18:00 | LinkedIn + Facebook + YouTube post (mean vs median) | Learn live | FT-261211-L-01 · F-01 · Y-21 | draft |
+| 2026-12-14 | 10:00 / 20:00 / 18:00 | LinkedIn + Facebook + YouTube post (percentage trap) | Learn live | FT-261214-L-02 · F-01 · Y-21 | draft |
+| 2026-12-18 | 10:00 / 20:00 / 18:00 | LinkedIn + Facebook + YouTube post (VLOOKUP N/A) | Learn live | FT-261218-L-01 · F-01 · Y-21 | draft |
+| 2026-12-21 | 10:00 / 20:00 / 18:00 | LinkedIn + Facebook + YouTube post (Power Query) | Learn live | FT-261221-L-01 · F-01 · Y-21 | draft |
+| 2026-12-25 | 10:00 / 20:00 / 18:00 | LinkedIn + Facebook + YouTube post (Power BI automation) | Learn live | FT-261225-L-01 · F-01 · Y-21 | draft |

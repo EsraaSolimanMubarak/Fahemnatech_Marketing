@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Info posts batch 1 (LinkedIn / Facebook 1080x1350, YouTube 1080x1080), real logo</title>
+<!-- Render: node marketing-content/tools/render-reel.mjs posts.html <tmp> --only 0,1,2,3,4 --size 1080x1350   (and --size 1080x1080 for YouTube)
+     Sizes use vh so the same layout fits 4:5 and 1:1. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; --red:#ff5c7a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:100vw; height:100vh; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  .bg1 { position:absolute; width:70vmin; height:70vmin; right:-22vmin; top:-26vmin; border-radius:50%; background:#2b1d45; }
+  .bg2 { position:absolute; width:48vmin; height:48vmin; right:-8vmin; top:-30vmin; border-radius:50%; background:#40286f; }
+  .bg3 { position:absolute; width:46vmin; height:46vmin; left:-20vmin; bottom:-24vmin; border-radius:50%; background:#1f1830; }
+  .slide { position:absolute; inset:0; padding:5.6vmin 80px 5.6vmin; display:none; flex-direction:column; direction:rtl; }
+  .slide.on { display:flex; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .mono { font-family:Consolas, 'Courier New', monospace; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); } .r { color:var(--red); } .nw { white-space:nowrap; }
+
+  .top { display:flex; justify-content:space-between; align-items:center; }
+  .lock { display:flex; align-items:center; gap:1.4vmin; direction:ltr; }
+  .lock img { width:6.4vmin; height:6.4vmin; border-radius:1.6vmin; }
+  .lock b { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:3.9vmin; letter-spacing:-.02em; }
+  .lock b span { color:var(--lilac); }
+  .lock b i { font-style:normal; color:var(--volt); }
+  .tag { font-size:2.5vmin; font-weight:700; padding:.5vmin 2.2vmin .9vmin; border-radius:99px; background:rgba(124,58,237,.3); border:2px solid rgba(124,58,237,.9); }
+
+  .main { flex:1; display:flex; flex-direction:column; justify-content:center; gap:2.6vmin; }
+  h1 { font-size:6.1vmin; font-weight:700; line-height:1.22; }
+  .sub { font-size:2.9vmin; line-height:1.5; color:rgba(255,255,255,.82); }
+  .box { padding:2.2vmin 3vmin 2.6vmin; border-radius:2.4vmin; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.28); }
+  .take { padding:2.2vmin 3vmin 2.6vmin; border-radius:2.4vmin; background:rgba(124,58,237,.22); border:2px solid rgba(124,58,237,.85); font-size:3.1vmin; font-weight:700; line-height:1.45; }
+  .steps { display:flex; flex-direction:column; gap:1.3vmin; }
+  .st { display:flex; align-items:center; gap:2vmin; font-size:2.8vmin; font-weight:600; line-height:1.4; padding:1.4vmin 2.2vmin; border-radius:1.8vmin; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.2); }
+  .st b { flex:none; width:5vmin; height:5vmin; border-radius:50%; background:var(--violet); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk', sans-serif; font-size:2.4vmin; }
+  .code { display:inline-block; font-family:Consolas, monospace; direction:ltr; unicode-bidi:isolate; font-size:2.6vmin; padding:.2vmin 1.2vmin .5vmin; border-radius:1vmin; background:#1d1d21; border:1px solid rgba(196,181,253,.35); }
+  .foot { display:flex; justify-content:space-between; align-items:center; font-size:2.3vmin; font-weight:600; }
+  .foot .sl { font-family:'Space Grotesk', sans-serif; font-weight:500; color:var(--lilac); direction:ltr; }
+
+  /* charts */
+  .bars { display:flex; align-items:flex-end; gap:2.4vmin; height:20vmin; direction:ltr; padding:0 2vmin; position:relative; border-bottom:3px solid rgba(196,181,253,.35); }
+  .bars i { flex:1; border-radius:1vmin 1vmin .3vmin .3vmin; background:var(--violet); position:relative; }
+  .bars i span { position:absolute; bottom:-4.4vmin; left:0; right:0; text-align:center; font-family:'Space Grotesk', sans-serif; font-style:normal; font-weight:700; font-size:2.6vmin; color:var(--lilac); }
+  .hline { position:absolute; left:0; right:0; border-top:4px dashed #fff; }
+  .hlab { position:absolute; font-size:2.6vmin; font-weight:700; direction:rtl; background:rgba(17,17,17,.85); padding:0 1vmin; }
+  .flow { display:flex; align-items:center; justify-content:center; gap:1.6vmin; direction:ltr; font-family:'Space Grotesk', sans-serif; font-weight:700; }
+  .flow .n { font-size:4.8vmin; padding:1vmin 2.4vmin 1.4vmin; border-radius:1.8vmin; background:rgba(255,255,255,.06); border:2px solid rgba(196,181,253,.3); }
+  .flow .op { font-size:2.5vmin; color:var(--lilac); text-align:center; line-height:1.3; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:1.6vmin; }
+  @media (min-aspect-ratio: 1/1) { .main { gap:2.1vmin; } }
+  @media (max-aspect-ratio: 9/10) { .main { zoom:1.13; } .top, .foot { zoom:1.08; } }
+</style>
+</head>
+<body>
+<div class="bg1"></div><div class="bg2"></div><div class="bg3"></div>
+
+<!-- 0 · mean vs median -->
+<section class="slide" data-i="0">
+  <div class="top"><div class="lock"><img src="assets/logo-icon.png"><b>fahemna<span>tech</span><i>.</i></b></div><span class="tag">إحصاء · <span class="en">Statistics</span></span></div>
+  <div class="main">
+    <h1>المتوسط <span class="en">(Average)</span><br>ممكن يكدب عليك!</h1>
+    <div class="sub">5 أوردرات: <span class="en">100 · 110 · 120 · 130 · 2000</span> جنيه</div>
+    <div class="box" style="padding-bottom:6vmin">
+      <div class="bars">
+        <i style="height:5%"><span>100</span></i><i style="height:5.5%"><span>110</span></i><i style="height:6%"><span>120</span></i><i style="height:6.5%"><span>130</span></i><i style="height:100%"><span>2000</span></i>
+        <div class="hline" style="bottom:24.6%"></div><div class="hlab" style="bottom:26.5%;left:2vmin">المتوسط = <span class="en">492</span> 😳</div>
+        <div class="hline" style="bottom:6%;border-top:4px solid var(--volt)"></div><div class="hlab v" style="bottom:8%;left:2vmin">الوسيط <span class="en">(Median)</span> = <span class="en">120</span></div>
+      </div>
+    </div>
+    <div class="take">أوردر واحد كبير شدّ المتوسط لفوق.<br>لو فيه رقم شاذ <span class="en">(Outlier)</span>… <span class="nw">بص على الوسيط <span class="en">(Median)</span>.</span><br><span class="l" style="font-size:2.6vmin">في <span class="en">Excel</span>: <span class="code">=MEDIAN(A2:A6)</span></span></div>
+  </div>
+  <div class="foot"><span>احفظ البوست 🔖</span><span class="sl">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 1 · percentage trap -->
+<section class="slide" data-i="1">
+  <div class="top"><div class="lock"><img src="assets/logo-icon.png"><b>fahemna<span>tech</span><i>.</i></b></div><span class="tag">نِسَب · <span class="en">Percentages</span></span></div>
+  <div class="main">
+    <h1>زادت <span class="en">50%</span> ونقصت <span class="en">50%</span>…<br>رجعنا زي ما كنا؟</h1>
+    <div class="box">
+      <div class="flow">
+        <span class="n">100</span><span class="op">+50%<br>من 100</span><span class="n">150</span><span class="op" style="color:#ffb4c2">−50%<br>من 150</span><span class="n" style="border-color:var(--volt);color:var(--volt)">75</span>
+      </div>
+      <div class="sub" style="text-align:center;margin-top:1.6vmin">لأ! بقينا <span class="en">75</span>… مش <span class="en">100</span></div>
+    </div>
+    <div class="steps">
+      <div class="st"><b>1</b><span>الزيادة اتحسبت من <span class="en">100</span>، والنقص اتحسب من <span class="en">150</span></span></div>
+      <div class="st"><b>2</b><span>عشان نرجع لـ<span class="en"> 100 </span>من <span class="en">75</span>: <span class="nw">محتاجين حوالي <span class="en">+33%</span>، مش <span class="en">25%</span></span></span></div>
+      <div class="st"><b>3</b><span>نسبة التغيير <span class="en">(% Change)</span> = (الجديد − القديم) ÷ القديم</span></div>
+    </div>
+    <div class="take">أي نسبة تسمعها… اسأل الأول: النسبة دي من إيه؟</div>
+  </div>
+  <div class="foot"><span>احفظ البوست 🔖</span><span class="sl">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 2 · VLOOKUP #N/A -->
+<section class="slide" data-i="2">
+  <div class="top"><div class="lock"><img src="assets/logo-icon.png"><b>fahemna<span>tech</span><i>.</i></b></div><span class="tag">إكسل · <span class="en">Excel</span></span></div>
+  <div class="main">
+    <h1>الـ <span class="en">VLOOKUP</span> بترجّع <span class="en r">#N/A</span><br>والاسم قدامك؟</h1>
+    <div class="sub">السبب غالبًا حاجة مش باينة: مسافة <span class="en">(Space)</span> زيادة في آخر الاسم.</div>
+    <div class="steps">
+      <div class="st"><b>1</b><span>اكشفها: <span class="code">=LEN(A2)</span> بتعدّ الحروف والمسافات <span class="en">(Characters)</span>… لو الرقم أكبر من المتوقع، فيه مسافة</span></div>
+      <div class="st"><b>2</b><span>نضّفها: <span class="code">=TRIM(A2)</span> في عمود جنبه</span></div>
+      <div class="st"><b>3</b><span>انسخ النتيجة وحطها مكان الأصلي بـ <span class="en">Paste Values</span></span></div>
+      <div class="st"><b>4</b><span>جرّب الـ <span class="en">VLOOKUP</span> تاني ✓</span></div>
+    </div>
+    <div class="take">لو الـ <span class="en">VLOOKUP</span> رجّعت خطأ والاسم قدامك…<br><span class="v">شُك في المسافات الأول</span></div>
+  </div>
+  <div class="foot"><span>احفظ البوست 🔖</span><span class="sl">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 3 · Power Query From Folder -->
+<section class="slide" data-i="3">
+  <div class="top"><div class="lock"><img src="assets/logo-icon.png"><b>fahemna<span>tech</span><i>.</i></b></div><span class="tag">أوتوميشن · <span class="en">Power Query</span></span></div>
+  <div class="main">
+    <h1>ساعتين كوبي بيست كل يوم…<br>بقوا ضغطة <span class="en v">Refresh</span></h1>
+    <div class="sub">عندك ملفات بتيجي كل يوم بنفس الشكل؟ اجمعها بـ <span class="en">Power Query</span>:</div>
+    <div class="steps">
+      <div class="st"><b>1</b><span>حط الملفات كلها في فولدر واحد 📁</span></div>
+      <div class="st"><b>2</b><span class="en" style="direction:ltr">Data › Get Data › From File › From Folder</span></div>
+      <div class="st"><b>3</b><span><span class="en">Combine &amp; Transform Data</span>: يجمعهم وينضّفهم</span></div>
+      <div class="st"><b>4</b><span>كل يوم: ارمي الملفات الجديدة… ودوس <span class="en">Refresh All</span></span></div>
+    </div>
+    <div class="take">⚠️ الملفات لازم تكون بنفس الأعمدة ونفس الأسماء</div>
+  </div>
+  <div class="foot"><span>احفظ البوست 🔖</span><span class="sl">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 4 · Power BI automation -->
+<section class="slide" data-i="4">
+  <div class="top"><div class="lock"><img src="assets/logo-icon.png"><b>fahemna<span>tech</span><i>.</i></b></div><span class="tag">أوتوميشن · <span class="en">Power BI</span></span></div>
+  <div class="main">
+    <h1>التقرير يتحدّث ويتبعت<br><span class="v">لوحده</span>… في معاد ثابت</h1>
+    <div class="grid2">
+      <div class="box"><div style="font-size:2.6vmin;color:var(--lilac);font-weight:700">الخطوة <span class="en">1</span></div><div style="font-size:3vmin;font-weight:700;margin:.6vmin 0">الريفريش التلقائي</div><div class="en" style="font-size:2.7vmin;color:rgba(255,255,255,.88)">Scheduled refresh</div><div style="font-size:2.9vmin;margin-top:1vmin;line-height:1.45">الداتا تتحدّث لوحدها<br>كل يوم الصبح</div></div>
+      <div class="box"><div style="font-size:2.6vmin;color:var(--lilac);font-weight:700">الخطوة <span class="en">2</span></div><div style="font-size:3vmin;font-weight:700;margin:.6vmin 0">الاشتراك</div><div class="en" style="font-size:2.7vmin;color:rgba(255,255,255,.88)">Subscribe to report</div><div style="font-size:2.9vmin;margin-top:1vmin;line-height:1.45">إيميل للمدير<br><span class="nw">كل يوم أو أسبوع أو شهر</span></div></div>
+    </div>
+    <div class="sub" style="font-size:2.7vmin;color:var(--lilac)">ملحوظة: لو الداتا على جهازك أو سيرفر داخلي، محتاج <span class="en">Gateway</span></div>
+    <div class="take">ده اللي اسمه أوتوميشن <span class="en">(Automation)</span>:<br>أي تقرير بيتكرر في معاد ثابت… خلّيه يشتغل لوحده.</div>
+  </div>
+  <div class="foot"><span>احفظ البوست 🔖</span><span class="sl">Learn live. Build for real.</span></div>
+</section>
+
+<script>
+  window.render = i => document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', +s.dataset.i === Math.round(i)));
+  window.__ready = document.fonts.ready.then(() => Promise.all([...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; })))).then(() => { render(0); return true; });
+  window.DUR = 5;
+</script>
+</body>
+</html>
