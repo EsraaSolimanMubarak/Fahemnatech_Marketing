@@ -43,3 +43,32 @@ Why this one first: it's the most common daily pain, Power Query is in the diplo
 - A4 · «الداشبورد اللي بتحدّث نفسها»: Power BI scheduled refresh.
 - A5 · «سجّل خطواتك مرة»: Record Macro (`[CONFIRM]`).
 - A6 · «خلّي الـ AI يكتبلك المعادلة… بس راجعها»: AI/Copilot.
+
+## A3 · «100 ملف Excel… في أقل من دقيقة» (Python pandas), draft for approval
+
+```
+آخر الشهر… سارة عندها مية ملف إكسل. واحد لكل فرع.
+والمطلوب: ملف واحد فيه كل الفروع، قبل اجتماع بكرة الصبح.
+لو هتفتحهم واحد واحد… ده يوم شغل كامل، وأكيد هتغلط في ملف ولا اتنين.
+بس سارة كتبت أربع سطور بايثون.
+السطر الأول: بتنادي مكتبة باندس… أشهر مكتبة لتحليل البيانات.
+التاني: جلوب بتجيب أسماء كل ملفات الإكسل اللي في الفولدر… مية ملف في سطر واحد.
+التالت: بتقرا كل ملف، وبتلزقهم تحت بعض بدالة كونكات.
+والرابع: بتحفظ النتيجة في ملف إكسل جديد.
+ضغطت رن… وفي أقل من دقيقة: مية ملف بقوا ملف واحد.
+والشهر الجاي؟ نفس الأربع سطور… من غير ما تغيّر حرف.
+الخلاصة: لما الملفات تبقى بالعشرات أو بالمية… سطور بايثون قليلة بتوفّر عليك يوم كامل.
+لو عايز تفهم أكتر… تابعنا.
+```
+
+**Code on screen (typed line by line, each line lit up as the voice explains it):**
+```python
+import pandas as pd, glob
+files = glob.glob("branches/*.xlsx")
+df = pd.concat(pd.read_excel(f) for f in files)
+df.to_excel("all_branches.xlsx", index=False)
+```
+**Facts:** this code runs as written (it needs pandas and openpyxl installed). glob lists the files and concat stacks the
+DataFrames. «أقل من دقيقة» is stated conservatively, since speed depends on file size. Sara and the 100 files are an illustration.
+**On screen:** 100 file icons (a 10×10 grid) → «⏳ يوم شغل كامل» → the code editor, typed line by line → ▶ Run → the files fly
+into one `all_branches.xlsx` → «✓ < 1 دقيقة» → the summary card → «تابعنا» → the logo.

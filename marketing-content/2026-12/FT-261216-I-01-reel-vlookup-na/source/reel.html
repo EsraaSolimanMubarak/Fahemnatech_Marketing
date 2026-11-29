@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>FT-261216-I-01 «الاسم موجود… والـ VLOOKUP مش لاقياه!» #N/A trailing-space story Reel (1080x1920, 53 s, voice-over)</title>
+<!-- Timed to source/vo.mp3 (ElevenLabs Abdullah), which starts at O = 0.3 s. T(x) = VO word time + O. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; --red:#ff5c7a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  #glow { position:absolute; width:1600px; height:1600px; left:-260px; top:-200px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .a { position:absolute; opacity:0; will-change:transform,opacity; }
+  .txt { left:90px; right:90px; text-align:center; direction:rtl; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .mono { font-family:Consolas, 'Courier New', monospace; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); } .r { color:var(--red); } .nw { white-space:nowrap; }
+  .title { top:180px; font-size:74px; font-weight:700; line-height:1.25; }
+  .cap { top:1290px; font-size:54px; font-weight:700; line-height:1.4; }
+  .cap span.box { display:inline-block; padding:10px 30px 16px; border-radius:24px; background:rgba(17,17,17,.82); border:2px solid rgba(196,181,253,.3); }
+
+  #clk { left:0; right:0; top:390px; text-align:center; }
+  #clk span { display:inline-block; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:48px; padding:6px 30px 10px; border-radius:999px;
+              background:rgba(255,92,122,.16); border:3px solid var(--red); direction:ltr; }
+
+  .panel { left:90px; right:130px; top:560px; }
+  .fx { direction:ltr; display:flex; align-items:center; gap:22px; padding:20px 28px; border-radius:20px; background:#1d1d21; border:2px solid rgba(196,181,253,.35);
+        font-family:Consolas, 'Courier New', monospace; font-size:40px; font-weight:700; white-space:nowrap; overflow:hidden; padding:26px 24px; }
+  .fx i { font-style:italic; color:var(--lilac); font-size:38px; }
+  .cur { display:inline-block; width:4px; height:48px; background:#fff; vertical-align:middle; }
+  .sheet { margin-top:26px; border-radius:18px; overflow:hidden; border:2px solid rgba(196,181,253,.22); }
+  .tab { direction:ltr; font-family:'Space Grotesk', sans-serif; font-size:40px; color:var(--lilac); padding:10px 22px; background:rgba(124,58,237,.22); }
+  .row { direction:ltr; display:grid; grid-template-columns:80px 1.2fr 1fr; font-size:62px; border-top:2px solid rgba(196,181,253,.14); }
+  .row > div { padding:22px 24px; }
+  .row .n { font-family:'Space Grotesk', sans-serif; color:var(--lilac); text-align:center; background:rgba(255,255,255,.04); font-size:34px; padding-top:24px; }
+  .row .ar { direction:rtl; text-align:right; font-weight:600; }
+  .row .num { font-family:'Space Grotesk', sans-serif; font-weight:700; text-align:right; }
+  .row.h { font-size:40px; color:var(--lilac); }
+  .row.h > div { padding:10px 22px; text-align:right; }
+  #r3 { transition:none; }
+
+  /* compare */
+  #cmp { left:90px; right:130px; top:520px; direction:rtl; }
+  .lbl { font-size:38px; font-weight:600; color:var(--lilac); margin:0 0 12px; }
+  .namebox { position:relative; display:flex; align-items:center; justify-content:flex-start; gap:0; direction:rtl; font-size:84px; font-weight:700;
+             padding:18px 40px 30px; border-radius:26px; background:rgba(255,255,255,.06); border:3px solid rgba(196,181,253,.35); margin-bottom:22px; }
+  .gap { display:inline-block; height:96px; border-radius:12px; background:var(--volt); box-shadow:0 0 30px rgba(198,244,50,.55); margin-right:10px; }
+  .len { position:absolute; left:16px; top:50%; transform:translateY(-50%); font-family:Consolas, monospace; font-size:30px; font-weight:700; direction:ltr;
+         padding:8px 20px; border-radius:14px; background:rgba(124,58,237,.3); border:2px solid var(--violet); }
+  #neq { text-align:center; font-family:'Space Grotesk', sans-serif; font-size:110px; font-weight:700; color:var(--red); line-height:1; margin:-6px 0 6px; }
+
+  /* rule */
+  #fixD .row { font-size:48px; } #fixD .ar { white-space:nowrap; }
+  #rule { left:100px; right:100px; top:560px; direction:rtl; text-align:center; }
+  #rule h3 { font-size:76px; font-weight:700; margin-bottom:40px; }
+  #rule .rc { font-size:62px; font-weight:700; line-height:1.45; padding:34px 34px 42px; border-radius:30px; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.3); }
+
+  #more { top:700px; font-size:84px; font-weight:700; }
+  #follow { top:860px; font-size:170px; font-weight:700; color:var(--volt); }
+  #logo { left:0; right:0; top:640px; text-align:center; }
+  #logo .mk { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:300px; line-height:1; direction:ltr; display:inline-flex; align-items:baseline; gap:20px; }
+  #logo .mk i { width:76px; height:76px; border-radius:50%; background:var(--volt); display:inline-block; }
+  #logo .nm { margin-top:40px; font-size:96px; font-weight:700; }
+  #logo .sl { margin-top:20px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:52px; color:var(--lilac); }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<div id="t1" class="a txt title">الاسم موجود…<br>والـ <span class="en">VLOOKUP</span> <span class="v">مش لاقياه!</span></div>
+<div id="t2" class="a txt title">السر في حاجة مش باينة 👀</div>
+<div id="t3" class="a txt title">الحل: <span class="en">TRIM</span></div>
+<div id="clk" class="a"><span id="clkT">⏰ 2:57</span></div>
+
+<!-- report sheet -->
+<div id="rep" class="a panel">
+  <div class="fx"><i>fx</i><span id="ty1"></span><span class="cur" id="cu1"></span></div>
+  <div class="sheet">
+    <div class="tab">Payroll</div>
+    <div class="row h"><div></div><div>A · الاسم</div><div>B · المرتب</div></div>
+    <div class="row"><div class="n">2</div><div class="ar">أحمد علي</div><div class="num" id="b2"></div></div>
+  </div>
+</div>
+<!-- data sheet -->
+<div id="dat" class="a panel">
+  <div class="sheet">
+    <div class="tab">Data</div>
+    <div class="row h"><div></div><div>A · الاسم</div><div>B · المرتب</div></div>
+    <div class="row"><div class="n">2</div><div class="ar">محمد حسن</div><div class="num">9,800</div></div>
+    <div class="row" id="r3"><div class="n">3</div><div class="ar">أحمد علي</div><div class="num">12,500</div></div>
+    <div class="row"><div class="n">4</div><div class="ar">سارة محمود</div><div class="num">11,200</div></div>
+  </div>
+</div>
+<!-- compare -->
+<div id="cmp" class="a">
+  <div class="lbl">في التقرير (<span class="en">Payroll</span>)</div>
+  <div class="namebox">أحمد علي<span class="len" id="len1">=LEN(A2) → 8</span></div>
+  <div id="neq" class="a" style="position:relative">≠</div>
+  <div class="lbl">في شيت <span class="en">Data</span></div>
+  <div class="namebox">أحمد علي<span class="gap" id="gap"></span><span class="len" id="len2">=LEN(Data!A3) → 9</span></div>
+</div>
+<!-- fix, step 1: clean the Data sheet -->
+<div id="fixD" class="a panel">
+  <div class="fx"><i>fx</i><span id="ty3"></span><span class="cur" id="cu3"></span></div>
+  <div class="sheet">
+    <div class="tab">Data</div>
+    <div class="row h" style="grid-template-columns:80px 1.2fr .8fr 1.1fr"><div></div><div>A · الاسم</div><div>B</div><div id="hC">C · TRIM</div></div>
+    <div class="row" style="grid-template-columns:80px 1.2fr .8fr 1.1fr"><div class="n">3</div><div class="ar">أحمد علي<span id="gap2" class="gap" style="height:56px;vertical-align:middle"></span></div><div class="num">12,500</div><div class="ar" id="c3cell"></div></div>
+  </div>
+  <div id="pv" class="a" style="position:relative;margin-top:30px;text-align:center"><span style="display:inline-block;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;padding:10px 28px 14px;border-radius:16px;background:rgba(124,58,237,.35);border:3px solid var(--violet);direction:ltr">Copy C → Paste Values → A</span></div>
+</div>
+<!-- fix, step 2: VLOOKUP again -->
+<div id="fix" class="a panel">
+  <div class="fx"><i>fx</i><span id="ty2"></span><span class="cur" id="cu2"></span></div>
+  <div class="sheet">
+    <div class="tab">Payroll</div>
+    <div class="row h"><div></div><div>A · الاسم</div><div>B · المرتب</div></div>
+    <div class="row"><div class="n">2</div><div class="ar">أحمد علي</div><div class="num" id="b2b"></div></div>
+  </div>
+</div>
+
+<div id="c1"  class="a txt cap"><span class="box">تقرير المرتبات لازم يتسلّم الساعة <span class="en">3:00</span></span></div>
+<div id="c2"  class="a txt cap"><span class="box">كتبت <span class="en">VLOOKUP</span> زي كل مرة…</span></div>
+<div id="c3"  class="a txt cap"><span class="box">بصّيت في شيت <span class="en">Data</span>: الاسم موجود!</span></div>
+<div id="c4"  class="a txt cap"><span class="box">مكتوب صح… طب ليه مش لاقيه؟</span></div>
+<div id="c5"  class="a txt cap"><span class="box">مسافة <span class="en">(Space)</span> زيادة في آخر الاسم</span></div>
+<div id="c6"  class="a txt cap"><span class="box">بالنسبة للإكسل: ده اسم تاني خالص</span></div>
+<div id="c7"  class="a txt cap"><span class="box"><span class="en">LEN</span> بتعدّ الخانات <span class="en">(characters)</span></span></div>
+<div id="c7b" class="a txt cap"><span class="box">المفروض <span class="en">8</span>… طلعوا <span class="en">9</span>!</span></div>
+<div id="c8"  class="a txt cap"><span class="box">دالة <span class="en">TRIM</span> بتشيل المسافات الزيادة</span></div>
+<div id="c9"  class="a txt cap"><span class="box">نضّف العمود… وجرّب تاني</span></div>
+<div id="c10" class="a txt cap"><span class="box">خلاص! الاسم ظهر والتقرير اتسلّم ✓</span></div>
+
+<div id="rule" class="a">
+  <h3>الخلاصة 📌</h3>
+  <div class="rc">لو الـ <span class="en">VLOOKUP</span> رجّعت <span class="en r">#N/A</span><br>والاسم قدامك…<br><span class="v">شُك في المسافات الأول</span></div>
+</div>
+<div id="more" class="a txt">لو عايز تفهم أكتر…</div>
+<div id="follow" class="a txt">تابعنا</div>
+<div id="logo" class="a"><div class="mk">f<i></i></div><div class="nm">فهمنـا تك</div><div class="sl">Learn live. Build for real.</div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, s, d) => clamp((t - s) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (t, s, e, fi = .3, fo = .3) => Math.min(fi ? eo(prog(t, s, fi)) : (t >= s ? 1 : 0), 1 - prog(t, e - fo, fo));
+const set = (id, o, ty = 0, sc = 1) => { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${ty}px) scale(${sc})`; };
+const rise = (t, s, e) => { const o = win(t, s, e, .35, .3); return [o, (1 - eo(prog(t, s, .35))) * 40]; };
+const type = (el, cur, str, t, s, e, blinkEnd) => {
+  $(el).textContent = str.slice(0, Math.round(str.length * clamp((t - s) / (e - s))));
+  $(cur).style.opacity = (t < blinkEnd && Math.floor(t * 2.5) % 2 === 0) ? 1 : 0;
+};
+
+const O = 0.3, DUR = 55;
+const T = x => x + O + (x >= 30.6 ? 0.82 : 0);   // VO splice at 27.46–30.6 added 0.82 s
+
+function render(t) {
+  $('glow').style.transform = `translate(${Math.sin(t * .35) * 60}px, ${Math.cos(t * .3) * 40}px)`;
+
+  // titles
+  set('t1', win(t, 0, T(16.2), 0, .3));
+  { const [o, y] = rise(t, T(16.32), T(30.62)); set('t2', o, y); }
+  { const [o, y] = rise(t, T(30.64), T(41.0)); set('t3', o, y); }
+
+  // deadline clock
+  set('clk', win(t, 0, T(41.0), 0, .3));
+  { const s = Math.round(2 * 3600 + 57 * 60 + 20 + Math.min(t, T(37.12)) * 3.9); const hh = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
+    $('clkT').textContent = (t < T(37.12) ? '⏰ ' : '✓ ') + `${hh}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`; }
+  $('clk').firstElementChild.style.borderColor = t < T(37.12) ? 'var(--red)' : 'var(--violet)';
+  $('clk').firstElementChild.style.background = t < T(37.12) ? 'rgba(255,92,122,.16)' : 'rgba(124,58,237,.3)';
+
+  // report: VLOOKUP → #N/A
+  set('rep', win(t, 0, T(9.45), 0, .2));
+  type('ty1', 'cu1', '=VLOOKUP(A2,Data!A:B,2,FALSE)', t, T(5.44), T(7.3), T(8.2));
+  const na = t >= T(8.24);
+  $('b2').innerHTML = na ? '<span class="r">#N/A</span>' : '';
+  $('b2').style.transform = `scale(${na ? 1 + .25 * (1 - eo(prog(t, T(8.24), .4))) : 1})`;
+
+  // data sheet: the name is there
+  set('dat', win(t, T(9.45), T(16.2), .25, .3), (1 - eo(prog(t, T(9.2), .4))) * 40);
+  const hl = t >= T(12.0);
+  $('r3').style.background = hl ? 'rgba(124,58,237,.35)' : 'transparent';
+  $('r3').style.boxShadow = hl ? 'inset 0 0 0 3px var(--lilac)' : 'none';
+
+  // compare: the hidden space
+  set('cmp', win(t, T(16.4), T(30.62), .35, .25), (1 - eo(prog(t, T(16.4), .4))) * 40);
+  const gIn = eo(prog(t, T(18.08), .5));
+  $('gap').style.width = (44 * gIn) + 'px';
+  $('gap').style.opacity = gIn;
+  set('neq', win(t, T(23.12), 99, .2, .1), 0, .7 + .3 * back(prog(t, T(23.12), .35)));
+  $('len1').style.opacity = eo(prog(t, T(28.62), .3));
+  $('len2').style.opacity = eo(prog(t, T(30.46), .3));
+  $('len2').style.background = 'rgba(255,92,122,.22)'; $('len2').style.borderColor = 'var(--red)';
+
+  // fix: TRIM → the salary appears
+  // step 1 (Data sheet): =TRIM(A3) in helper column C, then Paste Values over A; the hidden space disappears
+  set('fixD', win(t, T(30.64), T(36.05), .35, .25), (1 - eo(prog(t, T(30.64), .4))) * 40);
+  type('ty3', 'cu3', '=TRIM(A3)', t, T(31.84), T(32.5), T(34.6));
+  $('c3cell').textContent = t >= T(32.6) ? 'أحمد علي' : '';
+  const pv = eo(prog(t, T(34.72), .35));
+  set('pv', pv, (1 - pv) * 20);
+  const gapW = 44 * (1 - eo(prog(t, T(35.2), .45)));
+  $('gap2').style.width = gapW + 'px'; $('gap2').style.marginRight = (gapW > 1 ? 10 : 0) + 'px'; $('gap2').style.opacity = gapW > 1 ? 1 : 0;
+  // step 2 (Payroll): the same VLOOKUP now finds the name
+  set('fix', win(t, T(36.05), T(41.0), .3, .3), (1 - eo(prog(t, T(36.05), .35))) * 30);
+  type('ty2', 'cu2', '=VLOOKUP(A2,Data!A:B,2,FALSE)', t, T(36.12), T(36.9), T(37.1));
+  const ok = t >= T(37.12);
+  $('b2b').innerHTML = ok ? '<span class="v">12,500 ✓</span>' : '<span class="r">#N/A</span>';
+  $('b2b').style.transform = `scale(${ok ? 1 + .25 * (1 - eo(prog(t, T(37.12), .4))) : 1})`;
+
+  // captions
+  const caps = [['c1', 0, 5.2], ['c2', 5.44, 9.2], ['c3', 9.2, 12.0], ['c4', 12.0, 16.2], ['c5', 18.08, 20.1], ['c6', 20.24, 25.1],
+                ['c7', 25.28, 30.4], ['c7b', 30.46, 30.6], ['c8', 30.64, 34.6], ['c9', 34.72, 37.0], ['c10', 37.12, 41.0]];
+  for (const [id, s, e] of caps) { if (id === 'c7b') { set(id, win(t, T(s), T(e), .12, .12)); continue; } if (s === 0) { set(id, win(t, 0, T(e), 0, .3)); continue; } const [o, y] = rise(t, T(s), T(e)); set(id, o, y); }
+
+  // rule, follow, logo
+  set('rule', win(t, T(41.04), T(46.6), .35, .3), (1 - eo(prog(t, T(41.04), .4))) * 40);
+  { const [o, y] = rise(t, T(46.72), T(48.16) + 1.8); set('more', o, y); }
+  set('follow', win(t, T(48.16), T(48.16) + 1.8, .2, .3), 0, .8 + .2 * back(prog(t, T(48.16), .4)));
+  set('logo', win(t, 51.2, DUR + 1, .5, .1), 0, .94 + .06 * eo(prog(t, 51.2, .6)));
+}
+
+window.render = render; window.DUR = DUR;
+window.cover = () => render(T(23.5));
+window.__ready = document.fonts.ready.then(() => { render(0); return true; });
+</script>
+</body>
+</html>

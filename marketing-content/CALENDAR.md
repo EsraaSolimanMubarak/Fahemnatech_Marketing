@@ -71,3 +71,15 @@ Times are Cairo time. Status: draft / approved / scheduled / published.
 | 2026-12-12 | 20:30 | Facebook Reel | Learn live | FT-261212-F-01 | draft |
 | 2026-12-12 | 20:30 | TikTok | Learn live | FT-261212-T-01 | draft |
 | 2026-12-12 | 20:30 | YouTube Shorts | Learn live | FT-261212-Y-01 | draft |
+| 2026-12-16 | 20:30 | Instagram Reel | Learn live | FT-261216-I-01 | draft |
+| 2026-12-16 | 20:30 | Facebook Reel | Learn live | FT-261216-F-01 | draft |
+| 2026-12-16 | 20:30 | TikTok | Learn live | FT-261216-T-01 | draft |
+| 2026-12-16 | 20:30 | YouTube Shorts | Learn live | FT-261216-Y-01 | draft |
+| 2026-12-19 | 20:30 | Instagram Reel | Learn live | FT-261219-I-01 | draft |
+| 2026-12-19 | 20:30 | Facebook Reel | Learn live | FT-261219-F-01 | draft |
+| 2026-12-19 | 20:30 | TikTok | Learn live | FT-261219-T-01 | draft |
+| 2026-12-19 | 20:30 | YouTube Shorts | Learn live | FT-261219-Y-01 | draft |
+| 2026-12-23 | 20:30 | Instagram Reel | Learn live | FT-261223-I-01 | draft |
+| 2026-12-23 | 20:30 | Facebook Reel | Learn live | FT-261223-F-01 | draft |
+| 2026-12-23 | 20:30 | TikTok | Learn live | FT-261223-T-01 | draft |
+| 2026-12-23 | 20:30 | YouTube Shorts | Learn live | FT-261223-Y-01 | draft |

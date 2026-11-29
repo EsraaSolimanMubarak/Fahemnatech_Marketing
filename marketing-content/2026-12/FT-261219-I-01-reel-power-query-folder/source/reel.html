@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>FT-261219-I-01 «ساعتين كل يوم… بقوا ضغطة Refresh!» Power Query From Folder story Reel (1080x1920, 67 s, voice-over)</title>
+<!-- Timed to source/vo.mp3 (ElevenLabs Abdullah), which starts at O = 0.3 s. T(x) = VO word time + O. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; --red:#ff5c7a; --xl:#1f8f55; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  #glow { position:absolute; width:1600px; height:1600px; left:-260px; top:-200px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .a { position:absolute; opacity:0; will-change:transform,opacity; }
+  .txt { left:90px; right:90px; text-align:center; direction:rtl; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); } .r { color:var(--red); } .nw { white-space:nowrap; }
+  .title { top:180px; font-size:76px; font-weight:700; line-height:1.25; }
+  .cap { top:1290px; font-size:54px; font-weight:700; line-height:1.4; }
+  .cap span.box { display:inline-block; padding:10px 30px 16px; border-radius:24px; background:rgba(17,17,17,.82); border:2px solid rgba(196,181,253,.3); }
+
+  /* files */
+  .file { position:absolute; width:150px; height:180px; border-radius:16px 40px 16px 16px; background:#1e2b24; border:3px solid var(--xl);
+          display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; }
+  .file b { font-family:'Space Grotesk', sans-serif; font-size:40px; color:#7ee2a8; }
+  .file span { font-size:30px; font-weight:600; direction:rtl; }
+  #timer { left:0; right:0; top:960px; text-align:center; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:120px; direction:ltr; }
+  #month { left:0; right:0; top:1110px; text-align:center; font-size:64px; font-weight:700; color:var(--red); direction:rtl; }
+  #cp { left:0; right:0; top:900px; text-align:center; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:64px; direction:ltr; color:var(--lilac); }
+
+  #pq { left:0; right:0; top:620px; text-align:center; }
+  #pq .ic { display:inline-flex; width:300px; height:300px; border-radius:60px; background:linear-gradient(145deg, #7C3AED, #4c1d95); align-items:center; justify-content:center;
+            font-size:170px; box-shadow:0 30px 80px rgba(124,58,237,.5); }
+  #pq b { display:block; margin-top:36px; font-family:'Space Grotesk', sans-serif; font-size:110px; }
+
+  #folder { left:390px; top:640px; width:300px; height:240px; }
+  #folder .back { position:absolute; inset:0; border-radius:26px; background:#a78bfa; }
+  #folder .tab2 { position:absolute; left:0; top:-34px; width:130px; height:50px; border-radius:18px 18px 0 0; background:#a78bfa; }
+  #folder .front { position:absolute; left:0; right:0; bottom:0; height:180px; border-radius:20px; background:var(--violet); display:flex; align-items:center; justify-content:center;
+                   font-family:'Space Grotesk', sans-serif; font-size:46px; font-weight:700; }
+  #crumb { left:40px; right:40px; top:960px; direction:ltr; display:flex; justify-content:center; align-items:center; gap:10px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:38px; }
+  #crumb .c { white-space:nowrap; padding:10px 18px 14px; border-radius:18px; background:rgba(255,255,255,.06); border:3px solid rgba(196,181,253,.3); color:rgba(255,255,255,.45); }
+  #crumb .c.on { background:rgba(124,58,237,.4); border-color:var(--violet); color:#fff; }
+  #crumb i { font-style:normal; color:var(--lilac); }
+
+  /* combined table */
+  #tbl { left:90px; right:130px; top:520px; }
+  #tbl .hd, #tbl .rw { direction:rtl; display:grid; grid-template-columns:.85fr 1.6fr .9fr; font-size:48px; }
+  #tbl .hd { font-size:40px; color:var(--lilac); background:rgba(124,58,237,.3); border-radius:18px 18px 0 0; }
+  #tbl .hd > div, #tbl .rw > div { padding:18px 24px; }
+  #tbl .rw { border-bottom:2px solid rgba(196,181,253,.15); background:rgba(255,255,255,.03); overflow:hidden; }
+  #tbl .rw.empty { background:rgba(255,92,122,.12); }
+  #tbl .d { font-family:'Space Grotesk', sans-serif; direction:ltr; text-align:right; white-space:nowrap; font-size:44px; }
+  #tbl .n { font-family:'Space Grotesk', sans-serif; direction:ltr; text-align:left; }
+  #newfile { left:335px; top:440px; }
+  #refresh { left:290px; right:290px; top:1150px; text-align:center; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:64px; padding:18px 0 24px; border-radius:26px;
+             background:var(--volt); color:var(--carbon); box-shadow:0 14px 0 rgba(198,244,50,.3); }
+  #fast { left:0; right:0; top:1160px; text-align:center; font-size:62px; font-weight:700; direction:rtl; }
+
+  #warn { left:110px; right:150px; top:560px; direction:rtl; text-align:center; padding:40px 30px 46px; border-radius:32px; background:rgba(255,92,122,.08); border:3px solid var(--red); }
+  #warn h3 { font-size:72px; margin-bottom:26px; }
+  #warn .cols { direction:ltr; display:flex; justify-content:center; gap:16px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:44px; margin-top:18px; }
+  #warn .cols span { padding:10px 22px 14px; border-radius:14px; background:rgba(255,255,255,.08); }
+  #warn p { margin-top:28px; font-size:52px; font-weight:700; }
+
+  #rule { left:100px; right:140px; top:560px; direction:rtl; text-align:center; }
+  #rule h3 { font-size:76px; font-weight:700; margin-bottom:40px; }
+  #rule .rc { font-size:60px; font-weight:700; line-height:1.5; padding:34px 30px 42px; border-radius:30px; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.3); }
+
+  #more { top:700px; font-size:84px; font-weight:700; }
+  #follow { top:860px; font-size:170px; font-weight:700; color:var(--volt); }
+  #logo { left:0; right:0; top:640px; text-align:center; }
+  #logo .mk { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:300px; line-height:1; direction:ltr; display:inline-flex; align-items:baseline; gap:20px; }
+  #logo .mk i { width:76px; height:76px; border-radius:50%; background:var(--volt); display:inline-block; }
+  #logo .nm { margin-top:40px; font-size:96px; font-weight:700; }
+  #logo .sl { margin-top:20px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:52px; color:var(--lilac); }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<div id="t1" class="a txt title">ساعتين كل يوم…<br>بقوا <span class="v">ضغطة <span class="en">Refresh</span>!</span></div>
+<div id="t2" class="a txt title">الحل: <span class="en">Power Query</span></div>
+<div id="t3" class="a txt title">وتاني يوم؟</div>
+
+<div id="files"></div>
+<div id="cp" class="a">Ctrl+C · Ctrl+V</div>
+<div id="timer" class="a">0:00:00</div>
+<div id="month" class="a">≈ <span class="en">40</span> ساعة في الشهر 😩</div>
+
+<div id="pq" class="a"><div class="ic">⚡</div><b>Power Query</b></div>
+
+<div id="folder" class="a"><div class="tab2"></div><div class="back"></div><div class="front">Branches</div></div>
+<div id="crumb" class="a"><span class="c" id="k1">Data</span><i>›</i><span class="c" id="k2">Get Data</span><i>›</i><span class="c" id="k4">From File</span><i>›</i><span class="c" id="k3">From Folder</span></div>
+
+<div id="tbl" class="a">
+  <div class="hd en" style="direction:rtl"><div>Branch</div><div>Date</div><div>Sales</div></div>
+  <div class="rw" id="w1"><div>فرع 1</div><div class="d" id="d1">12/1/2026</div><div class="n" id="n1">8,400</div></div>
+  <div class="rw empty" id="w2"><div></div><div></div><div></div></div>
+  <div class="rw" id="w3"><div>فرع 2</div><div class="d" id="d3">2026.01.12</div><div class="n" id="n3">6,150</div></div>
+  <div class="rw empty" id="w4"><div></div><div></div><div></div></div>
+  <div class="rw" id="w5"><div>فرع 3</div><div class="d" id="d5">12-1-26</div><div class="n" id="n5">7,900</div></div>
+  <div class="rw" id="w6"><div class="nw" style="font-size:44px">لحد فرع <span class="en">10</span>…</div><div class="d" id="d6">…</div><div class="n">…</div></div>
+</div>
+<div id="newfile" class="a" style="display:flex;gap:14px"><div class="file" style="position:relative;width:120px;height:150px"><b>xlsx</b><span>فرع 1</span></div><div class="file" style="position:relative;width:120px;height:150px"><b>xlsx</b><span>فرع 2</span></div><div class="file" style="position:relative;width:120px;height:150px"><b>xlsx</b><span>…</span></div></div>
+<div id="refresh" class="a">⟳ Refresh All</div>
+<div id="fast" class="a">⏱ في أقل من دقيقة ✓</div>
+
+<div id="warn" class="a">
+  <h3>⚠️ خلي بالك</h3>
+  <div style="font-size:46px;font-weight:600">كل الملفات لازم يبقى فيها:</div>
+  <div class="cols"><span>Branch</span><span>Date</span><span>Sales</span></div>
+  <p>نفس الأعمدة · ونفس الأسماء</p>
+</div>
+
+<div id="rule" class="a">
+  <h3>الخلاصة 📌</h3>
+  <div class="rc">أي حاجة بتعملها كل يوم<br>بنفس الخطوات…<br>اعملها مرة في <span class="en">Power Query</span><br><span class="v">وخلّي الـ <span class="en">Refresh</span> يكمّل</span></div>
+</div>
+<div id="more" class="a txt">لو عايز تفهم أكتر…</div>
+<div id="follow" class="a txt">تابعنا</div>
+<div id="logo" class="a"><div class="mk">f<i></i></div><div class="nm">فهمنـا تك</div><div class="sl">Learn live. Build for real.</div></div>
+
+<div id="c1"  class="a txt cap"><span class="box">كل يوم: <span class="en">10</span> ملفات <span class="en">Excel</span> من <span class="en">10</span> فروع</span></div>
+<div id="c2"  class="a txt cap"><span class="box">يفتح كل ملف… كوبي… بيست</span></div>
+<div id="c3"  class="a txt cap"><span class="box">ساعتين × حوالي <span class="en">20</span> يوم شغل</span></div>
+<div id="c5"  class="a txt cap"><span class="box">لحد ما عرف أداة اسمها <span class="en">Power Query</span></span></div>
+<div id="c6"  class="a txt cap"><span class="box">أول مرة بس: حط الملفات<br>في فولدر واحد</span></div>
+<div id="c7"  class="a txt cap" style="font-size:48px"><span class="box">من تبويب <span class="en">Data</span>:<br><span class="en nw">Get Data › From File › From Folder</span></span></div>
+<div id="c8"  class="a txt cap"><span class="box">بيقرا كل الملفات…<br>ويجمعهم في جدول واحد</span></div>
+<div id="c9"  class="a txt cap"><span class="box">وبينضّف: يشيل الصفوف الفاضية<br>ويظبط التواريخ</span></div>
+<div id="c10" class="a txt cap"><span class="box">ملفات النهارده في نفس الفولدر…</span></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, s, d) => clamp((t - s) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (t, s, e, fi = .3, fo = .3) => Math.min(fi ? eo(prog(t, s, fi)) : (t >= s ? 1 : 0), 1 - prog(t, e - fo, fo));
+const set = (id, o, ty = 0, sc = 1) => { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${ty}px) scale(${sc})`; };
+const rise = (t, s, e) => { const o = win(t, s, e, .35, .3); return [o, (1 - eo(prog(t, s, .35))) * 40]; };
+
+const O = 0.3, DUR = 68;
+const T = x => x + O;
+
+// ten branch files: grid 5 × 2, then they fly into the folder (20.04 → 22.4)
+const FX = i => 105 + (i % 5) * 180, FY = i => 460 + Math.floor(i / 5) * 220;
+for (let i = 0; i < 10; i++) {
+  const d = document.createElement('div'); d.className = 'file a'; d.id = 'f' + i;
+  d.innerHTML = `<b>xlsx</b><span>فرع ${i + 1}</span>`; $('files').appendChild(d);
+}
+
+function render(t) {
+  $('glow').style.transform = `translate(${Math.sin(t * .35) * 60}px, ${Math.cos(t * .3) * 40}px)`;
+
+  // titles
+  set('t1', win(t, 0, T(14.5), 0, .3));
+  { const [o, y] = rise(t, T(17.36), T(35.8)); set('t2', o, y); }
+  { const [o, y] = rise(t, T(35.88), T(45.84)); set('t3', o, y); }
+
+  // files: in at 0–4.8 (first 3 already there at frame 0), dim during copy/paste, gone 9.2; back for the folder
+  for (let i = 0; i < 10; i++) {
+    const s = i < 3 ? 0 : T(2.08 + (i - 3) * .35);
+    let o = (i < 3 ? 1 : eo(prog(t, s, .3))) * (1 - prog(t, T(9.1), .3));
+    let x = FX(i), y = FY(i), sc = i < 3 ? 1 : .7 + .3 * back(prog(t, s, .35));
+    // copy/paste: one file at a time pulses
+    if (t > T(4.88) && t < T(9.2)) { const k = Math.floor((t - T(4.88)) / .43) % 10; if (k === i) sc = 1.12; }
+    // second appearance: fly into the folder
+    if (t >= T(18.6)) {
+      const fi = eo(prog(t, T(18.6), .3)), fly = eio(prog(t, T(20.04) + i * .12, .6));
+      x = FX(i) + (465 - FX(i)) * fly; y = FY(i) + (700 - FY(i)) * fly;
+      o = fi * (1 - prog(t, T(20.04) + i * .12 + .5, .15)); sc = 1 - .5 * fly;
+    }
+    const e = $('f' + i); e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.opacity = o; e.style.transform = `scale(${sc})`;
+  }
+  set('cp', win(t, T(6.4), T(9.2), .25, .3));
+  // timer counts to 2:00:00, then the month line
+  set('timer', win(t, T(9.28), T(14.5), .25, .3));
+  { const p = eo(prog(t, T(9.28), .9)); const s = Math.round(p * 7200); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    $('timer').textContent = `⏱ ${h}:${String(m).padStart(2, '0')}:${String(ss).padStart(2, '0')}`; $('timer').style.color = p >= 1 ? 'var(--red)' : '#fff'; }
+  set('month', win(t, T(11.52), T(14.5), .3, .3), 0, .8 + .2 * back(prog(t, T(11.52), .4)));
+
+  // Power Query reveal
+  set('pq', win(t, T(14.8), T(18.5), .3, .3), 0, .7 + .3 * back(prog(t, T(17.36), .45)));
+
+  // folder + ribbon path (18.6 → 26.5), folder again for the new file (35.9 → 41)
+  const folderO = Math.max(win(t, T(18.6), T(26.5), .3, .3), win(t, T(35.88), T(40.5), .3, .3));
+  set('folder', folderO, 0, 1 + .06 * Math.sin(Math.PI * prog(t, T(21.68), .3)) + .06 * Math.sin(Math.PI * prog(t, T(38.9), .3)));
+  set('crumb', win(t, T(22.44), T(26.5), .3, .3));
+  $('k1').className = 'c' + (t >= T(23.12) ? ' on' : ''); $('k2').className = 'c' + (t >= T(24.56) ? ' on' : ''); $('k4').className = 'c' + (t >= T(24.84) ? ' on' : ''); $('k3').className = 'c' + (t >= T(25.4) ? ' on' : '');
+
+  // combined table: appears 29.6; empty rows collapse 32.96; dates fixed 34.4; refreshed 41.56
+  const tblO = Math.max(win(t, T(26.6), T(35.8), .35, .3), win(t, T(40.4), T(45.84), .3, .3));
+  set('tbl', tblO, (1 - eo(prog(t, T(26.6), .4))) * 30);
+  ['w1', 'w2', 'w3', 'w4', 'w5', 'w6'].forEach((id, i) => { if (t < T(32.96)) $(id).style.opacity = eo(prog(t, T(27.3) + i * .45, .3)); });
+  const col = eo(prog(t, T(32.96), .5));
+  for (const id of ['w2', 'w4']) { const e = $(id); e.style.height = (88 * (1 - col)) + 'px'; e.style.opacity = 1 - col; }
+  const fixed = t >= T(34.4);
+  $('d1').textContent = fixed ? '12-Jan-2026' : '12/1/2026';
+  $('d3').textContent = fixed ? '12-Jan-2026' : '2026.01.12';
+  $('d5').textContent = fixed ? '12-Jan-2026' : '12-1-26';
+  for (const id of ['d1', 'd3', 'd5']) $(id).style.color = fixed ? 'var(--lilac)' : '#ffb4c2';
+  if (t < T(40.56)) { $('n1').textContent = '8,400'; $('n3').textContent = '6,150'; $('n5').textContent = '7,900'; }
+  if (t >= T(40.56)) { // after Refresh: today's numbers
+    $('d1').textContent = '13-Jan-2026'; $('d3').textContent = '13-Jan-2026'; $('d5').textContent = '13-Jan-2026';
+    $('n1').textContent = '9,120'; $('n3').textContent = '5,870'; $('n5').textContent = '8,340';
+    const fl = 1 - prog(t, T(41.56), .8);
+    for (const id of ['w1', 'w3', 'w5', 'w6']) $(id).style.background = `rgba(196,181,253,${.22 * fl})`;
+  } else for (const id of ['w1', 'w3', 'w5', 'w6']) $(id).style.background = 'rgba(255,255,255,.03)';
+
+  // next day: new file drops into the folder, then Refresh
+  { const p = prog(t, T(37.2), .9); set('newfile', win(t, T(37.2), T(39.0), .2, .3), -200 + 260 * eio(p), 1 - .3 * p); }
+  set('refresh', win(t, T(39.96), T(41.5), .25, .3), 0, t >= T(40.56) && t < T(40.8) ? .92 : 1);
+  set('fast', win(t, T(44.32), T(45.84), .25, .3), 0, .85 + .15 * back(prog(t, T(44.32), .35)));
+
+  // warning, rule, follow, logo
+  set('warn', win(t, T(45.92), T(51.95), .35, .3), (1 - eo(prog(t, T(45.92), .4))) * 40);
+  set('rule', win(t, T(52.0), T(59.9), .35, .3), (1 - eo(prog(t, T(52.0), .4))) * 40);
+  { const [o, y] = rise(t, T(59.92), T(61.44) + 1.8); set('more', o, y); }
+  set('follow', win(t, T(61.44), T(61.44) + 1.8, .2, .3), 0, .8 + .2 * back(prog(t, T(61.44), .4)));
+  set('logo', win(t, 63.6, DUR + 1, .5, .1), 0, .94 + .06 * eo(prog(t, 63.6, .6)));
+
+  // captions
+  const caps = [['c1', 0, 4.8], ['c2', 4.88, 9.2], ['c3', 11.2, 14.5], ['c5', 14.52, 18.56], ['c6', 18.6, 22.4], ['c7', 22.44, 26.5],
+                ['c8', 26.56, 31.52], ['c9', 31.6, 35.8], ['c10', 35.88, 39.9]];
+  for (const [id, s, e] of caps) { if (s === 0) { set(id, win(t, 0, T(e), 0, .3)); continue; } const [o, y] = rise(t, T(s), T(e)); set(id, o, y); }
+}
+
+window.render = render; window.DUR = DUR;
+window.cover = () => render(T(10.6));
+window.__ready = document.fonts.ready.then(() => { render(0); return true; });
+</script>
+</body>
+</html>
