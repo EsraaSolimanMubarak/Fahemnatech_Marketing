@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>FT-261223-I-01 «التقرير بيوصل للمدير لوحده» Power BI scheduled refresh + subscription story Reel (1080x1920, 56 s, voice-over)</title>
+<!-- Timed to source/vo.mp3 (ElevenLabs Abdullah), which starts at O = 0.3 s. T(x) = VO word time + O. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; --red:#ff5c7a; --pbi:#f2c811; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  #glow { position:absolute; width:1600px; height:1600px; left:-260px; top:-200px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .a { position:absolute; opacity:0; will-change:transform,opacity; }
+  .txt { left:90px; right:90px; text-align:center; direction:rtl; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); } .r { color:var(--red); } .nw { white-space:nowrap; }
+  .title { top:180px; font-size:74px; font-weight:700; line-height:1.25; }
+  .cap { left:110px; right:130px; top:1290px; font-size:52px; font-weight:700; line-height:1.4; }
+  .cap span.box { display:inline-block; padding:10px 30px 16px; border-radius:24px; background:rgba(17,17,17,.82); border:2px solid rgba(196,181,253,.3); }
+
+  #cal { left:0; right:0; top:450px; text-align:center; }
+  #cal > span { display:inline-block; font-size:56px; font-weight:700; padding:10px 34px 16px; border-radius:24px; background:rgba(255,255,255,.07); border:3px solid rgba(196,181,253,.4); direction:rtl; }
+  #ask { left:180px; right:180px; top:640px; direction:rtl; font-size:62px; font-weight:700; padding:30px 40px 38px; border-radius:40px 40px 40px 10px; background:#26262b; border:2px solid rgba(196,181,253,.3); }
+  #ask small { display:block; font-size:36px; color:var(--lilac); font-weight:600; margin-bottom:6px; }
+
+  #loop { left:110px; right:150px; top:520px; display:grid; grid-template-columns:1fr 1fr; gap:24px; direction:rtl; }
+  .st { font-size:50px; font-weight:700; padding:30px 20px 36px; border-radius:28px; text-align:center; background:rgba(255,255,255,.05); border:3px solid rgba(196,181,253,.25); }
+  .st.on { background:rgba(124,58,237,.38); border-color:var(--violet); }
+  #weekly { left:0; right:0; top:1000px; text-align:center; font-size:64px; font-weight:700; color:var(--red); direction:rtl; }
+
+  #pbi { left:0; right:0; top:560px; text-align:center; }
+  #pbi .ic { display:inline-flex; gap:16px; align-items:flex-end; height:260px; padding:30px 44px; border-radius:50px; background:rgba(242,200,17,.12); border:3px solid var(--pbi); }
+  #pbi .ic i { display:block; width:56px; border-radius:10px; background:var(--pbi); }
+  #pbi b { display:block; margin-top:34px; font-family:'Space Grotesk', sans-serif; font-size:110px; }
+
+  .pane { left:100px; right:140px; top:470px; direction:ltr; padding:34px 36px 40px; border-radius:30px; background:#1b1b1f; border:2px solid rgba(196,181,253,.3); font-family:'Space Grotesk', sans-serif; }
+  .pane h4 { font-size:44px; margin-bottom:26px; color:var(--lilac); }
+  .ln { display:flex; justify-content:space-between; align-items:center; font-size:44px; padding:20px 0; border-top:2px solid rgba(196,181,253,.12); }
+  .tog { width:120px; height:64px; border-radius:32px; background:#3a3a40; position:relative; }
+  .tog i { position:absolute; top:6px; left:6px; width:52px; height:52px; border-radius:50%; background:#fff; }
+  .val { padding:8px 24px 12px; border-radius:14px; background:rgba(124,58,237,.3); border:2px solid var(--violet); }
+  .seg { display:flex; gap:12px; }
+  .seg span { padding:8px 22px 12px; border-radius:14px; background:rgba(255,255,255,.06); border:2px solid rgba(196,181,253,.25); color:rgba(255,255,255,.55); }
+  .seg span.on { background:var(--violet); border-color:var(--violet); color:#fff; }
+  .note { margin-top:22px; font-size:36px; color:var(--lilac); direction:rtl; text-align:right; font-family:'IBM Plex Sans Arabic', sans-serif; }
+
+  #mail { left:110px; right:150px; top:600px; direction:ltr; padding:30px 34px 36px; border-radius:30px; background:#f4f4f6; color:#111; box-shadow:0 30px 80px rgba(0,0,0,.5); font-family:'Space Grotesk', sans-serif; }
+  #mail .from { font-size:34px; color:#555; }
+  #mail .sub { font-size:50px; font-weight:700; margin:8px 0 18px; }
+  #mail .chart { display:flex; gap:14px; align-items:flex-end; height:200px; padding:16px; border-radius:16px; background:#e7e3f7; }
+  #mail .chart i { flex:1; border-radius:8px 8px 2px 2px; background:var(--violet); }
+  #mail .ts { margin-top:16px; font-size:32px; color:#444; }
+  #self { left:0; right:0; top:1110px; text-align:center; font-size:66px; font-weight:700; color:var(--volt); direction:rtl; }
+
+  #mona { left:110px; right:150px; top:560px; display:flex; flex-direction:column; gap:26px; direction:rtl; }
+  #mona .row2 { font-size:62px; font-weight:700; padding:30px 36px 38px; border-radius:28px; text-align:center; }
+  #m1 { background:rgba(124,58,237,.35); border:3px solid var(--violet); }
+  #m2 { background:rgba(255,255,255,.04); border:3px solid rgba(196,181,253,.2); color:rgba(255,255,255,.45); text-decoration:line-through; text-decoration-thickness:5px; }
+
+  #rule { left:100px; right:140px; top:560px; direction:rtl; text-align:center; }
+  #rule h3 { font-size:72px; font-weight:700; margin-bottom:36px; line-height:1.3; }
+  #rule .rc { font-size:64px; font-weight:700; line-height:1.5; padding:34px 30px 42px; border-radius:30px; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.3); }
+
+  #more { top:700px; font-size:84px; font-weight:700; }
+  #follow { top:860px; font-size:170px; font-weight:700; color:var(--volt); }
+  #logo { left:0; right:0; top:640px; text-align:center; }
+  #logo .mk { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:300px; line-height:1; direction:ltr; display:inline-flex; align-items:baseline; gap:20px; }
+  #logo .mk i { width:76px; height:76px; border-radius:50%; background:var(--volt); display:inline-block; }
+  #logo .nm { margin-top:40px; font-size:96px; font-weight:700; }
+  #logo .sl { margin-top:20px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:52px; color:var(--lilac); }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<div id="t1" class="a txt title">التقرير بيوصل للمدير <span class="v">لوحده</span>…<br>كل حد <span class="en">9</span> الصبح!</div>
+<div id="t2" class="a txt title">الخطوة <span class="en">1</span>: الريفريش التلقائي</div>
+<div id="t3" class="a txt title">الخطوة <span class="en">2</span>: الاشتراك</div>
+<div id="t4" class="a txt title">والنتيجة؟</div>
+
+<div id="cal" class="a"><span>📅 يوم الحد · <span class="en">9:00 AM</span></span></div>
+<div id="ask" class="a"><small>💬 المدير</small>فين تقرير المبيعات؟</div>
+
+<div id="loop" class="a">
+  <div class="st" id="s1">📂 تفتح الملف</div>
+  <div class="st" id="s2">🔄 تحدّث الأرقام</div>
+  <div class="st" id="s3">📸 سكرين شوت</div>
+  <div class="st" id="s4">✉️ تبعت</div>
+</div>
+<div id="weekly" class="a">… وكل أسبوع من الأول 😩</div>
+
+<div id="pbi" class="a"><div class="ic"><i style="height:90px"></i><i style="height:150px"></i><i style="height:200px"></i></div><b>Power BI</b></div>
+
+<div id="p1" class="a pane">
+  <h4>Scheduled refresh</h4>
+  <div class="ln"><span>Keep your data up to date</span><span class="tog" id="tg"><i id="tgk"></i></span></div>
+  <div class="ln"><span>Frequency</span><span class="val">Daily</span></div>
+  <div class="ln"><span>Time</span><span class="val">7:00 AM</span></div>
+  <div class="note">* لو الداتا على جهازك أو سيرفر داخلي محتاج <span class="en">Gateway</span></div>
+</div>
+
+<div id="p2" class="a pane">
+  <h4>Subscribe to report</h4>
+  <div class="ln"><span>To</span><span class="val" id="to">manager@company.com</span></div>
+  <div class="ln"><span>Repeat</span><span class="seg"><span id="g1">Daily</span><span id="g2">Weekly</span><span id="g3">Monthly</span></span></div>
+  <div class="ln"><span>On</span><span class="val" id="on">Sunday · 9:00 AM</span></div>
+</div>
+
+<div id="mail" class="a">
+  <div class="from">Power BI · Sun 9:00 AM</div>
+  <div class="sub">📊 Weekly Sales Report</div>
+  <div class="chart"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:95%"></i></div>
+  <div class="ts">Data refreshed today, 7:00 AM ✓</div>
+</div>
+<div id="self" class="a">… لوحده ✓</div>
+
+<div id="mona" class="a">
+  <div class="row2" id="m1">🔍 منى بتحلّل الأرقام</div>
+  <div class="row2" id="m2">📋 تنسخ الأرقام</div>
+</div>
+
+<div id="rule" class="a">
+  <h3>ده اللي اسمه أوتوميشن ⚙️<br><span class="en l" style="font-size:52px">Automation</span></h3>
+  <div class="rc">أي تقرير بيتكرر في معاد ثابت…<br><span class="v">خلّيه يشتغل لوحده</span></div>
+</div>
+<div id="more" class="a txt">لو عايز تفهم أكتر…</div>
+<div id="follow" class="a txt">تابعنا</div>
+<div id="logo" class="a"><div class="mk">f<i></i></div><div class="nm">فهمنـا تك</div><div class="sl">Learn live. Build for real.</div></div>
+
+<div id="c1" class="a txt cap"><span class="box">كل حد <span class="en">9</span> الصبح: «فين التقرير؟»</span></div>
+<div id="c2" class="a txt cap"><span class="box">منى كانت بتعمل ده بإيدها…<br>كل أسبوع</span></div>
+<div id="c3" class="a txt cap" style="font-size:48px"><span class="box"><span class="nw">لحد ما عملت أوتوميشن <span class="en">(Automation)</span></span><br>للتقرير على <span class="en">Power BI</span></span></div>
+<div id="c4" class="a txt cap" style="font-size:46px"><span class="box">الريفريش التلقائي <span class="en nw">(Scheduled refresh)</span><br>من غير ما حد يفتح حاجة</span></div>
+<div id="c5" class="a txt cap"><span class="box">الاشتراك <span class="en">(Subscribe)</span>:<br><span class="nw">كل يوم · كل أسبوع · كل شهر</span></span></div>
+<div id="c6" class="a txt cap"><span class="box">على إيميل المدير… بأرقام النهارده</span></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, s, d) => clamp((t - s) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (t, s, e, fi = .3, fo = .3) => Math.min(fi ? eo(prog(t, s, fi)) : (t >= s ? 1 : 0), 1 - prog(t, e - fo, fo));
+const set = (id, o, ty = 0, sc = 1) => { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${ty}px) scale(${sc})`; };
+const rise = (t, s, e) => { const o = win(t, s, e, .35, .3); return [o, (1 - eo(prog(t, s, .35))) * 40]; };
+
+const O = 0.3, DUR = 57;
+const T = x => x + O;
+
+function render(t) {
+  $('glow').style.transform = `translate(${Math.sin(t * .35) * 60}px, ${Math.cos(t * .3) * 40}px)`;
+
+  // titles
+  set('t1', win(t, 0, T(11.6), 0, .3));
+  { const [o, y] = rise(t, T(15.36), T(23.0)); set('t2', o, y); }
+  { const [o, y] = rise(t, T(23.2), T(31.9)); set('t3', o, y); }
+  { const [o, y] = rise(t, T(31.9), T(38.56)); set('t4', o, y); }
+
+  // Sunday 9:00 + the manager's question (frame 0)
+  if (t < T(20)) set('cal', win(t, 0, T(4.8), 0, .3));
+  else set('cal', win(t, T(32.12), T(34.06), .3, .3), 330, 1.35 + .1 * back(prog(t, T(32.12), .4)) - .1);   // «يوم الحد الساعة تسعة» again before the email lands
+  set('ask', win(t, 0, T(4.8), 0, .3), 0, t < T(2.04) ? 1 : 1 + .05 * Math.sin(Math.PI * prog(t, T(2.04), .35)));
+
+  // Mona's manual loop
+  set('loop', win(t, T(4.84), T(11.5), .3, .3), (1 - eo(prog(t, T(4.84), .35))) * 30);
+  const steps = [T(5.64), T(6.72), T(8.48), T(9.28)];
+  steps.forEach((s, i) => { $('s' + (i + 1)).className = 'st' + (t >= s && t < (steps[i + 1] || T(10.6)) ? ' on' : ''); });
+  if (t >= T(10.36)) { const k = Math.floor((t - T(10.36)) / .3) % 4; steps.forEach((s, i) => $('s' + (i + 1)).className = 'st' + (i === k ? ' on' : '')); }
+  set('weekly', win(t, T(10.36), T(11.5), .25, .3), 0, .85 + .15 * back(prog(t, T(10.36), .35)));
+
+  // Power BI
+  set('pbi', win(t, T(11.6), T(15.2), .3, .3), 0, .75 + .25 * back(prog(t, T(14.0), .45)));
+
+  // step 1: scheduled refresh
+  set('p1', win(t, T(15.5), T(23.0), .35, .3), (1 - eo(prog(t, T(15.5), .4))) * 30);
+  const tg = eo(prog(t, T(16.4), .35));
+  $('tgk').style.left = (6 + 56 * tg) + 'px';
+  $('tg').style.background = tg > .5 ? 'var(--violet)' : '#3a3a40';
+
+  // step 2: subscription
+  set('p2', win(t, T(23.0), T(31.9), .35, .3), (1 - eo(prog(t, T(23.0), .4))) * 30);
+  $('to').style.opacity = eo(prog(t, T(25.92), .3));
+  const seg = t >= T(29.76) ? 3 : t >= T(28.48) ? 2 : t >= T(27.4) ? 1 : 0;
+  const fin = t >= T(30.4) ? 2 : seg;   // settles on Weekly
+  for (let i = 1; i <= 3; i++) $('g' + i).className = i === fin ? 'on' : '';
+  $('on').style.opacity = t >= T(30.4) ? 1 : 0;
+
+  // result: the email arrives by itself
+  { const p = eo(prog(t, T(33.76), .5)); set('mail', win(t, T(33.76), T(38.56), .35, .3), (1 - p) * -120, .92 + .08 * p); }
+  set('self', win(t, T(35.92), T(38.56), .25, .3), 0, .85 + .15 * back(prog(t, T(35.92), .35)));
+
+  // Mona analyses, not copies
+  set('mona', win(t, T(38.64), T(42.5), .3, .3), (1 - eo(prog(t, T(38.64), .35))) * 30);
+  $('m2').style.opacity = eo(prog(t, T(41.24), .3));
+
+  // rule, follow (held ≥ 1.4 s), logo
+  set('rule', win(t, T(42.56), T(48.42), .35, .3), (1 - eo(prog(t, T(42.56), .4))) * 40);
+  { const [o, y] = rise(t, T(48.48), T(50.08) + 1.8); set('more', o, y); }
+  set('follow', win(t, T(50.08), T(50.08) + 1.8, .2, .3), 0, .8 + .2 * back(prog(t, T(50.08), .4)));
+  set('logo', win(t, 52.3, DUR + 1, .5, .1), 0, .94 + .06 * eo(prog(t, 52.3, .6)));
+
+  // captions
+  const caps = [['c1', 0, 4.8], ['c2', 4.84, 11.5], ['c3', 11.6, 15.2], ['c4', 18.0, 23.0], ['c5', 25.2, 31.04], ['c6', 33.76, 38.56]];
+  for (const [id, s, e] of caps) { if (s === 0) { set(id, win(t, 0, T(e), 0, .3)); continue; } const [o, y] = rise(t, T(s), T(e)); set(id, o, y); }
+}
+
+window.render = render; window.DUR = DUR;
+window.cover = () => render(T(35.9));
+window.__ready = document.fonts.ready.then(() => { render(0); return true; });
+</script>
+</body>
+</html>
