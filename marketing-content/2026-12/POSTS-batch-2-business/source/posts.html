@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Posts batch 2: carousel «5 أرقام (KPIs) لازم أي بيزنس يتابعها» (slides 0–6) + single image «من السؤال للقرار» (slide 7)</title>
+<!-- Render: node marketing-content/tools/render-reel.mjs posts.html <tmp> --only 0,1,2,3,4,5,6,7 --size 1080x1350  (and 1080x1080 for YouTube) -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; --red:#ff5c7a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:100vw; height:100vh; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  .bg1 { position:absolute; width:70vmin; height:70vmin; right:-22vmin; top:-26vmin; border-radius:50%; background:#2b1d45; }
+  .bg2 { position:absolute; width:48vmin; height:48vmin; right:-8vmin; top:-30vmin; border-radius:50%; background:#40286f; }
+  .bg3 { position:absolute; width:46vmin; height:46vmin; left:-20vmin; bottom:-24vmin; border-radius:50%; background:#1f1830; }
+  .slide { position:absolute; inset:0; padding:5.6vmin 80px 5.6vmin; display:none; flex-direction:column; direction:rtl; }
+  .slide.on { display:flex; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); } .r { color:var(--red); } .nw { white-space:nowrap; }
+
+  .top { display:flex; justify-content:space-between; align-items:center; }
+  .lock { display:flex; align-items:center; gap:1.4vmin; direction:ltr; }
+  .lock img { width:6.4vmin; height:6.4vmin; border-radius:1.6vmin; }
+  .lock b { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:3.9vmin; letter-spacing:-.02em; }
+  .lock b span { color:var(--lilac); }
+  .lock b i { font-style:normal; color:var(--volt); }
+  .tag { font-size:2.5vmin; font-weight:700; padding:.5vmin 2.2vmin .9vmin; border-radius:99px; background:rgba(124,58,237,.3); border:2px solid rgba(124,58,237,.9); }
+  .pg { font-family:'Space Grotesk', sans-serif; font-size:2.5vmin; font-weight:700; color:var(--lilac); direction:ltr; }
+
+  .main { flex:1; display:flex; flex-direction:column; justify-content:center; gap:2.6vmin; }
+  h1 { font-size:7.4vmin; font-weight:700; line-height:1.2; }
+  h2 { font-size:5.6vmin; font-weight:700; line-height:1.25; }
+  .num { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:11vmin; line-height:1; color:var(--lilac); }
+  .sub { font-size:3vmin; line-height:1.5; color:rgba(255,255,255,.85); }
+  .lbl { font-size:2.5vmin; font-weight:700; color:var(--lilac); margin-bottom:.6vmin; }
+.box2 { padding:1.8vmin 2.8vmin 2.2vmin; border-radius:2.2vmin; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.28); font-size:3vmin; font-weight:600; }
+  .steps.sm { gap:1vmin; } .steps.sm .st { font-size:2.55vmin; padding:1.1vmin 2vmin; } .steps.sm .st b { width:4.4vmin; height:4.4vmin; }
+  .st .nb { width:auto; height:auto; background:none; border-radius:0; display:inline; font-family:inherit; font-size:inherit; }
+  .bad { padding:2vmin 2.8vmin 2.4vmin; border-radius:2.2vmin; background:rgba(255,92,122,.08); border:2px solid rgba(255,92,122,.55); font-size:3vmin; line-height:1.5; }
+  .good { padding:2vmin 2.8vmin 2.4vmin; border-radius:2.2vmin; background:rgba(124,58,237,.22); border:2px solid rgba(124,58,237,.85); font-size:3vmin; line-height:1.5; font-weight:600; }
+  .code { display:inline-block; font-family:Consolas, monospace; direction:ltr; unicode-bidi:isolate; font-size:2.7vmin; padding:.1vmin 1.2vmin .4vmin; border-radius:1vmin; background:#1d1d21; border:1px solid rgba(196,181,253,.35); }
+  .path { display:inline-block; font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:1.4vmin; }
+  .chip { font-size:2.7vmin; font-weight:700; padding:.8vmin 2.2vmin 1.2vmin; border-radius:99px; background:rgba(255,255,255,.06); border:2px solid rgba(196,181,253,.3); }
+  .steps { display:flex; flex-direction:column; gap:1.3vmin; }
+  .st { display:flex; align-items:center; gap:2vmin; font-size:2.9vmin; font-weight:600; line-height:1.4; padding:1.5vmin 2.2vmin; border-radius:1.8vmin; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.2); }
+  .st b { flex:none; width:5vmin; height:5vmin; border-radius:50%; background:var(--violet); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk', sans-serif; font-size:2.4vmin; }
+  .foot { display:flex; justify-content:space-between; align-items:center; font-size:2.4vmin; font-weight:600; }
+  .foot .sl { font-family:'Space Grotesk', sans-serif; font-weight:500; color:var(--lilac); direction:ltr; }
+  .swipe { color:var(--lilac); }
+  @media (min-aspect-ratio: 1/1) { .main { gap:2.1vmin; } }
+  @media (max-aspect-ratio: 9/10) { .main { zoom:1.13; } .top, .foot { zoom:1.08; } }
+</style>
+</head>
+<body>
+<div class="bg1"></div><div class="bg2"></div><div class="bg3"></div>
+
+<!-- 0 · cover -->
+<section class="slide" data-i="0">
+  <div class="top"><div class="lock"><img src="assets/logo-icon.png"><b>fahemna<span>tech</span><i>.</i></b></div><span class="tag">بيزنس · <span class="en">KPIs</span></span></div>
+  <div class="main">
+    <div class="chips"><span class="chip">تحليل البيانات للبيزنس</span></div>
+    <h1><span class="en">5</span> أرقام <span class="en">(KPIs)</span><br>لازم أي بيزنس<br><span class="v">يتابعها</span></h1>
+    <div class="sub">الأرقام دي بتقولك البيزنس ماشي صح ولا لأ…<br>وكل رقم وراه سؤال، وقرار.</div>
+  </div>
+  <div class="foot"><span class="swipe">اسحب ←</span><span class="pg">1 / 7</span></div>
+</section>
+
+<!-- 1 · Average Order Value (AOV) -->
+<section class="slide" data-i="1">
+  <div class="top"><div class="lock"><img src="assets/logo-icon.png"><b>fahemna<span>tech</span><i>.</i></b></div><span class="pg">2 / 7</span></div>
+  <div class="main">
+    <div class="num">01</div>
+    <h2>متوسط قيمة الأوردر<br><span class="en l" style="font-size:3.6vmin">Average Order Value (AOV)</span></h2>
+    <div class="sub">بيجاوب على: <b style="color:#fff">العميل بيصرف كام في المرة؟</b></div>
+    <div><div class="lbl">بيتحسب إزاي؟</div><div class="good">الإيرادات ÷ عدد الأوردرات</div></div>
+    <div><div class="lbl">مثال</div><div class="box2"><span class="en" style="display:inline-block">500,000 ÷ 2,000 = 250</span><br>جنيه للأوردر</div></div>
+    <div class="sub" style="font-size:2.7vmin;color:var(--lilac)">💡 عايز تزوّده؟ باقات، أو شحن مجاني فوق مبلغ معيّن.</div>
+  </div>
+  <div class="foot"><span class="swipe">اسحب ←</span><span class="sl">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 2 · Conversion Rate -->
+<section class="slide" data-i="2">
+  <div class="top"><div class="lock"><img src="assets/logo-icon.png"><b>fahemna<span>tech</span><i>.</i></b></div><span class="pg">3 / 7</span></div>
+  <div class="main">
+    <div class="num">02</div>
+    <h2>معدل التحويل<br><span class="en l" style="font-size:3.6vmin">Conversion Rate</span></h2>
+    <div class="sub">بيجاوب على: <b style="color:#fff">كام واحد من اللي دخلوا… اشتروا فعلًا؟</b></div>
+    <div><div class="lbl">بيتحسب إزاي؟</div><div class="good">(الأوردرات ÷ الزيارات) × <span class="en">100</span></div></div>
+    <div><div class="lbl">مثال</div><div class="box2"><span class="en" style="display:inline-block">2,000 ÷ 80,000 = 2.5%</span></div></div>
+    <div class="sub" style="font-size:2.7vmin;color:var(--lilac)">💡 لو الزيارات كتير والتحويل قليل… ممكن تكون المشكلة في صفحة المنتج أو الدفع.</div>
+  </div>
+  <div class="foot"><span class="swipe">اسحب ←</span><span class="sl">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 3 · Gross Margin -->
+<section class="slide" data-i="3">
+  <div class="top"><div class="lock"><img src="assets/logo-icon.png"><b>fahemna<span>tech</span><i>.</i></b></div><span class="pg">4 / 7</span></div>
+  <div class="main">
+    <div class="num">03</div>
+    <h2>هامش الربح الإجمالي<br><span class="en l" style="font-size:3.6vmin">Gross Margin</span></h2>
+    <div class="sub">بيجاوب على: <b style="color:#fff">بنكسب قد إيه فعلًا من كل جنيه؟</b></div>
+    <div><div class="lbl">بيتحسب إزاي؟</div><div class="good">(الإيرادات − تكلفة البضاعة) ÷ الإيرادات<br><span class="l" style="font-size:2.5vmin;font-weight:600">تكلفة البضاعة = <span class="en">COGS</span></span></div></div>
+    <div><div class="lbl">مثال</div><div class="box2"><span class="en" style="display:inline-block">(500,000 − 350,000) ÷ 500,000 = 30%</span></div></div>
+    <div class="sub" style="font-size:2.7vmin;color:var(--lilac)">💡 مبيعات عالية بهامش ضعيف = شغل كتير وربح قليل.</div>
+  </div>
+  <div class="foot"><span class="swipe">اسحب ←</span><span class="sl">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 4 · Repeat Purchase Rate -->
+<section class="slide" data-i="4">
+  <div class="top"><div class="lock"><img src="assets/logo-icon.png"><b>fahemna<span>tech</span><i>.</i></b></div><span class="pg">5 / 7</span></div>
+  <div class="main">
+    <div class="num">04</div>
+    <h2>معدل تكرار الشراء<br><span class="en l" style="font-size:3.6vmin">Repeat Purchase Rate</span></h2>
+    <div class="sub">بيجاوب على: <b style="color:#fff">العملاء بيرجعوا يشتروا تاني؟</b></div>
+    <div><div class="lbl">بيتحسب إزاي؟</div><div class="good">العملاء اللي اشتروا أكتر من مرة ÷ إجمالي العملاء</div></div>
+    <div><div class="lbl">مثال</div><div class="box2"><span class="en" style="display:inline-block">450 ÷ 1,500 = 30%</span></div></div>
+    <div class="sub" style="font-size:2.7vmin;color:var(--lilac)">💡 الاحتفاظ بعميل غالبًا أرخص من إنك تجيب عميل جديد.</div>
+  </div>
+  <div class="foot"><span class="swipe">اسحب ←</span><span class="sl">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 5 · Customer Acquisition Cost (CAC) -->
+<section class="slide" data-i="5">
+  <div class="top"><div class="lock"><img src="assets/logo-icon.png"><b>fahemna<span>tech</span><i>.</i></b></div><span class="pg">6 / 7</span></div>
+  <div class="main">
+    <div class="num">05</div>
+    <h2>تكلفة اكتساب العميل<br><span class="en l" style="font-size:3.6vmin">Customer Acquisition Cost (CAC)</span></h2>
+    <div class="sub">بيجاوب على: <b style="color:#fff">العميل الجديد بيكلّفنا كام؟</b></div>
+    <div><div class="lbl">بيتحسب إزاي؟</div><div class="good">مصاريف التسويق والمبيعات ÷ عدد العملاء الجداد</div></div>
+    <div><div class="lbl">مثال</div><div class="box2"><span class="en" style="display:inline-block">60,000 ÷ 400 = 150</span><br>جنيه للعميل</div></div>
+    <div class="sub" style="font-size:2.7vmin;color:var(--lilac)">💡 قارنه بربح العميل على مدار تعامله معاك <span class="en">(LTV)</span>… لو الـ <span class="en">CAC</span> أعلى، بتخسر.</div>
+  </div>
+  <div class="foot"><span class="swipe">اسحب ←</span><span class="sl">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 6 · CTA -->
+<section class="slide" data-i="6">
+  <div class="top"><div class="lock"><img src="assets/logo-icon.png"><b>fahemna<span>tech</span><i>.</i></b></div><span class="pg">7 / 7</span></div>
+  <div class="main">
+    <h2>الرقم لوحده مش كفاية…<br>قارنه دايمًا بـ:</h2>
+    <div class="steps">
+      <div class="st"><b>1</b><span>الشهر اللي فات <span class="en">(MoM)</span></span></div>
+      <div class="st"><b>2</b><span>الهدف اللي حاطّينه <span class="en">(Target)</span></span></div>
+      <div class="st"><b>3</b><span>نفس الفترة السنة اللي فاتت <span class="en">(YoY)</span></span></div>
+    </div>
+    <div class="sub" style="font-size:2.6vmin;color:var(--lilac)">الأرقام في البوست أمثلة للتوضيح.</div>
+    <div class="good" style="font-size:3.1vmin">احفظ البوست وقولنا: أنهي رقم <span class="v">بتتابعه في شغلك؟</span></div>
+  </div>
+  <div class="foot"><span>احفظ البوست ↓</span><span class="sl">Learn live. Build for real.</span></div>
+</section>
+
+<!-- 7 · single image: from question to decision -->
+<section class="slide" data-i="7">
+  <div class="top"><div class="lock"><img src="assets/logo-icon.png"><b>fahemna<span>tech</span><i>.</i></b></div><span class="tag">تحليل البيانات · <span class="en">Process</span></span></div>
+  <div class="main">
+    <h1 style="font-size:5.8vmin">من السؤال… <span class="v">للقرار</span></h1>
+    <div class="sub" style="font-size:2.7vmin">«المبيعات نزلت <span class="en">15%</span> الشهر ده… ليه؟»<br>5 خطوات لتحليل أي مشكلة في البيزنس:</div>
+    <div class="steps sm">
+      <div class="st"><b>1</b><span><b class="nb">اسأل السؤال الصح</b> <span class="en l">(Ask)</span>: نزلت في أنهي فرع؟ أنهي منتج؟</span></div>
+      <div class="st"><b>2</b><span><b class="nb">اجمع الداتا</b> <span class="en l">(Collect)</span>: مبيعات، زيارات، أسعار، مخزون</span></div>
+      <div class="st"><b>3</b><span><b class="nb">نضّفها</b> <span class="en l">(Clean)</span>: تكرار، قيم ناقصة، تواريخ غلط</span></div>
+      <div class="st"><b>4</b><span><b class="nb">حلّل وارسم</b> <span class="en l">(Analyze)</span>: النزول كله من منتج خلص من المخزون</span></div>
+      <div class="st"><b>5</b><span><b class="nb">اقترح قرار</b> <span class="en l">(Recommend)</span>: تنبيه قبل ما المخزون يخلص</span></div>
+    </div>
+    <div class="good" style="font-size:2.8vmin">تحليل البيانات مش جداول وأرقام…<br>هو إجابة لسؤال بيزنس، وقرار واضح.</div>
+  </div>
+  <div class="foot"><span>احفظ البوست ↓</span><span class="sl">Learn live. Build for real.</span></div>
+</section>
+
+<script>
+  window.render = i => document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', +s.dataset.i === Math.round(i)));
+  window.__ready = document.fonts.ready.then(() => Promise.all([...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; })))).then(() => { render(0); return true; });
+  window.DUR = 8;
+</script>
+</body>
+</html>

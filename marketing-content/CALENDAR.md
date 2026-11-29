@@ -88,3 +88,9 @@ Times are Cairo time. Status: draft / approved / scheduled / published.
 | 2026-12-18 | 10:00 / 20:00 / 18:00 | LinkedIn + Facebook + YouTube post (VLOOKUP N/A) | Learn live | FT-261218-L-01 · F-01 · Y-21 | draft |
 | 2026-12-21 | 10:00 / 20:00 / 18:00 | LinkedIn + Facebook + YouTube post (Power Query) | Learn live | FT-261221-L-01 · F-01 · Y-21 | draft |
 | 2026-12-25 | 10:00 / 20:00 / 18:00 | LinkedIn + Facebook + YouTube post (Power BI automation) | Learn live | FT-261225-L-01 · F-01 · Y-21 | draft |
+| 2026-12-01 | 10:00 | LinkedIn document (carousel A: 5 KPIs) | Learn live | FT-261201-L-02 | draft |
+| 2026-12-01 | 20:00 | Facebook carousel (A: 5 KPIs) | Learn live | FT-261201-F-03 | draft |
+| 2026-12-02 | 18:00 | YouTube Community images (A: 5 KPIs) | Learn live | FT-261202-Y-21 | draft |
+| 2026-12-03 | 10:00 | LinkedIn image (B: question to decision) | Learn live | FT-261203-L-03 | draft |
+| 2026-12-04 | 20:00 | Facebook image (B: question to decision) | Learn live | FT-261204-F-02 | draft |
+| 2026-12-05 | 18:00 | YouTube Community image (B: question to decision) | Learn live | FT-261205-Y-22 | draft |
