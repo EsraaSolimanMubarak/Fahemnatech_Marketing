@@ -52,3 +52,18 @@ Times are Cairo time. Status: draft / approved / scheduled / published.
 | 2026-12-21 | 18:00 | YouTube community post (poll) | Career | FT-261221-Y-11 | draft |
 | 2026-12-24 | 18:00 | YouTube community post (quiz) | Build for real | FT-261224-Y-11 | draft |
 | 2026-12-26 | 18:00 | YouTube community post (tip) | Learn live | FT-261226-Y-11 | draft |
+| 2026-12-28 | 18:00 | YouTube community post (tip, فصحى) | Learn live | FT-261228-Y-11 | draft |
+| 2026-12-31 | 18:00 | YouTube community post (quiz, فصحى) | Learn live | FT-261231-Y-11 | draft |
+| 2027-01-02 | 18:00 | YouTube community post (tip, فصحى) | Learn live | FT-270102-Y-11 | draft |
+| 2027-01-04 | 18:00 | YouTube community post (quiz, فصحى) | Learn live | FT-270104-Y-11 | draft |
+| 2027-01-07 | 18:00 | YouTube community post (tip, فصحى) | Learn live | FT-270107-Y-11 | draft |
+| 2027-01-09 | 18:00 | YouTube community post (tip, فصحى) | Learn live | FT-270109-Y-11 | draft |
+| 2027-01-11 | 18:00 | YouTube community post (quiz, فصحى) | Learn live | FT-270111-Y-11 | draft |
+| 2027-01-14 | 18:00 | YouTube community post (tip, فصحى) | Build for real | FT-270114-Y-11 | draft |
+| 2027-01-16 | 18:00 | YouTube community post (quiz, فصحى) | Learn live | FT-270116-Y-11 | draft |
+| 2027-01-18 | 18:00 | YouTube community post (tip, فصحى) | Learn live | FT-270118-Y-11 | draft |
+| 2027-01-21 | 18:00 | YouTube community post (tip, فصحى) | Learn live | FT-270121-Y-11 | draft |
+| 2026-11-29 | — | Facebook Reel | Learn live | FT-261209-F-01 | published |
+| 2026-11-29 | — | TikTok | Learn live | FT-261209-T-01 | published |
+| 2026-11-29 | — | YouTube Shorts | Learn live | FT-261209-Y-01 | published |
+| TBD | 20:30 | Instagram Reel | Learn live | FT-261209-I-01 | approved |

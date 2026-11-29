@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>FT-261209-I-01 «رقم واحد بوّظ العرض كله!» mean vs median story Reel (1080x1920, 61 s, voice-over)</title>
+<!-- Timed to source/vo.mp3 (ElevenLabs Fatima), which starts at O = 0.3 s. Times below are VO word timings + O. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  #glow { position:absolute; width:1600px; height:1600px; left:-260px; top:-200px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .a { position:absolute; opacity:0; will-change:transform,opacity; }
+  .txt { left:90px; right:90px; text-align:center; direction:rtl; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); }
+  .title { top:200px; font-size:80px; font-weight:700; line-height:1.2; }
+  .cap { top:1290px; font-size:56px; font-weight:700; line-height:1.4; }
+  .cap span.box { display:inline-block; padding:10px 30px 16px; border-radius:24px; background:rgba(17,17,17,.82); border:2px solid rgba(196,181,253,.3); }
+
+  /* chat */
+  #chat { left:110px; right:110px; top:600px; direction:rtl; }
+  #chat .hd { font-size:40px; font-weight:600; color:var(--lilac); margin-bottom:18px; }
+  #chat .bub { font-size:58px; font-weight:600; line-height:1.5; padding:34px 44px 40px; border-radius:40px 40px 40px 10px;
+               background:#26262b; border:2px solid rgba(196,181,253,.25); }
+  #sent { left:110px; top:390px; direction:rtl; font-size:54px; font-weight:700; padding:20px 40px 26px; border-radius:36px 36px 10px 36px; background:var(--violet); }
+  #sent .en { font-size:40px; color:var(--lilac); }
+  #offer { left:160px; right:160px; top:330px; text-align:center; direction:rtl; padding:26px 30px 34px; border-radius:34px;
+           background:rgba(255,255,255,.06); border:3px solid rgba(196,181,253,.45); }
+  #offer b { display:block; font-size:62px; }
+  #offer > span { display:block; margin-top:6px; font-size:40px; color:rgba(255,255,255,.75); }
+  #stamp { left:310px; right:310px; top:525px; text-align:center; direction:rtl; font-size:64px; font-weight:700; padding:6px 0 14px; border:6px solid #ff5c7a;
+           color:#ff5c7a; border-radius:20px; background:rgba(17,17,17,.9); }
+
+  /* chart */
+  .bar { position:absolute; width:120px; bottom:760px; border-radius:12px 12px 4px 4px; background:var(--violet); transform-origin:50% 100%; }
+  .val { position:absolute; width:160px; top:1180px; text-align:center; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:44px; color:var(--lilac); }
+  #base { left:100px; width:840px; top:1160px; height:4px; background:rgba(196,181,253,.35); }
+  #avg { left:100px; width:840px; height:0; border-top:6px dashed #fff; }
+  #avgL { right:140px; font-size:42px; font-weight:700; direction:rtl; }
+  #med { left:100px; width:840px; height:6px; background:var(--volt); border-radius:3px; }
+  #medL { left:100px; font-size:46px; font-weight:700; direction:rtl; color:#fff; }
+
+  /* excel */
+  #xl { left:110px; right:110px; top:560px; }
+  #fx { direction:ltr; display:flex; align-items:center; gap:24px; padding:22px 30px; border-radius:22px; background:#1d1d21; border:2px solid rgba(196,181,253,.35);
+        font-family:Consolas, 'Courier New', monospace; font-size:60px; font-weight:700; }
+  #fx i { font-style:italic; color:var(--lilac); font-size:44px; }
+  #cur { display:inline-block; width:4px; height:62px; background:#fff; vertical-align:middle; }
+  #cells { margin-top:34px; direction:ltr; display:grid; grid-template-columns:110px 1fr; font-family:Consolas, monospace; font-size:48px; }
+  #cells div { padding:12px 22px; border-bottom:2px solid rgba(196,181,253,.16); }
+  #cells .rn { color:var(--lilac); text-align:center; background:rgba(255,255,255,.04); }
+  #sel { position:absolute; left:110px; top:0; width:750px; border:5px solid var(--violet); border-radius:8px; background:rgba(124,58,237,.14); }
+  #res { margin-top:34px; direction:rtl; text-align:center; font-size:58px; font-weight:700; }
+  #res .en { color:var(--volt); font-size:96px; }
+
+  /* rule card */
+  #rule { left:110px; right:110px; top:520px; direction:rtl; }
+  #rule h3 { font-size:76px; font-weight:700; margin-bottom:40px; }
+  #rule .r { font-size:62px; font-weight:700; line-height:1.4; padding:26px 34px 32px; border-radius:28px; margin-bottom:24px;
+             background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.26); }
+
+  #more { top:700px; font-size:84px; font-weight:700; }
+  #follow { top:860px; font-size:170px; font-weight:700; color:var(--volt); }
+
+  #logo { left:0; right:0; top:640px; text-align:center; }
+  #logo .mk { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:300px; line-height:1; direction:ltr; display:inline-flex; align-items:baseline; gap:20px; }
+  #logo .mk i { width:76px; height:76px; border-radius:50%; background:var(--volt); display:inline-block; }
+  #logo .nm { margin-top:40px; font-size:96px; font-weight:700; }
+  #logo .sl { margin-top:20px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:52px; color:var(--lilac); }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<div id="t1" class="a txt title">رقم <span class="v">واحد</span> بوّظ العرض كله!</div>
+<div id="t2" class="a txt title">طب ليه العرض فشل؟</div>
+<div id="t3" class="a txt title">الحل: الوسيط <span class="en">(Median)</span></div>
+<div id="t4" class="a txt title">وفي <span class="en">Excel</span>؟ سهلة</div>
+
+<div id="chat" class="a"><div class="hd">📩 رسالة من المدير</div><div class="bub">عايز أعرف العميل بيدفع كام في الأوردر… عشان نعمل عرض على أساسه.</div></div>
+<div id="sent" class="a">492 جنيه <span class="en">✓✓</span></div>
+<div id="offer" class="a"><b>🎁 عرض: أوردر بـ <span class="en" style="display:inline;font-size:inherit;color:inherit">500</span></b><span>على أساس الـ <span class="en">Average</span></span></div>
+<div id="stamp" class="a"><span class="en">0</span> مبيعات ❌</div>
+
+<div id="base" class="a"></div>
+<div id="bars"></div>
+<div id="avg" class="a"></div>
+<div id="avgL" class="a">المتوسط <span class="en">(Average)</span> = <span class="en">492</span> 😳</div>
+<div id="med" class="a"></div>
+<div id="medL" class="a">الوسيط <span class="en">(Median)</span> = <span class="en">120</span></div>
+
+<div id="c2" class="a txt cap"><span class="box">فتحت الشيت: 5 أوردرات</span></div>
+<div id="c2b" class="a txt cap"><span class="box"><span class="en">100 · 110 · 120 · 130</span> …</span></div>
+<div id="c3" class="a txt cap"><span class="box">… وواحد بـ <span class="en">2000</span> جنيه!</span></div>
+<div id="c4" class="a txt cap"><span class="box">حسبت المتوسط <span class="en">(Average)</span>…<br>وبعتّه للمدير</span></div>
+<div id="c5" class="a txt cap"><span class="box">ولا عميل اشترى!</span></div>
+<div id="c6" class="a txt cap"><span class="box">ولا عميل أصلًا بيدفع حوالي <span class="en">500</span></span></div>
+<div id="c7" class="a txt cap"><span class="box">4 دفعوا بين <span class="en">100</span> و <span class="en">130</span></span></div>
+<div id="c8" class="a txt cap"><span class="box">وواحد بس دفع <span class="en">2000</span><br>وهو اللي شدّ الـ <span class="en">Average</span> لفوق</span></div>
+<div id="c9" class="a txt cap"><span class="box">اللي كان المفروض تبعته:<br>الوسيط <span class="en">(Median)</span></span></div>
+<div id="c10" class="a txt cap"><span class="box">رتّب من الصغير للكبير<br>وخد اللي في النص</span></div>
+<div id="c11" class="a txt cap"><span class="box">ده العميل العادي بجد</span></div>
+
+<div id="xl" class="a">
+  <div id="fx"><i>fx</i><span id="typed"></span><span id="cur"></span></div>
+  <div id="cells" style="position:relative">
+    <div class="rn">A2</div><div>100</div><div class="rn">A3</div><div>110</div><div class="rn">A4</div><div>120</div>
+    <div class="rn">A5</div><div>130</div><div class="rn">A6</div><div>2000</div>
+    <div id="sel"></div>
+  </div>
+  <div id="res">النتيجة: <span class="en">120</span></div>
+</div>
+
+<div id="rule" class="a">
+  <h3>الخلاصة 📌</h3>
+  <div id="r1" class="r a" style="position:relative">لو عندك رقم شاذ <span class="en">(Outlier)</span>…</div>
+  <div id="r2" class="r a" style="position:relative">ماتعتمدش على <span style="white-space:nowrap">المتوسط <span class="en">(Average)</span></span> لوحده</div>
+  <div id="r3" class="r a" style="position:relative">بص على الـ <span class="en v">Median</span> كمان</div>
+</div>
+
+<div id="more" class="a txt">لو عايز تفهم أكتر…</div>
+<div id="follow" class="a txt">تابعنا</div>
+
+<div id="logo" class="a"><div class="mk">f<i></i></div><div class="nm">فهمنـا تك</div><div class="sl">Learn live. Build for real.</div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, s, d) => clamp((t - s) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (t, s, e, fi = .3, fo = .3) => Math.min(fi ? eo(prog(t, s, fi)) : (t >= s ? 1 : 0), 1 - prog(t, e - fo, fo));
+const set = (id, o, ty = 0, sc = 1) => { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${ty}px) scale(${sc})`; };
+const rise = (t, s, e) => { const o = win(t, s, e, .35, .3); return [o, (1 - eo(prog(t, s, .35))) * 40]; };
+
+const O = 0.3, DUR = 61;
+const T = x => x + O;   // VO word time → video time
+
+// chart: baseline y = 1160, 0.24 px per EGP; 5 slots
+const BASE = 1160, K = .24, XS = [160, 330, 500, 670, 840];
+const BARS = [ // value, spoken at, scrambled slot, sorted slot
+  { v: 100,  s: T(8.96),  a: 2, b: 0 },
+  { v: 110,  s: T(9.76),  a: 4, b: 1 },
+  { v: 120,  s: T(10.75), a: 1, b: 2 },
+  { v: 130,  s: T(11.92), a: 3, b: 3 },
+  { v: 2000, s: T(14.32), a: 0, b: 4 },
+];
+for (const [i, b] of BARS.entries()) {
+  const d = document.createElement('div'); d.className = 'bar a'; d.id = 'b' + i; $('bars').appendChild(d);
+  const l = document.createElement('div'); l.className = 'val a'; l.id = 'l' + i; l.textContent = b.v; $('bars').appendChild(l);
+}
+
+function render(t) {
+  $('glow').style.transform = `translate(${Math.sin(t * .35) * 60}px, ${Math.cos(t * .3) * 40}px)`;
+
+  // titles
+  set('t1', win(t, 0, T(24.9), 0, .3));
+  { const [o, y] = rise(t, T(24.96), T(34.9)); set('t2', o, y); }
+  { const [o, y] = rise(t, T(34.96), T(44.2)); set('t3', o, y); }
+  { const [o, y] = rise(t, T(44.32), T(48.4)); set('t4', o, y); }
+
+  // scene A: manager chat (visible at frame 0)
+  set('chat', win(t, 0, T(6.4), 0, .35), -prog(t, T(6.05), .35) * 80);
+  { const o = win(t, T(19.32), T(20.3), .25, .25); set('sent', o, (1 - eo(prog(t, T(19.32), .3))) * 30); }
+  { const o = win(t, T(20.2), T(24.95), .3, .3); set('offer', o, 0, .92 + .08 * back(prog(t, T(20.2), .4))); }
+  { const p = prog(t, T(23.36), .3); set('stamp', win(t, T(23.36), T(24.95), .12, .3), 0, 1.6 - .6 * eo(p)); $('stamp').style.transform += ' rotate(-6deg)'; }
+
+  // chart (scenes B–D)
+  const chartO = win(t, T(6.4), T(44.1), .4, .4);
+  set('base', chartO);
+  const sortP = eio(prog(t, T(37.68), 1.3));
+  const midP = prog(t, T(40.44), .3);
+  for (const [i, b] of BARS.entries()) {
+    const x = XS[b.a] + (XS[b.b] - XS[b.a]) * sortP;
+    const g = b.v === 2000 ? eo(prog(t, b.s, .55)) : back(prog(t, b.s, .35));
+    const h = Math.max(6, b.v * K * Math.min(g, 1.15));
+    const e = $('b' + i);
+    e.style.left = (x - 60) + 'px'; e.style.height = h + 'px';
+    e.style.opacity = chartO * (t >= b.s ? 1 : 0);
+    // highlights: four small bars (28.64–31.1), the big bar (31.12–35), the middle bar after 40.44
+    const small = b.v < 1000 && t >= T(28.64) && t < T(31.1);
+    const big = b.v === 2000 && t >= T(31.12) && t < T(35);
+    e.style.background = (b.v === 120 && midP > 0) ? 'var(--volt)' : (small || big) ? '#a78bfa' : 'var(--violet)';
+    e.style.boxShadow = (small || big) ? '0 0 30px rgba(196,181,253,.8)' : (b.v === 120 && midP > 0) ? '0 0 30px rgba(198,244,50,.6)' : 'none';
+    const dim = (midP > 0 && b.v !== 120) ? 1 - .55 * midP : 1;
+    e.style.opacity = +e.style.opacity * dim;
+    const l = $('l' + i); l.style.left = (x - 80) + 'px'; l.style.opacity = chartO * eo(prog(t, b.s, .3)) * dim * (1 - win(t, T(37.45), T(39.25), .2, .3));
+    l.style.color = (b.v === 120 && midP > 0) ? '#fff' : 'var(--lilac)';
+  }
+  // average line rises to 492 while "حسبت المتوسط" is spoken; pulses at «شدّ المتوسط لفوق»
+  const aP = eo(prog(t, T(16.24), 1.2));
+  const pull = Math.sin(clamp((t - T(33.44)) / 1.2) * Math.PI) * 26;
+  const avgY = BASE - 492 * K * aP - pull;
+  const avgO = win(t, T(16.24), T(44.1), .3, .4) * (t > T(40.44) ? 1 - .7 * midP : 1);
+  set('avg', avgO); $('avg').style.top = avgY + 'px'; $('avg').style.transform = 'none';
+  set('avgL', win(t, T(17.4), T(37.6), .3, .3)); $('avgL').style.top = (avgY - 70) + 'px'; $('avgL').style.transform = 'none';
+  const mP = eo(prog(t, T(41.24), .5));
+  set('med', win(t, T(41.24), T(44.1), .2, .4)); $('med').style.top = (BASE - 120 * K - 3) + 'px'; $('med').style.width = (840 * mP) + 'px'; $('med').style.transform = 'none';
+  set('medL', win(t, T(41.4), T(44.1), .3, .4)); $('medL').style.top = (BASE - 120 * K - 78) + 'px'; $('medL').style.transform = 'none';
+
+  // captions
+  const caps = [['c2', 6.6, 8.9], ['c2b', 9.0, 14.2], ['c3', 14.32, 16.1], ['c4', 16.24, 20.1], ['c5', 23.36, 24.9], ['c6', 25.68, 28.6],
+                ['c7', 28.64, 31.05], ['c8', 31.12, 34.9], ['c9', 34.96, 37.6], ['c10', 37.68, 42.35], ['c11', 42.4, 44.1]];
+  for (const [id, s, e] of caps) { const [o, y] = rise(t, T(s), T(e)); set(id, o, y); }
+
+  // scene E: Excel
+  set('xl', win(t, T(44.4), T(48.4), .35, .3), (1 - eo(prog(t, T(44.4), .4))) * 40);
+  const F = '=MEDIAN(A2:A6)';
+  const n = Math.round(F.length * clamp((t - T(45.88)) / (T(47.12) - T(45.88))));
+  $('typed').textContent = F.slice(0, n);
+  $('cur').style.opacity = (t < T(47.5) && Math.floor(t * 2.5) % 2 === 0) ? 1 : 0;
+  const sel = $('sel'); const sp = eo(prog(t, T(47.24), .4)); sel.style.opacity = sp; sel.style.height = (sp * 5 * 78) + 'px';
+  set('res', eo(prog(t, T(47.6), .3)), 0, .9 + .1 * back(prog(t, T(47.6), .35)));
+
+  // scene F: rule
+  set('rule', win(t, T(48.48), T(54.4), .35, .3));
+  { const [o, y] = rise(t, T(49.4), 99); set('r1', o, y); }
+  { const [o, y] = rise(t, T(50.84), 99); set('r2', o, y); }
+  { const [o, y] = rise(t, T(52.8), 99); set('r3', o, y); }
+
+  // scene G: follow
+  { const [o, y] = rise(t, T(54.48), T(56.9)); set('more', o, y); }
+  set('follow', win(t, T(55.92), T(56.9), .2, .3), 0, .8 + .2 * back(prog(t, T(55.92), .4)));
+
+  // scene H: logo alone, no voice
+  set('logo', win(t, 57.1, DUR + 1, .5, .1), 0, .94 + .06 * eo(prog(t, 57.1, .6)));
+}
+
+window.render = render; window.DUR = DUR;
+window.cover = () => render(18.6);
+window.__ready = document.fonts.ready.then(() => { render(0); return true; });
+</script>
+</body>
+</html>

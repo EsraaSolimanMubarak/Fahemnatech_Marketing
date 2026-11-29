@@ -15,3 +15,5 @@ node_modules/
 Thumbs.db
 marketing-content/**/*.wav
 marketing-content/.frames/
+marketing-content/**/*.mp3
+marketing-content/**/*.m4a
