@@ -67,3 +67,7 @@ Times are Cairo time. Status: draft / approved / scheduled / published.
 | 2026-11-29 | — | TikTok | Learn live | FT-261209-T-01 | published |
 | 2026-11-29 | — | YouTube Shorts | Learn live | FT-261209-Y-01 | published |
 | TBD | 20:30 | Instagram Reel | Learn live | FT-261209-I-01 | approved |
+| 2026-12-12 | 20:30 | Instagram Reel | Learn live | FT-261212-I-01 | draft |
+| 2026-12-12 | 20:30 | Facebook Reel | Learn live | FT-261212-F-01 | draft |
+| 2026-12-12 | 20:30 | TikTok | Learn live | FT-261212-T-01 | draft |
+| 2026-12-12 | 20:30 | YouTube Shorts | Learn live | FT-261212-Y-01 | draft |

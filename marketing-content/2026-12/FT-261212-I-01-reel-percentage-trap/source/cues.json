@@ -1,0 +1,18 @@
+[
+  { "t": 0.05, "sound": "notify", "vol": 0.55 },
+  { "t": 2.98, "sound": "tick", "f": 2000, "vol": 0.7 },
+  { "t": 7.86, "sound": "boop", "vol": 0.55 },
+  { "t": 10.06, "sound": "tick", "f": 1600, "vol": 0.5 },
+  { "t": 12.38, "sound": "tick", "f": 900, "vol": 0.8 },
+  { "t": 16.3, "sound": "tick", "f": 1200, "vol": 0.7 },
+  { "t": 18.98, "sound": "tick", "f": 1500, "vol": 0.7 },
+  { "t": 22.26, "sound": "boop", "vol": 0.5 },
+  { "t": 25.02, "sound": "tick", "f": 1800, "vol": 0.6 },
+  { "t": 29.02, "sound": "tick", "f": 1000, "vol": 0.7 },
+  { "t": 31.18, "sound": "tick", "f": 2200, "vol": 0.5 },
+  { "t": 35.5, "sound": "tick", "f": 1300, "vol": 0.5 },
+  { "t": 37.38, "sound": "tick", "f": 1600, "vol": 0.5 },
+  { "t": 45.1, "sound": "boop", "vol": 0.45 },
+  { "t": 50.9, "sound": "tick", "f": 1900, "vol": 0.6 },
+  { "t": 57.82, "sound": "tick", "f": 2100, "vol": 0.6 }
+]

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>FT-261212-I-01 «زادت 50% ونقصت 50%… رجعنا زي ما كنا؟» percentage-trap story Reel (1080x1920, 63 s, voice-over)</title>
+<!-- Timed to source/vo.mp3 (ElevenLabs Fatima), which starts at O = 0.3 s. T(x) = VO word time + O. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root { --carbon:#111111; --violet:#7C3AED; --volt:#C6F432; --lilac:#C4B5FD; --white:#FFFFFF; --red:#ff5c7a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--carbon); }
+  body { font-family:'IBM Plex Sans Arabic', sans-serif; color:var(--white); position:relative; }
+  #glow { position:absolute; width:1600px; height:1600px; left:-260px; top:-200px;
+          background:radial-gradient(circle, rgba(124,58,237,.42) 0%, rgba(124,58,237,.12) 38%, rgba(17,17,17,0) 66%); }
+  .a { position:absolute; opacity:0; will-change:transform,opacity; }
+  .txt { left:90px; right:90px; text-align:center; direction:rtl; }
+  .en { font-family:'Space Grotesk', sans-serif; direction:ltr; unicode-bidi:isolate; }
+  .v { color:var(--volt); } .l { color:var(--lilac); } .nw { white-space:nowrap; }
+  .title { top:190px; font-size:78px; font-weight:700; line-height:1.22; }
+  .cap { top:1290px; font-size:56px; font-weight:700; line-height:1.4; }
+  .cap span.box { display:inline-block; padding:10px 30px 16px; border-radius:24px; background:rgba(17,17,17,.82); border:2px solid rgba(196,181,253,.3); }
+
+  /* manager scene */
+  .mgr { left:140px; right:140px; top:620px; text-align:center; direction:rtl; padding:34px 30px 44px; border-radius:40px;
+         background:rgba(255,255,255,.06); border:3px solid rgba(196,181,253,.4); }
+  .mgr .em { font-size:150px; line-height:1.1; }
+  .mgr b { display:block; margin-top:10px; font-family:'Space Grotesk', sans-serif; font-size:120px; line-height:1.1; direction:ltr; }
+  .mgr span { display:block; margin-top:8px; font-size:48px; font-weight:600; color:rgba(255,255,255,.8); }
+  #quote { left:120px; right:120px; top:1150px; direction:rtl; text-align:center; font-size:62px; font-weight:700; padding:28px 36px 36px;
+           border-radius:40px 40px 10px 40px; background:var(--violet); }
+  #sah { top:700px; font-size:220px; font-weight:700; }
+  #la { left:330px; right:330px; top:1000px; text-align:center; font-size:170px; font-weight:700; color:var(--red); border:10px solid var(--red);
+        border-radius:30px; padding:0 0 20px; background:rgba(17,17,17,.9); }
+
+  /* chart */
+  #base { left:100px; width:880px; top:1160px; height:4px; background:rgba(196,181,253,.35); }
+  .bar { position:absolute; width:170px; bottom:760px; border-radius:14px 14px 4px 4px; background:var(--violet); transform-origin:50% 100%; overflow:hidden; }
+  .bar .cut { position:absolute; left:0; right:0; top:0; background:repeating-linear-gradient(45deg, rgba(255,92,122,.85) 0 14px, rgba(255,92,122,.45) 14px 28px); opacity:0; }
+  .bv { position:absolute; width:260px; text-align:center; font-size:46px; font-weight:700; direction:rtl; }
+  .bm { position:absolute; width:260px; top:1180px; text-align:center; font-size:40px; font-weight:600; color:var(--lilac); direction:rtl; }
+  .chip { position:absolute; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:58px; padding:8px 26px 14px; border-radius:999px; direction:ltr; }
+  #up { background:rgba(124,58,237,.35); border:3px solid var(--violet); }
+  #dn { background:rgba(255,92,122,.18); border:3px solid var(--red); color:#ffd0d8; }
+  #ref { left:100px; width:880px; height:0; border-top:6px dashed #fff; }
+  #refL { left:100px; font-size:42px; font-weight:700; direction:rtl; }
+  #up33 { background:var(--volt); color:var(--carbon); }
+  #no25 { background:rgba(255,255,255,.06); border:3px solid rgba(196,181,253,.5); color:var(--lilac); text-decoration:line-through; text-decoration-thickness:5px; }
+
+  /* excel */
+  #xl { left:90px; right:130px; top:520px; }
+  #rulef { direction:rtl; text-align:center; font-size:50px; font-weight:700; line-height:1.5; margin-bottom:40px; }
+  #fx { direction:ltr; display:flex; align-items:center; gap:24px; padding:22px 30px; border-radius:22px; background:#1d1d21; border:2px solid rgba(196,181,253,.35);
+        font-family:Consolas, 'Courier New', monospace; font-size:60px; font-weight:700; }
+  #fx i { font-style:italic; color:var(--lilac); font-size:44px; }
+  #cur { display:inline-block; width:4px; height:62px; background:#fff; vertical-align:middle; }
+  #grid { margin-top:34px; direction:ltr; display:grid; grid-template-columns:70px 1fr 1fr 1.15fr; font-family:Consolas, monospace; font-size:42px; }
+  #grid div { padding:14px 18px; border-bottom:2px solid rgba(196,181,253,.16); }
+  #grid .h { color:var(--lilac); background:rgba(255,255,255,.04); text-align:center; }
+  #d2 { color:var(--volt); font-weight:700; }
+
+  /* rule card */
+  #rule { left:100px; right:100px; top:600px; direction:rtl; text-align:center; }
+  #rule h3 { font-size:76px; font-weight:700; margin-bottom:40px; }
+  #rule .r { font-size:70px; font-weight:700; line-height:1.4; padding:34px 34px 42px; border-radius:30px; background:rgba(255,255,255,.05); border:2px solid rgba(196,181,253,.3); }
+
+  #more { top:700px; font-size:84px; font-weight:700; }
+  #follow { top:860px; font-size:170px; font-weight:700; color:var(--volt); }
+  #logo { left:0; right:0; top:640px; text-align:center; }
+  #logo .mk { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:300px; line-height:1; direction:ltr; display:inline-flex; align-items:baseline; gap:20px; }
+  #logo .mk i { width:76px; height:76px; border-radius:50%; background:var(--volt); display:inline-block; }
+  #logo .nm { margin-top:40px; font-size:96px; font-weight:700; }
+  #logo .sl { margin-top:20px; font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:52px; color:var(--lilac); }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<div id="t1" class="a txt title">زادت <span class="en">50%</span> ونقصت <span class="en">50%</span>…<br><span class="v">رجعنا زي ما كنا؟</span></div>
+<div id="t3" class="a txt title">تعالى نحسبها سوا 🧮</div>
+<div id="t4" class="a txt title">طب ليه؟</div>
+<div id="t5" class="a txt title">وفي <span class="en">Excel</span>؟</div>
+
+<div id="m1" class="a mgr"><div class="em">😄</div><b>+50%</b><span>المبيعات زادت الشهر ده!</span></div>
+<div id="m2" class="a mgr"><div class="em">😟</div><b>−50%</b><span>الشهر اللي بعده… نقصت</span></div>
+<div id="quote" class="a">«خلاص… كده رجعنا زي ما كنا»</div>
+<div id="sah" class="a txt">صح؟</div>
+<div id="la" class="a">لأ!</div>
+
+<div id="base" class="a"></div>
+<div id="bars"></div>
+<div id="up" class="a chip">+50%</div>
+<div id="dn" class="a chip">−50%</div>
+<div id="ref" class="a"></div>
+<div id="refL" class="a">كنا هنا: <span class="en">100</span> ألف</div>
+<div id="up33" class="a chip">≈ +33%</div>
+<div id="no25" class="a chip">+25%</div>
+
+<div id="c1"  class="a txt cap"><span class="box">أول شهر: <span class="en">100</span> ألف</span></div>
+<div id="c2"  class="a txt cap"><span class="box">زادت <span class="en">50%</span>… بقت <span class="en">150</span> ألف</span></div>
+<div id="c3"  class="a txt cap"><span class="box">وبعدين نقصت <span class="en">50%</span></span></div>
+<div id="c4"  class="a txt cap"><span class="box">بس <span class="en">50%</span> من إيه؟ من <span class="en">150</span>!</span></div>
+<div id="c5"  class="a txt cap"><span class="box">يعني قلّينا <span class="en">75</span> ألف</span></div>
+<div id="c6"  class="a txt cap"><span class="box">وبقينا <span class="en">75</span> ألف بس… مش <span class="en">100</span>!</span></div>
+<div id="c7"  class="a txt cap"><span class="box">كل نسبة بتتحسب<br>من أساس <span class="en">(Base)</span> مختلف</span></div>
+<div id="c8"  class="a txt cap"><span class="box">الزيادة: <span class="en">50%</span> من <span class="en">100</span> = <span class="en">50</span> ألف</span></div>
+<div id="c9"  class="a txt cap"><span class="box">النقص: <span class="en">50%</span> من <span class="en">150</span> = <span class="en">75</span> ألف</span></div>
+<div id="c10" class="a txt cap"><span class="box">عشان نرجع من <span class="en">75</span> لحد <span class="en">100</span>…</span></div>
+<div id="c11" class="a txt cap"><span class="box"><span class="nw">محتاجين <span class="en">25</span> ألف من <span class="en">75</span></span><br><span class="nw">يعني حوالي <span class="en">33%</span> · مش <span class="en">25%</span></span></span></div>
+
+<div id="xl" class="a">
+  <div id="rulef">نسبة التغيير <span class="en">(% Change)</span> =<br>(الجديد − القديم) ÷ القديم</div>
+  <div id="fx"><i>fx</i><span id="typed"></span><span id="cur"></span></div>
+  <div id="grid">
+    <div class="h"></div><div class="h">B</div><div class="h">C</div><div class="h">D</div>
+    <div class="h">1</div><div class="l">Month 2</div><div class="l">Month 3</div><div class="l">% Change</div>
+    <div class="h">2</div><div>150,000</div><div>75,000</div><div id="d2"></div>
+  </div>
+</div>
+
+<div id="rule" class="a">
+  <h3>الخلاصة 📌</h3>
+  <div class="r">أي نسبة تسمعها…<br>اسأل الأول:<br><span class="nw">النسبة دي <span class="v">من إيه؟</span></span></div>
+</div>
+
+<div id="more" class="a txt">لو عايز تفهم أكتر…</div>
+<div id="follow" class="a txt">تابعنا</div>
+<div id="logo" class="a"><div class="mk">f<i></i></div><div class="nm">فهمنـا تك</div><div class="sl">Learn live. Build for real.</div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, s, d) => clamp((t - s) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (t, s, e, fi = .3, fo = .3) => Math.min(fi ? eo(prog(t, s, fi)) : (t >= s ? 1 : 0), 1 - prog(t, e - fo, fo));
+const set = (id, o, ty = 0, sc = 1) => { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${ty}px) scale(${sc})`; };
+const rise = (t, s, e) => { const o = win(t, s, e, .35, .3); return [o, (1 - eo(prog(t, s, .35))) * 40]; };
+const place = (id, x, y) => { const e = $(id); e.style.left = x + 'px'; e.style.top = y + 'px'; };
+
+const O = 0.3, DUR = 63;
+const T = x => x + O;
+
+// chart: baseline y = 1160, 3.2 px per thousand EGP; months right → left (RTL reading order)
+const BASE = 1160, K = 3.2;
+const B = [ // month, value (thousand EGP), x centre, appears at
+  { m: 'الشهر 1', v: 100, x: 820, s: T(16.0) },
+  { m: 'الشهر 2', v: 150, x: 540, s: T(18.68) },
+  { m: 'الشهر 3', v: 75,  x: 260, s: T(28.72) },
+];
+for (const [i, b] of B.entries()) {
+  const d = document.createElement('div'); d.className = 'bar a'; d.id = 'b' + i; d.innerHTML = '<div class="cut"></div>'; $('bars').appendChild(d);
+  const v = document.createElement('div'); v.className = 'bv a'; v.id = 'v' + i; v.innerHTML = `<span class="en">${b.v}</span> ألف`; $('bars').appendChild(v);
+  const m = document.createElement('div'); m.className = 'bm a'; m.id = 'm' + i + 'l'; m.textContent = b.m; $('bars').appendChild(m);
+}
+
+function render(t) {
+  $('glow').style.transform = `translate(${Math.sin(t * .35) * 60}px, ${Math.cos(t * .3) * 40}px)`;
+
+  // hook + manager (0–12)
+  set('t1', win(t, 0, T(12.0), 0, .3));
+  { const o = win(t, 0, T(4.5), 0, .3); set('m1', o, 0, t < T(2.68) ? 1 : 1 + .08 * Math.sin(Math.PI * prog(t, T(2.68), .4))); }
+  { const o = win(t, T(4.56), T(12.0), .3, .3); set('m2', o, (1 - eo(prog(t, T(4.56), .35))) * 40); }
+  { const [o, y] = rise(t, T(9.76), T(12.0)); set('quote', o, y); }
+  // «صح؟» … «لأ!»
+  set('sah', win(t, T(12.08), T(14.96), .25, .3), 0, .85 + .15 * back(prog(t, T(12.08), .35)));
+  { const p = prog(t, T(12.88), .25); set('la', win(t, T(12.88), T(14.96), .12, .3), 0, 1.6 - .6 * eo(p)); $('la').style.transform += ' rotate(-6deg)'; }
+  { const [o, y] = rise(t, T(13.52), T(31.7)); set('t3', o, y); }
+
+  // chart (15 → 46)
+  const chartO = win(t, T(15.2), T(46.0), .4, .4);
+  set('base', chartO);
+  for (const [i, b] of B.entries()) {
+    const g = back(prog(t, b.s, .45));
+    let h = b.v * K * Math.min(g, 1.12);
+    const e = $('b' + i); e.style.left = (b.x - 85) + 'px'; e.style.height = Math.max(4, h) + 'px';
+    let o = chartO * (t >= b.s ? 1 : 0);
+    // focus dims: «من إيه؟ من 150» highlights month 2; reasons highlight month 1 then month 2
+    let hi = false;
+    if (i === 1 && t >= T(24.72) && t < T(28.7)) hi = true;
+    if (i === 0 && t >= T(35.2) && t < T(37.0)) hi = true;
+    if (i === 1 && t >= T(37.08) && t < T(39.2)) hi = true;
+    const vol = i === 2 && t >= T(28.72) && t < T(31.8);
+    e.style.background = vol ? 'var(--volt)' : hi ? '#a78bfa' : 'var(--violet)';
+    e.style.boxShadow = hi ? '0 0 34px rgba(196,181,253,.8)' : vol ? '0 0 34px rgba(198,244,50,.5)' : 'none';
+    e.style.opacity = o;
+    // the 75k "cut" on month 2
+    if (i === 1) { const c = e.firstChild; c.style.height = (75 * K) + 'px'; c.style.opacity = win(t, T(26.72), T(31.8), .4, .4); }
+    const top = BASE - b.v * K;
+    place('v' + i, b.x - 130, top - 70); $('v' + i).style.opacity = o * eo(prog(t, b.s + .2, .3)) * (i === 0 ? 1 - prog(t, T(30.5), .35) : 1); $('v' + i).style.color = vol ? 'var(--volt)' : '#fff';
+    place('m' + i + 'l', b.x - 130, 1180); $('m' + i + 'l').style.opacity = o;
+  }
+  // +50% / −50% chips between the bars
+  { const o = chartO * win(t, T(17.48), T(46), .25, .3); set('up', o, 0, .8 + .2 * back(prog(t, T(17.48), .35))); place('up', 600, 470); }
+  { const o = chartO * win(t, T(21.96), T(46), .25, .3); set('dn', o, 0, .8 + .2 * back(prog(t, T(21.96), .35))); place('dn', 330, 470); }
+  // reference line at 100k
+  const refY = BASE - 100 * K;
+  set('ref', chartO * win(t, T(30.88), T(46), .3, .3)); $('ref').style.top = refY + 'px'; $('ref').style.width = (880 * eo(prog(t, T(30.88), .5))) + 'px'; $('ref').style.transform = 'none';
+  set('refL', chartO * win(t, T(31.0), T(46), .3, .3)); $('refL').style.top = (refY - 66) + 'px'; $('refL').style.transform = 'none';
+  // back to 100: +33%, not +25%
+  { const o = chartO * win(t, T(43.24), T(46), .2, .3); set('up33', o, 0, .8 + .2 * back(prog(t, T(43.24), .35))); place('up33', 100, 640); }
+  { const o = chartO * win(t, T(45.0), T(46), .2, .3); set('no25', o); place('no25', 110, 530); }
+
+  // titles 2
+  { const [o, y] = rise(t, T(31.8), T(46.0)); set('t4', o, y); }
+  { const [o, y] = rise(t, T(46.08), T(51.4)); set('t5', o, y); }
+
+  // captions
+  const caps = [['c1', 16.0, 17.4], ['c2', 17.48, 20.6], ['c3', 20.68, 23.1], ['c4', 23.12, 26.3], ['c5', 26.32, 28.7], ['c6', 28.72, 31.75],
+                ['c7', 31.8, 35.15], ['c8', 35.2, 37.0], ['c9', 37.08, 39.2], ['c10', 39.28, 42.35], ['c11', 42.4, 46.0]];
+  for (const [id, s, e] of caps) { const [o, y] = rise(t, T(s), T(e)); set(id, o, y); }
+
+  // Excel (46 → 51.4)
+  set('xl', win(t, T(46.3), T(51.4), .35, .3), (1 - eo(prog(t, T(46.3), .4))) * 40);
+  const F = '=(C2-B2)/B2';
+  const n = Math.round(F.length * clamp((t - T(48.32)) / (T(50.24) - T(48.32))));
+  $('typed').textContent = F.slice(0, n);
+  $('cur').style.opacity = (t < T(50.5) && Math.floor(t * 2.5) % 2 === 0) ? 1 : 0;
+  $('d2').textContent = t >= T(50.6) ? '−50%' : '';
+
+  // rule
+  set('rule', win(t, T(51.44), T(55.95), .35, .3), (1 - eo(prog(t, T(51.44), .4))) * 40);
+
+  // follow
+  { const [o, y] = rise(t, T(56.0), T(58.4)); set('more', o, y); }
+  set('follow', win(t, T(57.52), T(58.4), .2, .3), 0, .8 + .2 * back(prog(t, T(57.52), .4)));
+  // logo alone
+  set('logo', win(t, 58.8, DUR + 1, .5, .1), 0, .94 + .06 * eo(prog(t, 58.8, .6)));
+}
+
+window.render = render; window.DUR = DUR;
+window.cover = () => render(T(30.0));
+window.__ready = document.fonts.ready.then(() => { render(0); return true; });
+</script>
+</body>
+</html>
