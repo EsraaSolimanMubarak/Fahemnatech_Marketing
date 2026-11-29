@@ -12,3 +12,10 @@ The manager's note (29 Nov): the accent isn't perfect, but she said to keep them
 Reel 6 (`Reels-Part3-of-3_Reel-6`) is left without a voice-over, by her decision. Its on-screen price and deposit are unconfirmed (test-data rule).
 
 Voice files: `voice/*.mp3` (git-ignored, like the videos).
+
+## Reel 6 · the diploma (Sat 5 Dec, FT-261205-*-09), added 29 Nov
+
+`../Reels-Part3-of-3_Reel-6/6_Sat-05-Dec_20-00_FT-261205-I-09_voice.mp4`, ElevenLabs **Fatima**, about −15 LUFS:
+«أربعين سيشن لايف أونلاين… والدفعة الجاية بتبدأ في يناير. / كُل نقطة… سيشن لايف. كُل اتنين وجمعة، من عشرة الصبح لواحدة الضهر… تلات ساعات في السيشن. /
+هتاخد إيه؟ تسجيل لكُل سيشن، خمس مشاريع ومشروع تخرج، وشهادة لما تخلّص… تسع مواد في دبلومة واحدة. / والسعر؟ شوفه قدامك… والحجز مجاني. / احجز مكانك دلوقتي.»
+The voice doesn't say the price or the deposit (test-data rule). The numbers stay on screen; confirm them before posting.
