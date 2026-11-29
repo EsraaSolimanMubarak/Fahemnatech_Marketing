@@ -9,7 +9,7 @@ The original videos had no audio, and they're kept unchanged. The voiced version
 
 Each sentence is placed on its scene (the video timing is fixed). Audio is about −15 LUFS, voice only, with no music; add music in the app if wanted.
 The manager's note (29 Nov): the accent isn't perfect, but she said to keep them as they are.
-Reel 6 (`Reels-Part3-of-3_Reel-6`) is left without a voice-over, by her decision. Its on-screen price and deposit are unconfirmed (test-data rule).
+Reel 6 (`Reels-Part3-of-3_Reel-6`) was first left without a voice-over, then she asked for a Fatima voice-over (see below). Its on-screen price and deposit are unconfirmed (test-data rule).
 
 Voice files: `voice/*.mp3` (git-ignored, like the videos).
 
